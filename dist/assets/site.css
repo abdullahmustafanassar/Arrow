@@ -77,13 +77,13 @@ section.block{padding:clamp(50px,7.8vw,104px) 0}
 .closer .wrap{display:flex;justify-content:space-between;gap:28px;align-items:center}
 .closer h2{font-size:clamp(2.55rem,5.5vw,5.15rem)}
 .closer p{margin-top:.7em}
-.foot{background:var(--ink);color:#dacfed;padding:45px 0 25px}
+.foot{background:var(--ink);color:#dacfed;padding:42px 0 13px}
 .footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
 .foot .logo{color:var(--paper);margin-bottom:10px}
 .foot h2{color:var(--paper);font-size:1.18rem;letter-spacing:-.02em;margin-bottom:.6em}
 .foot ul{list-style:none;display:grid;gap:5px;margin:0;padding:0}
 .foot a:hover{color:var(--accent)}
-.foot .legal{border-top:1px solid #ffffff28;margin-top:30px;padding-top:15px;font-size:.88rem}
+.foot .legal{border-top:1px solid #ffffff28;margin-top:22px;padding-top:10px;font-size:.82rem}
 .intro{background:var(--lav);padding:clamp(50px,8.4vw,110px) 0;border-bottom:1px solid #d7c9f5}
 .intro h1{font-size:clamp(3.3rem,8.8vw,8rem);margin:.08em 0 .13em}
 .intro p:not(.label){max-width:48rem;color:#413556;font-size:clamp(1rem,1.55vw,1.24rem)}
@@ -145,14 +145,11 @@ textarea{min-height:125px;resize:vertical}
 .hero-video{width:100%;height:100%;object-fit:cover;object-position:62% center;opacity:0}
 .hero-video.has-frame{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#141025f2 0%,#141025da 24%,#1410258c 49%,#14102512 77%)}
-.hero-motion{position:absolute;right:22px;bottom:18px;padding:.38rem .7rem;border:1px solid #beaaff80;border-radius:8px;background:#141025db;color:#fff;font:inherit;font-size:.76rem;cursor:pointer}
-.hero-motion:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:700px){
  .hero-grid{min-height:490px;align-content:center;padding:32px 0 62px}
  .hero-copy{padding:0}
  .hero-media,.hero-video{background-position:69% center;object-position:69% center}
  .hero::after{background:linear-gradient(90deg,#141025ed 0%,#141025a8 72%,#14102573 100%)}
- .hero-motion{right:18px;bottom:14px}
 }
 
 /* Contact information and map sit above the enquiry form. */
@@ -161,8 +158,6 @@ textarea{min-height:125px;resize:vertical}
 .contact-location a,.enquiry-section a{color:#5534a5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .map-card{background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
 .map-card iframe{display:block;border:0;width:100%;height:300px}
-.map-card p{font-size:.88rem;color:var(--muted);padding:10px 17px}
-.enquiry-section{background:#f1ebff}
 .enquiry-section .whitebox{margin:20px 0 12px}
 #enquiry-form{display:grid;gap:14px}
 #enquiry-form button:disabled{cursor:not-allowed;opacity:.58}
@@ -175,8 +170,8 @@ textarea{min-height:125px;resize:vertical}
 .about-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(26px,5vw,76px);align-items:center}
 .about-photo,.journal-cover{margin:0;min-width:0}
 .about-photo img,.journal-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 12px 34px #31215b19}
-.about-photo figcaption,.journal-cover figcaption{margin-top:11px;font-size:.78rem;color:var(--muted)}
-.about-photo figcaption a,.journal-cover figcaption a{text-decoration:underline;text-underline-offset:2px}
+.journal-cover figcaption{margin-top:11px;font-size:.78rem;color:var(--muted)}
+.journal-cover figcaption a{text-decoration:underline;text-underline-offset:2px}
 .about-copy h2{font-size:clamp(2.35rem,5vw,4.55rem);margin:.22em 0 .28em;text-wrap:balance}
 .about-copy p:not(.label){color:var(--muted);max-width:55ch;margin-top:.85rem}
 .about-copy .btn{margin-top:1.35rem}
@@ -201,9 +196,17 @@ textarea{min-height:125px;resize:vertical}
 @media(max-width:350px){.principles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.journal-picture img{transition:none}.journal-photo-card:hover img{transform:none}}
 
-/* Keep contact details, map and enquiry in one continuous content block. */
-.contact-content .enquiry-section{margin-top:clamp(18px,2.2vw,30px)}
-.contact-content .enquiry-section .whitebox{width:100%}
+/* Use one page-wide surface with distinct cards on the contact page. */
+.contact-content{background:linear-gradient(180deg,#f1ebff 0%,#f9f7ff 100%);padding-block:clamp(28px,5vw,62px)}
+.contact-content .contact-location{gap:clamp(15px,2.2vw,28px)}
+.contact-content .contact-info,.contact-content .enquiry-section .whitebox{border-radius:16px;box-shadow:0 8px 24px #3221540a}
+.contact-content .map-card iframe{height:100%;min-height:300px}
+.contact-content .enquiry-section{margin-top:clamp(28px,4vw,52px)}
+.contact-content .enquiry-section .whitebox{width:100%;margin:16px 0 13px;padding:clamp(17px,3vw,40px)}
+.enquiry-heading h2{font-size:clamp(2rem,4vw,3.25rem);margin:.22em 0 .3em}
+.enquiry-heading>p:not(.label){color:var(--muted);max-width:58ch}
+#enquiry-form{gap:clamp(14px,2vw,23px)}
+@media(max-width:800px){.contact-content .map-card iframe{height:245px;min-height:0}}
 
 /* Footer: brand introduction, two shortcut columns, and reserved social marks. */
 .footgrid{grid-template-columns:minmax(0,1.65fr) minmax(0,.85fr) minmax(0,1.1fr) auto;gap:clamp(19px,3.2vw,50px);align-items:start}

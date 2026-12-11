@@ -10,7 +10,7 @@ test('About section on the homepage and About page has the meeting image and fou
     const section = html.match(/<section[^>]*id="about-arrow"[\s\S]*?<\/section>/)?.[0];
     assert.ok(section, file);
     assert.match(section, /about-meeting-480\.webp/);
-    assert.match(section, /Illustrative business meeting/);
+    assert.doesNotMatch(section, /<figcaption>/);
     assert.equal((section.match(/class="principle"/g) || []).length, 4);
     assert.equal((section.match(/<svg /g) || []).length, 4);
     assert.ok(section.indexOf('<figure') < section.indexOf('class="about-copy"'));
@@ -38,4 +38,15 @@ test('All posts have distinct local image pairs, mobile image sources and credit
     assert.ok(page.includes('class="journal-cover"') && page.includes(id+'-1080.webp') && page.includes(info.source));
   }
   assert.equal(distinct.size, content.posts.length);
+});
+
+test('Homepage stays uncluttered and Contact keeps the actual map and full-width enquiry', () => {
+  const home = fs.readFileSync('dist/index.html','utf8');
+  assert.match(home, /class="hero-video" muted playsinline/);
+  assert.doesNotMatch(home, /class="signal"|Pause background video/);
+  const page = fs.readFileSync('dist/contact/index.html','utf8');
+  assert.match(page, /<iframe [^>]*title="Map of the Heliopolis area in Cairo, Egypt"/);
+  assert.doesNotMatch(page, /Open in Google Maps|Map shows the Heliopolis area/);
+  assert.match(page, /class="wrap enquiry-section"/);
+  assert.match(page, /id="enquiry-form"/);
 });

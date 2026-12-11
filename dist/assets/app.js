@@ -24,46 +24,39 @@ if(form){
 
 (() => {
     const video = document.querySelector('.hero-video');
-    const button = document.querySelector('.hero-motion');
-    if (!video || !button || navigator.connection?.saveData) return;
+    if (!video || navigator.connection?.saveData) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const small = window.matchMedia('(max-width: 760px)');
-    let pausedByVisitor = false;
+    // With no playback controls, limit automatic movement to under five seconds.
+    const finishAt = 4.5;
+    let finished = false;
+    let timer;
+    const finish = () => {
+        finished = true;
+        clearTimeout(timer);
+        video.pause();
+    };
     const sync = () => {
         if (motion.matches) {
+            clearTimeout(timer);
             video.pause();
-            video.removeAttribute('src');
-            video.load();
+            if (video.hasAttribute('src')) {
+                video.removeAttribute('src');
+                video.load();
+            }
             video.classList.remove('has-frame');
-            button.hidden = true;
             return;
         }
-        if (!video.getAttribute('src')) {
-            video.muted = true;
-            video.src = small.matches ? '/assets/hero-tech-mobile.mp4' : '/assets/hero-tech-4k.mp4';
-        }
-        if (!pausedByVisitor) video.play().catch(() => {
-            button.textContent = 'Play background video';
-            button.hidden = false;
-        });
+        if (finished || video.hasAttribute('src')) return;
+        video.muted = true;
+        video.src = (small.matches ? '/assets/hero-tech-mobile.mp4' : '/assets/hero-tech-4k.mp4') + '#t=0,4.5';
+        timer = setTimeout(finish, 4700);
+        video.play().catch(() => clearTimeout(timer));
     };
     video.addEventListener('playing', () => {
-        video.classList.add('has-frame');
-        button.textContent = 'Pause background video';
-        button.hidden = false;
+        if (!motion.matches && !finished) video.classList.add('has-frame');
     });
-    video.addEventListener('pause', () => {
-        button.textContent = 'Play background video';
-    });
-    button.addEventListener('click', () => {
-        if (video.paused) {
-            pausedByVisitor = false;
-            sync();
-        } else {
-            pausedByVisitor = true;
-            video.pause();
-        }
-    });
+    video.addEventListener('timeupdate', () => { if (video.currentTime >= finishAt) finish(); });
     motion.addEventListener('change', sync);
     sync();
 })();
