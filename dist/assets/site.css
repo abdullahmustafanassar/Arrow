@@ -217,3 +217,12 @@ textarea{min-height:125px;resize:vertical}
 .foot-social-icon svg{width:20px;height:20px;display:block}
 @media(max-width:930px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 21px}.footgrid>div:first-child{grid-column:1/-1}.foot-social{grid-column:1/-1}}
 @media(max-width:340px){.footgrid{grid-template-columns:1fr}}
+
+/* Shared decorative media for the interior page title bands. */
+.intro.intro-video{position:relative;isolation:isolate}
+.intro-video::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#141025f5 0%,#141025db 34%,#141025a6 66%,#14102544 100%)}
+.intro-video .label{color:#eee5ff}
+.intro-video .hero-video,.intro-video .hero-media{object-position:70% center;background-position:70% center}
+@media(max-width:700px){
+ .intro-video::after{background:linear-gradient(90deg,#141025ee 0%,#141025d8 65%,#141025aa 100%)}
+}

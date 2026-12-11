@@ -50,3 +50,17 @@ test('Homepage stays uncluttered and Contact keeps the actual map and full-width
   assert.match(page, /class="wrap enquiry-section"/);
   assert.match(page, /id="enquiry-form"/);
 });
+
+test('Every generated page has a single decorative video behind its page title', () => {
+  const files = fs.readdirSync('dist', {recursive:true}).filter(f=>f.endsWith('.html'));
+  assert.ok(files.length >= 19);
+  for (const f of files) {
+    const html = fs.readFileSync('dist/'+f, 'utf8');
+    const content = html.split('<main id="content">')[1];
+    assert.ok(content);
+    const header = content.split('</section>')[0];
+    assert.match(header, /<div class="hero-media" aria-hidden="true"><video class="hero-video" muted playsinline preload="none" tabindex="-1"><\/video><\/div>/, f);
+    assert.match(header, /<h1[ >]/, f);
+    assert.equal((html.match(/<video /g) || []).length, 1, f);
+  }
+});
