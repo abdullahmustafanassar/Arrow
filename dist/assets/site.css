@@ -204,3 +204,13 @@ textarea{min-height:125px;resize:vertical}
 /* Keep contact details, map and enquiry in one continuous content block. */
 .contact-content .enquiry-section{margin-top:clamp(18px,2.2vw,30px)}
 .contact-content .enquiry-section .whitebox{width:100%}
+
+/* Footer: brand introduction, two shortcut columns, and reserved social marks. */
+.footgrid{grid-template-columns:minmax(0,1.65fr) minmax(0,.85fr) minmax(0,1.1fr) auto;gap:clamp(19px,3.2vw,50px);align-items:start}
+.foot-about p{max-width:39ch;color:#d3c7e8;font-size:.91rem}
+.foot-links li a{display:inline-block;padding-block:2px;font-size:.91rem}
+.foot .foot-social-icons{display:flex;flex-wrap:wrap;gap:7px}
+.foot-social-icon{width:38px;height:38px;border-radius:11px;border:1px solid #c9b8f548;display:grid;place-items:center;color:#dfd4ff;background:#beaaFF13}
+.foot-social-icon svg{width:20px;height:20px;display:block}
+@media(max-width:930px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 21px}.footgrid>div:first-child{grid-column:1/-1}.foot-social{grid-column:1/-1}}
+@media(max-width:340px){.footgrid{grid-template-columns:1fr}}

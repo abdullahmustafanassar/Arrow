@@ -21,7 +21,14 @@ const navs=[['/','Home'],['/work/','Work'],['/services/','Services'],['/about/',
 const route=p=>p==='/'?'dist/index.html':'dist'+p+'index.html';
 const write=(p,t)=>{const f=route(p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,t)};
 const btn=(p,t,c='ink')=>'<a class="btn btn-'+c+'" href="'+esc(p)+'">'+esc(t)+'</a>';
-const footer='<footer class="foot"><div class="wrap"><div class="footgrid"><div>'+logo+'<p>Together we can</p><p>Business software, digital products and marketing.</p></div><div><h2>Explore Arrow Solutions</h2><ul>'+navs.slice(1).map(([p,t])=>'<li><a href="'+p+'">'+t+'</a></li>').join('')+'</ul></div><div><h2>Start here</h2><ul><li><a href="/contact/">Build a project brief</a></li><li><a href="/privacy/">Privacy</a></li></ul></div></div><div class="legal">© 2026 Arrow Solutions. All rights reserved.</div></div></footer>';
+const footerLinks=items=>'<ul>'+items.map(([url,name])=>'<li><a href="'+esc(url)+'">'+esc(name)+'</a></li>').join('')+'</ul>';
+const socialIcons=[
+ ['Facebook','<path fill="currentColor" d="M14 21v-8h2.7l.4-3H14V8.2c0-.85.25-1.45 1.5-1.45H17V4.06A20 20 0 0 0 14.7 4C12.3 4 11 5.5 11 8v2H8.5v3H11v8Z"/>'],
+ ['Instagram','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.4" cy="6.7" r="1" fill="currentColor"/>'],
+ ['X','<path fill="currentColor" d="M17.5 3h3L14 10.4 21.6 21h-6l-4.7-6.5L5.2 21H2.1l7.3-8.4L2 3h6.1l4.2 5.9L17.5 3Zm-1 16h1.7L7 4.8H5.2L16.5 19Z"/>'],
+ ['LinkedIn','<path fill="currentColor" d="M4 9h3v11H4zm1.5-5A1.8 1.8 0 1 1 5.5 7.6a1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.5h.1a3.3 3.3 0 0 1 2.9-1.7c3.2 0 4 1.8 4 4.5V20h-3v-6c0-1.4-.4-2.4-1.8-2.4-1.5 0-2.1 1-2.1 2.4v6h-3z"/>']
+];
+const footer='<footer class="foot"><div class="wrap"><div class="footgrid"><div class="foot-about">'+logo+'<p>Arrow Solutions brings creativity and technology together. Our team draws on experience in digital media, finance, e-commerce and business strategy to deliver advertising, media production, web development and business software.</p></div><nav class="foot-links" aria-label="Quick links"><h2>Quick links</h2>'+footerLinks([['/','Home'],['/work/','Portfolio'],['/about/','About us'],['/blog/','Ideas & articles'],['/contact/','Contact us'],['/privacy/','Privacy notice']])+'</nav><nav class="foot-links" aria-label="Services links"><h2>Services</h2>'+footerLinks(services.map(([id,name])=>['/services/#'+id,name]))+'</nav><div class="foot-social"><h2>Social media</h2><ul class="foot-social-icons" aria-label="Social profiles, links coming soon">'+socialIcons.map(([name,mark])=>'<li><span class="foot-social-icon" role="img" title="'+esc(name)+'" aria-label="'+esc(name)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+mark+'</svg></span></li>').join('')+'</ul></div></div><div class="legal">© 2026 Arrow Solutions. All rights reserved.</div></div></footer>';
 function page(p,title,description,main){
  const selected=p.split('/')[1];
  const indexable=publicLaunch&&p!=='/404/';
