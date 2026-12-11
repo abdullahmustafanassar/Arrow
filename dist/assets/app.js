@@ -16,8 +16,54 @@ const form=document.querySelector('#brief-form');
 if(form){
   const status=document.querySelector('#brief-status');
   const compose=()=>{const d=new FormData(form), s=k=>String(d.get(k)||'').trim();
-    return ['ARROW | PROJECT BRIEF','','Name: '+s('name'),'Company: '+s('company'),'Email: '+s('email'),'Service: '+s('service'),'Timeline: '+(s('timeline')||'Not specified'),'','Project details:',s('details')].join('\n');};
+    return ['ARROW SOLUTIONS | PROJECT BRIEF','','Name: '+s('name'),'Company: '+s('company'),'Email: '+s('email'),'Service: '+s('service'),'Timeline: '+(s('timeline')||'Not specified'),'','Project details:',s('details')].join('\n');};
   form.addEventListener('submit',e=>{e.preventDefault(); const blob=new Blob([compose()],{type:'text/plain;charset=utf-8'}), url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='Arrow-Project-Brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Brief downloaded. Nothing was sent.';});
+    const a=document.createElement('a');a.href=url;a.download='Arrow-Solutions-Project-Brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Brief downloaded. Nothing was sent.';});
   document.querySelector('#copy-brief').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(compose());status.textContent='Brief copied. Nothing was sent.';}catch{status.textContent='Clipboard is unavailable. You can download your brief instead.';}});
 }
+
+(() => {
+    const video = document.querySelector('.hero-video');
+    const button = document.querySelector('.hero-motion');
+    if (!video || !button || navigator.connection?.saveData) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const small = window.matchMedia('(max-width: 760px)');
+    let pausedByVisitor = false;
+    const sync = () => {
+        if (motion.matches) {
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+            video.classList.remove('has-frame');
+            button.hidden = true;
+            return;
+        }
+        if (!video.getAttribute('src')) {
+            video.muted = true;
+            video.src = small.matches ? '/assets/hero-tech-mobile.mp4' : '/assets/hero-tech-4k.mp4';
+        }
+        if (!pausedByVisitor) video.play().catch(() => {
+            button.textContent = 'Play background video';
+            button.hidden = false;
+        });
+    };
+    video.addEventListener('playing', () => {
+        video.classList.add('has-frame');
+        button.textContent = 'Pause background video';
+        button.hidden = false;
+    });
+    video.addEventListener('pause', () => {
+        button.textContent = 'Play background video';
+    });
+    button.addEventListener('click', () => {
+        if (video.paused) {
+            pausedByVisitor = false;
+            sync();
+        } else {
+            pausedByVisitor = true;
+            video.pause();
+        }
+    });
+    motion.addEventListener('change', sync);
+    sync();
+})();

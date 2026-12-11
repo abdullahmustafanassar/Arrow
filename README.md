@@ -1,6 +1,8 @@
-# Arrow | Business Solutions
+# Arrow Solutions
 
-A static, portfolio-led agency website. The seven case studies describe publicly visible site features, with locally hosted captures and original Arrow design assets. No third-party credentials, trackers, or portfolio metrics are included.
+Together we can.
+
+A static, portfolio-led agency website. The seven case studies describe publicly visible site features, with locally hosted captures and original Arrow Solutions design assets. No third-party credentials, trackers, or portfolio metrics are included.
 
 ## Run locally
 
@@ -20,4 +22,4 @@ Open http://localhost:8000. Deploy `dist/` to a static host that supports direct
 - `build.mjs`: builds navigation and HTML routes.
 - `dist/assets`: styles, scripts, licensed fonts, logo and WebP screenshots.
 
-The contact page creates local copy/download project briefs. It does not submit them to a server. Connect Arrow's official inbox or form service before accepting public inquiries.
+The contact page creates local copy/download project briefs. It does not submit them to a server. Connect Arrow Solutions’ official inbox or form service before accepting public inquiries.
