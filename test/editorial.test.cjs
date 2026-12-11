@@ -1,0 +1,41 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const content = require('../src/content.json');
+const photos = require('../src/photography.json');
+
+test('About section on the homepage and About page has the meeting image and four illustrated principles', () => {
+  for (const file of ['index.html', 'about/index.html']) {
+    const html = fs.readFileSync('dist/' + file, 'utf8');
+    const section = html.match(/<section[^>]*id="about-arrow"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, file);
+    assert.match(section, /about-meeting-480\.webp/);
+    assert.match(section, /Illustrative business meeting/);
+    assert.equal((section.match(/class="principle"/g) || []).length, 4);
+    assert.equal((section.match(/<svg /g) || []).length, 4);
+    assert.ok(section.indexOf('<figure') < section.indexOf('class="about-copy"'));
+    for (const title of ['Vision', 'Mission', 'Goal', 'Innovation']) assert.ok(section.includes('<h3>' + title + '</h3>'));
+  }
+});
+
+test('All posts have distinct local image pairs, mobile image sources and credit', () => {
+  const journal = fs.readFileSync('dist/blog/index.html', 'utf8');
+  const home = fs.readFileSync('dist/index.html', 'utf8');
+  const distinct = new Set();
+  for (const [id] of content.posts) {
+    const info = photos[id];
+    assert.ok(info.alt && info.author);
+    assert.match(info.source, /^https:\/\/unsplash\.com\/photos\//);
+    distinct.add(info.source);
+    for (const width of [480,1080]) {
+      const asset = '/assets/editorial/' + id + '-' + width + '.webp';
+      assert.ok(journal.includes(asset) && home.includes(asset));
+      const bytes = fs.readFileSync('dist'+asset);
+      assert.equal(bytes.toString('ascii',8,12), 'WEBP');
+      assert.ok(bytes.length < 240000, 'photo exceeds the size budget');
+    }
+    const page = fs.readFileSync('dist/blog/' + id + '/index.html','utf8');
+    assert.ok(page.includes('class="journal-cover"') && page.includes(id+'-1080.webp') && page.includes(info.source));
+  }
+  assert.equal(distinct.size, content.posts.length);
+});

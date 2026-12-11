@@ -1,0 +1,132 @@
+{
+  "web-or-mobile": {
+    "source": "https://unsplash.com/photos/a-laptop-and-a-cell-phone-on-a-desk-TILwnyF2xcw",
+    "photographer": "Bimbingan Islam",
+    "alt": "Laptop and smartphone on a white desk",
+    "src": "https://images.unsplash.com/photo-1665627394712-382cf226826d?fit=max&w=1600&q=86&fm=jpg",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "raw_size": [
+      1400,
+      788
+    ],
+    "description": "Illustrative stock photography.",
+    "files": {
+      "480": {
+        "path": "web-or-mobile-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      "1080": {
+        "path": "web-or-mobile-1080.webp",
+        "width": 1080,
+        "height": 608
+      }
+    },
+    "author": "Bimbingan Islam"
+  },
+  "crm-that-teams-use": {
+    "source": "https://unsplash.com/photos/two-women-working-on-laptops-near-whiteboard-PLncNBoO4fE",
+    "photographer": "Rodrigo Rodrigues | WOLF Λ R T",
+    "alt": "Two coworkers collaborate at laptops beside a whiteboard",
+    "src": "https://images.unsplash.com/photo-1762784574847-16c5100cd1ff?fit=max&w=1600&q=86&fm=jpg",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "raw_size": [
+      933,
+      1400
+    ],
+    "description": "Illustrative stock photography.",
+    "files": {
+      "480": {
+        "path": "crm-that-teams-use-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      "1080": {
+        "path": "crm-that-teams-use-1080.webp",
+        "width": 1080,
+        "height": 608
+      }
+    },
+    "author": "Rodrigo Rodrigues | WOLF Λ R T"
+  },
+  "landing-page-brief": {
+    "source": "https://unsplash.com/photos/website-wireframe-sketch-on-paper-4UGmm3WRUoQ",
+    "photographer": "Compagnons",
+    "alt": "Hand-drawn website wireframes and an orange pen on a desk",
+    "src": "https://images.unsplash.com/photo-1600132806608-231446b2e7af?fit=max&w=1600&q=86&fm=jpg",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "raw_size": [
+      1400,
+      1050
+    ],
+    "description": "Illustrative stock photography.",
+    "files": {
+      "480": {
+        "path": "landing-page-brief-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      "1080": {
+        "path": "landing-page-brief-1080.webp",
+        "width": 1080,
+        "height": 608
+      }
+    },
+    "author": "Compagnons"
+  },
+  "operations-portal": {
+    "source": "https://unsplash.com/photos/man-in-vest-using-tablet-in-a-warehouse-4kjtbC-wMHs",
+    "photographer": "Rodrigo Rodrigues | WOLF Λ R T",
+    "alt": "A warehouse worker checks a tablet in a storage aisle",
+    "src": "https://images.unsplash.com/photo-1781559818983-c32838ee3d55?fit=max&w=1600&q=86&fm=jpg",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "raw_size": [
+      933,
+      1400
+    ],
+    "description": "Illustrative stock photography.",
+    "files": {
+      "480": {
+        "path": "operations-portal-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      "1080": {
+        "path": "operations-portal-1080.webp",
+        "width": 1080,
+        "height": 608
+      }
+    },
+    "author": "Rodrigo Rodrigues | WOLF Λ R T"
+  },
+  "about-meeting": {
+    "source": "https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4",
+    "photographer": "Campaign Creators",
+    "alt": "A presenter leads a business meeting at a table with laptops",
+    "src": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?fit=max&w=1600&q=86&fm=jpg",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "raw_size": [
+      1400,
+      934
+    ],
+    "description": "Illustrative stock photography; the people shown are not identified as Arrow staff.",
+    "files": {
+      "480": {
+        "path": "about-meeting-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      "1080": {
+        "path": "about-meeting-1080.webp",
+        "width": 1080,
+        "height": 608
+      }
+    },
+    "author": "Campaign Creators"
+  }
+}
