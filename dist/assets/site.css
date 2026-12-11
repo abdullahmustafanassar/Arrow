@@ -154,3 +154,18 @@ textarea{min-height:125px;resize:vertical}
  .hero::after{background:linear-gradient(90deg,#141025ed 0%,#141025a8 72%,#14102573 100%)}
  .hero-motion{right:18px;bottom:14px}
 }
+
+/* Contact information and map sit above the enquiry form. */
+.contact-location{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr);gap:22px;align-items:stretch}
+.contact-location address{font-style:normal;display:grid;gap:16px;margin-top:20px}
+.contact-location a,.enquiry-section a{color:#5534a5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.map-card{background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.map-card iframe{display:block;border:0;width:100%;height:300px}
+.map-card p{font-size:.88rem;color:var(--muted);padding:10px 17px}
+.enquiry-section{background:#f1ebff}
+.enquiry-section .whitebox{margin:20px 0 12px}
+#enquiry-form{display:grid;gap:14px}
+#enquiry-form button:disabled{cursor:not-allowed;opacity:.58}
+#enquiry-status{min-height:1.6em;color:var(--muted)}
+@media(max-width:800px){.contact-location{grid-template-columns:1fr}.map-card iframe{height:245px}}
+@media(min-width:701px) and (max-width:950px){.nav{gap:10px;font-size:.84rem}.top .logo{font-size:1.35rem}.nav .btn{margin-left:0}}

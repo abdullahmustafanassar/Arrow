@@ -12,3 +12,10 @@ This branch stages changes only. Do not promote a preview or change nameservers 
 3. Verify HTTPS on apex and www, redirect behavior, the homepage and video, portfolio and blog links, and the confirmed direct email and phone links. The brief builder stays client-side: copy/download do not submit a form.
 4. Once public indexing is approved and HTTPS is verified, set `ARROW_PUBLIC_LAUNCH=1` for Vercel Production only and redeploy. Verify canonical URLs, robots.txt and sitemap.xml on the custom domain and submit the sitemap in the verified Search Console property if requested.
 5. If the site fails after cutover, restore the saved web DNS records or roll back the Vercel production deployment, according to which change failed.
+
+## Contact form
+The contact page displays the owner-confirmed Heliopolis address, mobile and inbox. The map shows the district, not an unverified office pin. The form is disabled until production has:
+- A working recipient mailbox at `info@arrowsolutions-eg.com`; configure inbound MX using the mailbox host's current records.
+- `RESEND_API_KEY` (sensitive) and `ARROW_CONTACT_FROM` (for example, a sender on a verified sending subdomain). Resend sender DNS is separate from the mailbox's inbound MX.
+- Cloudflare Turnstile `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (secret). Allow the production hostnames in the widget settings.
+Redeploy after adding variables. Submit one synthetic enquiry and check delivery in the destination mailbox or provider delivery log. API acceptance alone is not a receipt. Never put secrets in GitHub.
