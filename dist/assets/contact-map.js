@@ -3,7 +3,37 @@
   if (!card) return;
   const panel = card.querySelector('#heliopolis-map');
   const status = card.querySelector('.map-vector-status');
+  const arabic = /^ar(?:-|$)/i.test(document.documentElement.lang);
   const lib = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.9.0/dist/maplibre-gl';
+  const styleUrl = '/assets/contact-map-style.json';
+  const locale = arabic ? {
+    'AttributionControl.ToggleAttribution': 'إظهار أو إخفاء مصادر الخريطة',
+    'AttributionControl.MapFeedback': 'إرسال ملاحظات حول الخريطة',
+    'Map.Title': 'خريطة',
+    'NavigationControl.ZoomIn': 'تكبير الخريطة',
+    'NavigationControl.ZoomOut': 'تصغير الخريطة',
+    'CooperativeGesturesHandler.WindowsHelpText': 'اضغط Ctrl ومرّر لتكبير الخريطة',
+    'CooperativeGesturesHandler.MacHelpText': 'اضغط ⌘ ومرّر لتكبير الخريطة',
+    'CooperativeGesturesHandler.MobileHelpText': 'استخدم إصبعين لتحريك الخريطة'
+  } : undefined;
+  const mapTitle = arabic ? 'خريطة منطقة مصر الجديدة في القاهرة، مصر' : 'Map of the Heliopolis area in Cairo, Egypt';
+  const localizedStyle = async () => {
+    const response = await fetch(styleUrl);
+    if (!response.ok) throw new Error('Map style unavailable');
+    const style = await response.json();
+    if (!arabic) {
+      const englishLabel = ['coalesce', ...['name:en', 'name_en', 'name:latin', 'name', 'name:nonlatin'].map(key => ['get', key])];
+      for (const layer of style.layers) {
+        const field = layer.layout?.['text-field'];
+        // Name layers share this Arabic-first expression. Leave road route
+        // numbers and any unrelated symbol styles unchanged.
+        if (field?.[0] === 'coalesce' && field[1]?.[1] === 'name:ar') {
+          layer.layout['text-field'] = englishLabel;
+        }
+      }
+    }
+    return style;
+  };
   let map;
   let state = 'pending';
 
@@ -15,7 +45,7 @@
     status.hidden = true;
     const basic = document.createElement('iframe');
     basic.src = card.dataset.fallbackSrc;
-    basic.title = 'Map of the Heliopolis area in Cairo, Egypt';
+    basic.title = mapTitle;
     basic.referrerPolicy = 'no-referrer';
     card.append(basic);
     card.dataset.mapMode = 'fallback';
@@ -38,7 +68,8 @@
       css.href = lib + '.css';
       const js = document.createElement('script');
       js.src = lib + '.js';
-      await Promise.all([
+      const [style] = await Promise.all([
+        localizedStyle(),
         include(css, 'gNYNsUmuZqDYiT3gbirWTV5K7rt71RoveS/yXAaU09d4ZUmeDVTD3XoqB6uJAIFR'),
         include(js, '81ppUWZZO+pveTPk4qU9cZuScEFULHfuOMHVJHFZ7xVBlWQTG1zsPrVIMGAl1WMb')
       ]);
@@ -51,11 +82,12 @@
       if (state !== 'pending') return;
       map = new api.Map({
         container:panel,
-        style:'/assets/contact-map-style.json',
+        style,
+        locale,
         center:[31.3272, 30.0901],
         zoom:12.85,
         minZoom:9,
-        attributionControl:{customAttribution:'<a href="/assets/contact-map-style-license.txt">Positron style (adapted)</a>'},
+        attributionControl:{customAttribution:'<a href="/assets/contact-map-style-license.txt">'+(arabic ? 'نمط Positron (معدّل)' : 'Positron style (adapted)')+'</a>'},
         maxZoom:18,
         cooperativeGestures:true,
         dragRotate:false,

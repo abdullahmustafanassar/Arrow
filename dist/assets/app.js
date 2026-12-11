@@ -9,7 +9,7 @@ if(filters.length){
  for(const b of filters)b.addEventListener('click',()=>{
    filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
    let n=0; for(const c of cards){c.hidden=b.dataset.filter!=='all'&&c.dataset.sector!==b.dataset.filter;if(!c.hidden)n++;}
-   status.textContent=n+' '+(n===1?'project':'projects')+' shown';
+   status.textContent=document.documentElement.lang==='ar'?'المشاريع المعروضة: '+n:n+' '+(n===1?'project':'projects')+' shown';
  });
 }
 const form=document.querySelector('#brief-form');
