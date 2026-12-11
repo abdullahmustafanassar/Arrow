@@ -1,0 +1,28 @@
+{
+ "services":[
+  ["web-applications","Web applications","Fast, expressive websites and practical tools for customers and teams.",["Marketing websites and product catalogues","Customer and partner portals","Internal tools, integrations and dashboards"]],
+  ["mobile-apps","Mobile apps","Put the most important tasks within reach, on the devices people already use.",["Mobile product discovery and prototyping","Customer journeys, account areas and notifications","Integration with your existing business systems"]],
+  ["digital-marketing","Digital marketing","Connect the story, the campaign and the page a customer actually lands on.",["Campaign positioning and landing pages","Search-friendly content and technical foundations","Measurement plans and conversion improvements"]],
+  ["crm","CRM systems","Give teams one reliable view of leads, conversations and follow-ups.",["Lead intake, pipeline stages and account history","Role-based views, handoffs and reminders","Reporting and integration planning"]],
+  ["hr-portals","HR portals","Make routine HR work easier for employees and the people who support them.",["Employee self-service and document requests","Onboarding tasks, approval flows and leave requests","Role-based permissions and staff dashboards"]],
+  ["project-management","Project management systems","Keep milestones, decisions and responsibilities visible across teams.",["Project boards, workloads and reporting","Milestones, dependencies and approval paths","Client views, handoffs and notifications"]]
+ ],
+ "posts":[
+  ["web-or-mobile","Web app or mobile app: which should you build first?","Product strategy","Pick the platform that makes the first important task easiest.",[
+   ["Start with the first useful action","Write the action in one sentence: a buyer checks stock, a manager approves a request, or a customer books a visit. Then map where that happens, how often it happens, and whether the person has already decided to return. The first version should get that action right before it tries to serve every device equally."],
+   ["When the browser wins","A browser link is easy to share, open and find. It often makes sense for discovery, portals used occasionally, and internal tools that need a larger screen. Start by testing the core journey on a mid-range phone and with a keyboard, not just on the device your product team uses."],
+   ["When an app earns its place","A native app can make sense for frequent usage or when a workflow needs reliable offline operation, device features or time-sensitive notifications. Name the feature that justifies the extra release and support effort. If nobody can name it, use an accessible web prototype and learn from real usage first."]]],
+  ["crm-that-teams-use","Design a CRM your team will actually use","Business systems","Make the next step obvious before you add another dashboard.",[
+   ["Make the pipeline describe actual work","A stage such as ‘proposal sent’ should have an obvious entry point and a specific next action. Ask the team to walk through five recent deals. Use the steps they actually took to name stages, assign ownership, and identify what should be recorded."],
+   ["Ask for less at intake","At first contact, capture what someone needs to respond and avoid asking for every reporting field. Add rules when a record changes stage, not just when it is created. This protects reporting quality without slowing people down when they first add a lead."],
+   ["Measure friction, not field count","Look at overdue follow-ups, records without an owner and how often people keep parallel spreadsheets. These are clues, not scores to punish people. Test one improvement at a time, such as a clear follow-up date or a single view of recent activity."]]],
+  ["landing-page-brief","A better brief for your next landing page","Digital marketing","Write down the promise and the proof before you open a design tool.",[
+   ["Choose one audience and one action","A page built for first-time prospects does not need to repeat every service on your main website. Start with a specific audience, what brought them to this page, what they already know, and the next action you want them to take."],
+   ["Put proof beside the promise","If you claim the setup is simple, show how it works. If the audience needs to know you understand their business, show a relevant case with actual work and clear limits. Avoid testimonials, metrics and logos you cannot substantiate."],
+   ["Plan the handoff","What happens after the click? Test the whole route from campaign to confirmation. A short form, a clear acknowledgment and a person responsible for follow-up are part of the page, not somebody else’s task."]]],
+  ["operations-portal","What to include in an internal operations portal","Business systems","Start with requests people can track without chasing an update.",[
+   ["Find the recurring request","Choose a process that happens repeatedly and loses time at the handoff, such as an onboarding request or a project approval. Map who can submit it, who decides, what they need to see, and what should happen when they are away."],
+   ["Make status and permissions explicit","Show the current status, owner and next action in the same place. Keep roles narrow and decide which fields are visible to each role before wiring in notifications. More visibility isn't always better when the portal contains personal or confidential information."],
+   ["Define what good looks like","Test whether a new user can submit a request correctly and whether its owner can act on it without switching tools. Review common support questions and time spent chasing updates. Use that evidence to decide which workflow to add next."]]]
+ ]
+}

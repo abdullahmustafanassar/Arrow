@@ -1,0 +1,275 @@
+[
+  {
+    "slug": "toptrade",
+    "name": "Top Trade",
+    "url": "https://www.toptradeeg.com/",
+    "sector": "Hospitality supply",
+    "type": "Product catalogue",
+    "summary": "An Egyptian hospitality equipment distributor’s public catalogue, built around product discovery and supplier enquiries rather than a checkout-first experience.",
+    "overview": "Top Trade supplies hotel equipment, outdoor furniture, hygiene products and accessibility accessories. Its site presents the range beneath a photographic hero, a company introduction and a set of category and product highlights. Buyers can go straight to the products or use the supplier’s contact routes to ask about an item.",
+    "features": [
+      "Product catalogue and category-led browsing",
+      "Featured product collection on the home page",
+      "Supplier profile and after-sales information",
+      "Direct telephone, email and contact routes"
+    ],
+    "sources": [
+      "https://www.toptradeeg.com/",
+      "https://www.toptradeeg.com/products"
+    ],
+    "desktopAlt": "Top Trade’s hospitality equipment website with a large photograph and product navigation",
+    "mobileAlt": "Top Trade’s homepage adapted to a narrow mobile display",
+    "detailAlt": "Top Trade product catalogue interface",
+    "captures": {
+      "desktop": {
+        "image": "toptrade-desktop.webp",
+        "source": "https://www.toptradeeg.com/",
+        "alt": "Top Trade’s hospitality equipment website with a large photograph and product navigation"
+      },
+      "mobile": {
+        "image": "toptrade-mobile.webp",
+        "source": "https://www.toptradeeg.com/",
+        "alt": "Top Trade’s homepage adapted to a narrow mobile display"
+      },
+      "detail": {
+        "image": "toptrade-detail.webp",
+        "source": "https://www.toptradeeg.com/products",
+        "alt": "Top Trade product catalogue interface"
+      }
+    }
+  },
+  {
+    "slug": "sarana-diamonds",
+    "name": "Sarana Diamonds",
+    "url": "https://saranadiamonds.com/",
+    "sector": "Fine jewellery",
+    "type": "E-commerce storefront",
+    "summary": "A jewellery storefront that takes shoppers from collections and best sellers to individual pieces, with wishlist and cart entry points.",
+    "overview": "Sarana Diamonds presents rings, wedding sets, necklaces, earrings and other fine jewellery in an image-led online shop. The home page combines best sellers, product cards and category navigation; the supporting pages make help, store policies and contact information discoverable. The public interface shows shopping controls, not evidence of completed transactions.",
+    "features": [
+      "Collections and jewellery category navigation",
+      "Product photography and individual product links",
+      "Visible wishlist and cart controls",
+      "Customer account, help centre and policy pages"
+    ],
+    "sources": [
+      "https://saranadiamonds.com/",
+      "https://saranadiamonds.com/about"
+    ],
+    "desktopAlt": "Sarana Diamonds’ fine-jewellery storefront",
+    "mobileAlt": "Sarana Diamonds’ collection catalogue on a narrow screen",
+    "detailAlt": "The Sarana Diamonds jewellery collection grid",
+    "cover": "sarana-diamonds-detail.webp",
+    "captures": {
+      "desktop": {
+        "image": "sarana-diamonds-desktop.webp",
+        "source": "https://saranadiamonds.com/",
+        "alt": "Sarana Diamonds’ fine-jewellery storefront"
+      },
+      "mobile": {
+        "image": "sarana-diamonds-mobile.webp",
+        "source": "https://saranadiamonds.com/products",
+        "alt": "Sarana Diamonds’ collection catalogue on a narrow screen"
+      },
+      "detail": {
+        "image": "sarana-diamonds-detail.webp",
+        "source": "https://saranadiamonds.com/products",
+        "alt": "The Sarana Diamonds jewellery collection grid"
+      }
+    }
+  },
+  {
+    "slug": "evergreen",
+    "name": "EverGreen",
+    "url": "https://evergreen-egp.com/",
+    "sector": "Sports infrastructure and contracting",
+    "type": "Corporate portfolio",
+    "summary": "A corporate website that organizes sports facilities and general-contracting projects into a visual, navigable portfolio.",
+    "overview": "EverGreen focuses on sports facilities and green spaces while also presenting general contracting work. The site groups projects by category, including swimming pools, pitches, padel courts and public-infrastructure development. Featured projects and a news area sit beside the company’s services and contact information.",
+    "features": [
+      "Categorized portfolio for sports facilities and general contracting",
+      "Featured projects with dedicated links",
+      "English and Arabic navigation links",
+      "News, company guide and enquiry routes"
+    ],
+    "sources": [
+      "https://evergreen-egp.com/",
+      "https://evergreen-egp.com/Projects"
+    ],
+    "desktopAlt": "EverGreen’s sports infrastructure and contracting homepage",
+    "mobileAlt": "EverGreen’s corporate homepage on a narrow screen",
+    "detailAlt": "EverGreen’s public construction project listings",
+    "captures": {
+      "desktop": {
+        "image": "evergreen-desktop.webp",
+        "source": "https://evergreen-egp.com/",
+        "alt": "EverGreen’s sports infrastructure and contracting homepage"
+      },
+      "mobile": {
+        "image": "evergreen-mobile.webp",
+        "source": "https://evergreen-egp.com/",
+        "alt": "EverGreen’s corporate homepage on a narrow screen"
+      },
+      "detail": {
+        "image": "evergreen-detail.webp",
+        "source": "https://evergreen-egp.com/Projects",
+        "alt": "EverGreen’s public construction project listings"
+      }
+    }
+  },
+  {
+    "slug": "mwslaty",
+    "name": "Mwslaty",
+    "url": "https://mwslaty.com/",
+    "sector": "Digital payments concept",
+    "type": "Product landing page",
+    "summary": "A public product-marketing concept that uses interface illustrations and short sections to explain a digital-payments proposition.",
+    "overview": "The public Mwslaty site is a long-form landing page. It presents product ideas through illustrations, feature grids, a three-step explainer and a frequently asked questions section. The website also contains placeholder copy, so this case study describes the visible design rather than making claims about real transactions, security, app users or payment integrations.",
+    "features": [
+      "Product hero with dashboard and mobile illustrations",
+      "Modular feature grid and explanatory sections",
+      "Three-step onboarding explainer",
+      "FAQ and newsletter entry point"
+    ],
+    "sources": [
+      "https://mwslaty.com/"
+    ],
+    "desktopAlt": "Mwslaty’s digital-payments concept hero and app download calls to action",
+    "mobileAlt": "Mwslaty’s product landing page on a narrow screen",
+    "detailAlt": "The Mwslaty landing page’s illustrated money-management section",
+    "captures": {
+      "desktop": {
+        "image": "mwslaty-desktop.webp",
+        "source": "https://mwslaty.com/",
+        "alt": "Mwslaty’s digital-payments concept hero and app download calls to action"
+      },
+      "mobile": {
+        "image": "mwslaty-mobile.webp",
+        "source": "https://mwslaty.com/",
+        "alt": "Mwslaty’s product landing page on a narrow screen"
+      },
+      "detail": {
+        "image": "mwslaty-detail.webp",
+        "source": "https://mwslaty.com/",
+        "alt": "The Mwslaty landing page’s illustrated money-management section"
+      }
+    }
+  },
+  {
+    "slug": "little-ocean",
+    "name": "Little Ocean",
+    "url": "https://littleoceaneg.com/",
+    "sector": "Restaurant and hospitality",
+    "type": "Restaurant website",
+    "summary": "A Cairo seafood restaurant’s digital presence, centered on the menu, photography and the practical information guests need to plan a visit.",
+    "overview": "The Little Ocean website helps guests explore the restaurant and browse its seafood, starters, soups, desserts and drinks. A separate gallery complements the menu. A contact link, location map and direct phone and email details provide a path to ask about a table without implying an online reservation engine.",
+    "features": [
+      "Dedicated food and drink menu with categories and listed prices",
+      "Photography gallery",
+      "Reservation enquiry links and direct contact information",
+      "Location and embedded map"
+    ],
+    "sources": [
+      "https://littleoceaneg.com/",
+      "https://littleoceaneg.com/Our-Menu",
+      "https://littleoceaneg.com/Portfolio"
+    ],
+    "desktopAlt": "Little Ocean’s restaurant site with links to its menu, gallery and reservations",
+    "mobileAlt": "Little Ocean’s restaurant site on a narrow screen",
+    "detailAlt": "Little Ocean’s seafood menu, organized by dish category",
+    "captures": {
+      "desktop": {
+        "image": "little-ocean-desktop.webp",
+        "source": "https://littleoceaneg.com/",
+        "alt": "Little Ocean’s restaurant site with links to its menu, gallery and reservations"
+      },
+      "mobile": {
+        "image": "little-ocean-mobile.webp",
+        "source": "https://littleoceaneg.com/",
+        "alt": "Little Ocean’s restaurant site on a narrow screen"
+      },
+      "detail": {
+        "image": "little-ocean-detail.webp",
+        "source": "https://littleoceaneg.com/Our-Menu",
+        "alt": "Little Ocean’s seafood menu, organized by dish category"
+      }
+    }
+  },
+  {
+    "slug": "el-halaby-lawyers",
+    "name": "El Halaby Lawyers",
+    "url": "https://elhalabylawyers.com/",
+    "sector": "Legal services",
+    "type": "Professional services website",
+    "summary": "A law-firm website that helps prospective clients understand practice areas, meet the team and find a direct enquiry route.",
+    "overview": "El Halaby’s public website pairs a firm introduction with a practice-area directory and attorney profiles. Corporate and commercial law, arbitration, intellectual property, litigation and real estate are represented. Clear contact information and an enquiry form connect visitors to the firm.",
+    "features": [
+      "Practice-area navigation and summaries",
+      "Attorney directory and public team profiles",
+      "Firm background and careers navigation",
+      "Enquiry form, phone, email and location information"
+    ],
+    "sources": [
+      "https://elhalabylawyers.com/"
+    ],
+    "desktopAlt": "El Halaby Lawyers’ professional services homepage",
+    "mobileAlt": "El Halaby Lawyers’ website on a narrow screen",
+    "detailAlt": "El Halaby Lawyers’ firm introduction and founding attorney portrait",
+    "captures": {
+      "desktop": {
+        "image": "el-halaby-lawyers-desktop.webp",
+        "source": "https://elhalabylawyers.com/",
+        "alt": "El Halaby Lawyers’ professional services homepage"
+      },
+      "mobile": {
+        "image": "el-halaby-lawyers-mobile.webp",
+        "source": "https://elhalabylawyers.com/",
+        "alt": "El Halaby Lawyers’ website on a narrow screen"
+      },
+      "detail": {
+        "image": "el-halaby-lawyers-detail.webp",
+        "source": "https://elhalabylawyers.com/",
+        "alt": "El Halaby Lawyers’ firm introduction and founding attorney portrait"
+      }
+    }
+  },
+  {
+    "slug": "tiraz",
+    "name": "Tiraz",
+    "url": "https://tirazcons.com/",
+    "sector": "Architecture and interiors",
+    "type": "Design studio portfolio",
+    "summary": "A photography-led digital portfolio in which architectural projects and interior spaces are the main navigation into the studio’s work.",
+    "overview": "Tiraz presents architecture, design and interiors through large imagery, featured project names and a dedicated portfolio route. The homepage includes residential project previews and featured work such as DIVA and Al Dabeeb Mosque, presented as displayed on the live site. English and Arabic switches and a contact route support further discovery.",
+    "features": [
+      "Immersive image-led opening",
+      "Featured-work sections and dedicated portfolio navigation",
+      "English and Arabic language links",
+      "Studio contact and social navigation"
+    ],
+    "sources": [
+      "https://tirazcons.com/",
+      "https://tirazcons.com/Portfolio"
+    ],
+    "desktopAlt": "Tiraz’s architectural design website with large project imagery",
+    "mobileAlt": "Tiraz’s architectural portfolio on a narrow screen",
+    "detailAlt": "Featured architecture projects on the Tiraz website",
+    "captures": {
+      "desktop": {
+        "image": "tiraz-desktop.webp",
+        "source": "https://tirazcons.com/",
+        "alt": "Tiraz’s architectural design website with large project imagery"
+      },
+      "mobile": {
+        "image": "tiraz-mobile.webp",
+        "source": "https://tirazcons.com/",
+        "alt": "Tiraz’s architectural portfolio on a narrow screen"
+      },
+      "detail": {
+        "image": "tiraz-detail.webp",
+        "source": "https://tirazcons.com/Portfolio",
+        "alt": "Featured architecture projects on the Tiraz website"
+      }
+    }
+  }
+]
