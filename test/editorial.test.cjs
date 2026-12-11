@@ -64,3 +64,16 @@ test('Every generated page has a single decorative video behind its page title',
     assert.equal((html.match(/<video /g) || []).length, 1, f);
   }
 });
+
+test('Contact map offers a lazy high-resolution vector map and a basic fallback', () => {
+  const html = fs.readFileSync('dist/contact/index.html', 'utf8');
+  const source = fs.readFileSync('dist/assets/contact-map.js', 'utf8');
+  assert.match(html, /data-arrow-map data-fallback-src="https:\/\/www\.openstreetmap\.org\//);
+  assert.match(html, /<noscript><iframe src="https:\/\/www\.openstreetmap\.org\//);
+  assert.match(source, /contact-map-style\.json/);
+  const style = JSON.parse(fs.readFileSync('dist/assets/contact-map-style.json', 'utf8'));
+  assert.equal(style.sources.openmaptiles.url, 'https://tiles.openfreemap.org/planet');
+  assert.match(source, /IntersectionObserver/);
+  assert.match(source, /integrity = 'sha384-'/);
+  assert.doesNotMatch(html, /Open in Google Maps/);
+});
