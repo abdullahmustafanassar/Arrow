@@ -45,6 +45,10 @@
       if (state !== 'pending') return;
       const api = window.maplibregl;
       if (!api) throw new Error('Map library unavailable');
+      // MapLibre 5.9 needs the RTL worker to shape connected Arabic glyphs
+      // and order text before vector-tile labels are laid out.
+      await api.setRTLTextPlugin('/assets/mapbox-gl-rtl-text-0.3.0.js', false);
+      if (state !== 'pending') return;
       map = new api.Map({
         container:panel,
         style:'/assets/contact-map-style.json',

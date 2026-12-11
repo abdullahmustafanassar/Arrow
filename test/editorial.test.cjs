@@ -77,3 +77,17 @@ test('Contact map offers a lazy high-resolution vector map and a basic fallback'
   assert.match(source, /integrity = 'sha384-'/);
   assert.doesNotMatch(html, /Open in Google Maps/);
 });
+
+test('Contact map shapes Arabic and prefers local labels without losing English fallbacks', () => {
+  const source = fs.readFileSync('dist/assets/contact-map.js', 'utf8');
+  const plugin = 'mapbox-gl-rtl-text-0.3.0';
+  assert.ok(source.indexOf('await api.setRTLTextPlugin') < source.indexOf('new api.Map'));
+  assert.ok(source.includes(`await api.setRTLTextPlugin('/assets/${plugin}.js', false)`));
+  assert.ok(fs.statSync(`dist/assets/${plugin}.js`).size > 0);
+  assert.ok(fs.statSync(`dist/assets/${plugin}-license.txt`).size > 0);
+  const style = JSON.parse(fs.readFileSync('dist/assets/contact-map-style.json', 'utf8'));
+  const fields = ['coalesce', ['get','name:ar'], ['get','name_ar'], ['get','name:nonlatin'], ['get','name_en'], ['get','name:latin'], ['get','name']];
+  for (const id of ['highway-name-major', 'highway-name-minor', 'label_other', 'label_city', 'airport']) {
+    assert.deepEqual(style.layers.find(l => l.id === id).layout['text-field'], fields, id);
+  }
+});
