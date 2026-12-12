@@ -47,3 +47,16 @@ test('Arabic uses locally hosted Cairo; footer contact follows the social icons'
     if(locale)assert.match(page,/id="foot-contact-heading">بيانات التواصل/);
   }
 });
+
+test('public pages deter mouse right-click without blocking editing or keyboard menus',()=>{
+  const vm=require('node:vm');
+  let handle;
+  const document={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:(name,fn)=>{if(name==='contextmenu')handle=fn;}};
+  vm.runInNewContext(fs.readFileSync('dist/assets/app.js','utf8'),{document});
+  assert.equal(typeof handle,'function');
+  const trigger=(button,editable)=>{let canceled=false;handle({button,target:{closest:()=>editable},preventDefault(){canceled=true;}});return canceled;};
+  assert.equal(trigger(2,false),true);
+  assert.equal(trigger(2,true),false);
+  assert.equal(trigger(0,false),false);
+  for(const file of collect('dist'))assert.match(fs.readFileSync(file,'utf8'),/<script src="\/assets\/app\.js" defer><\/script>/,file);
+});

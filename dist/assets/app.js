@@ -1,3 +1,10 @@
+// This only suppresses the pointer context menu; public assets are still public.
+document.addEventListener('contextmenu', event => {
+  if (event.button !== 2) return;
+  if (event.target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+  event.preventDefault();
+});
+
 const menu=document.querySelector('#nav-toggle'), nav=document.querySelector('#primary-nav');
 if(menu&&nav){
   menu.addEventListener('click',()=>{const on=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(on));nav.classList.toggle('open',on);});

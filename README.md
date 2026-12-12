@@ -23,3 +23,5 @@ Open http://localhost:8000. Deploy `dist/` to a static host that supports direct
 - `dist/assets`: styles, scripts, licensed fonts, logo and WebP screenshots.
 
 The contact page creates local copy/download project briefs. It does not submit them to a server. Connect Arrow Solutions’ official inbox or form service before accepting public inquiries.
+
+The public pages suppress mouse right-click on non-editable page content as a casual deterrent. Standard menus remain available in form controls and by keyboard. This is not access control: browsers still receive the HTML, scripts, and public media. Keep genuinely private assets behind authenticated, server-side access.
