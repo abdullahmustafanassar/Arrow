@@ -19,7 +19,7 @@ export function alternateLinks(origin,p) {
 export function languageSwitch(p,arabic=false) {
   const href=arabic?p:arabicPath(p);
   const lang=arabic?'en':'ar';
-  return '<a class="language-switch" href="'+href+'" hreflang="'+lang+'" lang="'+lang+'" dir="'+(arabic?'ltr':'rtl')+'" aria-label="'+(arabic?'Switch to English':'التبديل إلى العربية')+'">'+(arabic?'English':'العربية')+'</a>';
+  return '<a class="language-switch" href="'+href+'" hreflang="'+lang+'" lang="'+lang+'" dir="'+(arabic?'ltr':'rtl')+'" aria-label="'+(arabic?'Switch to English':'التبديل إلى العربية')+'">'+(arabic?'<img src="/assets/flags/us.svg" alt="" width="28" height="21">':'<img src="/assets/flags/eg.svg" alt="" width="28" height="21">')+'</a>';
 }
 
 // The input is our own static renderer's HTML. Preserve structured data, script,

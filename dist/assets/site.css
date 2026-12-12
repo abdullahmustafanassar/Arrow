@@ -254,3 +254,7 @@ textarea{min-height:125px;resize:vertical}
 @media(max-width:1040px){.top .wrap{gap:12px}.top .language-switch{padding-inline:.55rem}}
 @media(max-width:760px){.top .nav-toggle{margin-inline-start:auto}[dir="rtl"] .hero h1{font-size:clamp(3rem,10vw,5.3rem)}}
 @media(max-width:375px){.top .wrap{gap:6px}.top .logo{font-size:1.1rem}.top .logo svg{width:24px;height:24px}.top .nav-toggle,.top .language-switch{padding-inline:.4rem}}
+
+.top .language-switch{width:44px;height:44px;min-height:44px;padding:0;box-sizing:border-box}
+.top .language-switch img{display:block;width:28px;height:21px;border-radius:2px;box-shadow:0 0 0 1px #ffffff38}
+.top .language-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

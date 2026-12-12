@@ -21,7 +21,7 @@ async function handler(req,res) {
   res.setHeader('X-Robots-Tag','noindex');
   const send=(status,data)=>res.status(status).json(data);
   const {RESEND_API_KEY,ARROW_CONTACT_FROM,TURNSTILE_SITE_KEY,TURNSTILE_SECRET_KEY}=process.env;
-  const ready=Boolean(RESEND_API_KEY && ARROW_CONTACT_FROM && TURNSTILE_SITE_KEY && TURNSTILE_SECRET_KEY);
+  const ready=process.env.ARROW_CONTACT_LIVE==='1' && Boolean(RESEND_API_KEY && ARROW_CONTACT_FROM && TURNSTILE_SITE_KEY && TURNSTILE_SECRET_KEY);
   if(req.method==='GET') return send(200,ready?{enabled:true,siteKey:TURNSTILE_SITE_KEY}:{enabled:false});
   if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return send(405,{error:'Method not allowed.'});}
   if(!allowedOrigins.has(req.headers.origin)) return send(403,{error:'Open the Arrow contact page to send a message.'});

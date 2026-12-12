@@ -27,3 +27,11 @@ test('Arabic contact keeps enquiry field values stable and shares valid form and
   assert.match(ar,/href="mailto:info@arrowsolutions-eg\.com"/);
   assert.match(ar,/جارٍ تحميل خريطة مصر الجديدة…/);
 });
+
+test('locale links use decorative Egyptian and U.S. flags with accessible labels',()=>{
+  const en=fs.readFileSync('dist/index.html','utf8');
+  const ar=fs.readFileSync('dist/ar/index.html','utf8');
+  assert.match(en,/aria-label="التبديل إلى العربية"><img src="\/assets\/flags\/eg\.svg" alt="" width="28" height="21"><\/a>/);
+  assert.match(ar,/aria-label="Switch to English"><img src="\/assets\/flags\/us\.svg" alt="" width="28" height="21"><\/a>/);
+  for(const flag of ['eg','us'])assert.match(fs.readFileSync(`dist/assets/flags/${flag}.svg`,'utf8'),/<svg\b/);
+});

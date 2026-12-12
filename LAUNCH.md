@@ -18,4 +18,4 @@ The contact page displays the owner-confirmed Heliopolis address, mobile and inb
 - A working recipient mailbox at `info@arrowsolutions-eg.com`; configure inbound MX using the mailbox host's current records.
 - `RESEND_API_KEY` (sensitive) and `ARROW_CONTACT_FROM` (for example, a sender on a verified sending subdomain). Resend sender DNS is separate from the mailbox's inbound MX.
 - Cloudflare Turnstile `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (secret). Allow the production hostnames in the widget settings.
-Redeploy after adding variables. Submit one synthetic enquiry and check delivery in the destination mailbox or provider delivery log. API acceptance alone is not a receipt. Never put secrets in GitHub.
+After Resend confirms the sending domain is verified, set `ARROW_CONTACT_LIVE=1` in Production. Keep it unset while verification is pending so unrelated site releases do not enable a form that cannot send. Redeploy after adding variables. Submit one synthetic enquiry and check delivery in the destination mailbox or provider delivery log. API acceptance alone is not a receipt. Never put secrets in GitHub.

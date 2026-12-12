@@ -9,13 +9,15 @@ const run=async(method,values=body,from=origin)=>{
  return {status,data};
 };
 test('fails closed when mail or anti-spam configuration is missing',async()=>{
- for(const k of ['RESEND_API_KEY','ARROW_CONTACT_FROM','TURNSTILE_SITE_KEY','TURNSTILE_SECRET_KEY'])delete process.env[k];
+ for(const k of ['ARROW_CONTACT_LIVE','RESEND_API_KEY','ARROW_CONTACT_FROM','TURNSTILE_SITE_KEY','TURNSTILE_SECRET_KEY'])delete process.env[k];
  const out=await run('GET');
  assert.deepEqual(out,{status:200,data:{enabled:false}});
  assert.equal((await run('POST')).status,503);
 });
 test('validates form, checks verification, and sends branded email with a fixed recipient',async()=>{
  Object.assign(process.env,{RESEND_API_KEY:'mock-only',ARROW_CONTACT_FROM:'Arrow Solutions <forms@example.com>',TURNSTILE_SITE_KEY:'site-visible',TURNSTILE_SECRET_KEY:'mock-only'});
+ assert.deepEqual((await run('GET')).data,{enabled:false});
+ process.env.ARROW_CONTACT_LIVE='1';
  assert.deepEqual((await run('GET')).data,{enabled:true,siteKey:'site-visible'});
  const saved=global.fetch;
  let calls=0,payload;
