@@ -107,9 +107,9 @@ body { isolation:isolate; }
 :is(.hero,.intro,.intro.dark,.block,.about-band,.svc-band,.contact-content,.closer) {
   position:relative;color:var(--ink);background:none;border:0;
 }
-/* Clear logo-tinted glass lets the live circuit field stay sharp. */
+/* Deep lilac tint keeps the moving dots visible without a blur. */
 .closer:not(.closer-custom) {
-  background:color-mix(in srgb,var(--accent) 25%,transparent);
+  background:rgb(110 79 164 / 25%);
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
 }
@@ -198,14 +198,14 @@ body { isolation:isolate; }
 
 /* Keep the four footer groups on one start line and mirrored in Arabic. */
 .foot .footgrid {
-  grid-template-columns:minmax(0,1.38fr) minmax(0,.86fr) minmax(0,1.07fr) minmax(0,1.14fr);
-  align-items:start;justify-items:stretch;gap:clamp(20px,3.4vw,52px);
+  grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr)) minmax(0,1.12fr);
+  align-items:start;justify-items:stretch;column-gap:clamp(20px,3vw,48px);row-gap:32px;
 }
 .foot .footgrid > :is(.foot-about,.foot-links,.foot-social) {grid-column:auto;min-width:0;margin:0;text-align:start;align-self:start}
-.foot .footgrid h2 {line-height:1.35;margin-block:0 12px}
+.foot .footgrid h2 {line-height:1.35;margin:0 0 12px;padding:0}
 .foot .foot-links ul {gap:6px}
 .foot .foot-about p {margin:0}
-.foot .footer-logo {padding:4px;margin-block-start:-4px}
+.foot .footgrid .footer-logo {display:grid;inline-size:max-content;max-inline-size:100%;padding:0;margin:0 0 12px;line-height:0}
 @media(max-width:930px) {
   .foot .footgrid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
 }
@@ -247,9 +247,10 @@ body { isolation:isolate; }
   color: #1a0f2d;
   box-shadow: 0 4px 18px #100c1b66;
 }
-.whatsapp-float svg { inline-size: 37px; block-size: 37px; }
+.whatsapp-float svg { display:block; inline-size:34px; block-size:34px; }
 .whatsapp-float:hover { background: #eae3ff; }
 .whatsapp-float:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 @media (min-width: 900px) {
   .whatsapp-float { right: 24px; bottom: 24px; inline-size: 60px; block-size: 60px; }
+  .whatsapp-float svg { inline-size:37px; block-size:37px; }
 }

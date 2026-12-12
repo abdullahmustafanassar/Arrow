@@ -157,7 +157,7 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
 
 test('only the standard project call to action gets the translucent brand overlay', () => {
   const css=fs.readFileSync('dist/assets/appearance.css','utf8');
-  assert.match(css,/\.closer:not\(\.closer-custom\)\s*\{[^}]*background:color-mix\(in srgb,var\(--accent\) 25%,transparent\)/);
+  assert.match(css,/\.closer:not\(\.closer-custom\)\s*\{[^}]*background:rgb\(110 79 164 \/ 25%\)/);
   assert.doesNotMatch(css,/about-glass-tint|\.block\.about-band\s*\{/);
   assert.match(css,/\.foot\s*\{[^}]*background:var\(--footer\)/);
   for(const locale of ['', 'ar/']){
