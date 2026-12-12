@@ -247,7 +247,7 @@ body { isolation:isolate; }
   color: #1a0f2d;
   box-shadow: 0 4px 18px #100c1b66;
 }
-.whatsapp-float svg { inline-size: 29px; block-size: 29px; }
+.whatsapp-float svg { inline-size: 37px; block-size: 37px; }
 .whatsapp-float:hover { background: #eae3ff; }
 .whatsapp-float:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 @media (min-width: 900px) {
