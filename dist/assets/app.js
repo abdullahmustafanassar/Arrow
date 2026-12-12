@@ -30,10 +30,28 @@ if(form){
 }
 
 
-// One decorative galaxy per page. The pointer affects position only.
+// Brief decorative intro; after four seconds only direct pointer input moves the dots.
 (() => {
   const host = document.querySelector('.apex-canvas');
   if (!host || typeof window.ResizeObserver !== 'function') return;
+  const player = document.querySelector('.apex-hero-art > svg');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const root = document.documentElement;
+  const INTRO_MS = 4400;
+  const started = performance.now();
+  const deadline = started + INTRO_MS;
+  let finished = motion.matches;
+  const canMove = () => !motion.matches;
+  const canDrift = time => !finished && canMove() && time < deadline;
+  const stopIntro = () => {
+    finished = true;
+    root.classList.remove('motion-intro');
+    player?.pauseAnimations?.();
+  };
+  if (!finished) root.classList.add('motion-intro');
+  else stopIntro();
+
   const canvas = document.createElement('canvas');
   canvas.className = 'galaxy-particle-field';
   canvas.setAttribute('aria-hidden', 'true');
@@ -42,24 +60,7 @@ if(form){
   host.prepend(canvas);
   host.classList.add('has-particle-field');
 
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const root = document.documentElement;
-  const motionKey = 'arrow-background-motion';
-  let preferredPause = false;
-  try { preferredPause = localStorage.getItem(motionKey) === 'paused'; } catch {}
-  const canMove = () => !motion.matches && !preferredPause;
-  const button = document.createElement('button');
-  button.className = 'motion-switch';
-  button.type = 'button';
-  const ar = root.lang === 'ar';
-  const pauseLabel = ar ? 'إيقاف حركة الخلفية' : 'Pause background motion';
-  const playLabel = ar ? 'تشغيل حركة الخلفية' : 'Resume background motion';
-  const pauseMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>';
-  const playMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>';
-  document.querySelector('.foot .legal')?.append(button);
-
-  let width = 0, height = 0, frame = 0, mouse = null, dots = [], color, last = 0, age = 0, panX = 0, panY = 0;
+  let width = 0, height = 0, frame = 0, mouse = null, dots = [], color, last = 0, age = 0;
   const random = n => {
     const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
     return x - Math.floor(x);
@@ -68,15 +69,13 @@ if(form){
   const repaint = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(draw); };
   function draw(time) {
     frame = 0;
-    const moving = canMove();
-    const elapsed = last ? (time - last) / 1000 : 0;
-    if (moving && last && elapsed < .030) { repaint(); return; }
-    if (moving) age += Math.min(elapsed, .060);
-    last = moving ? time : 0;
-    const goalX = moving && mouse ? (mouse.x / Math.max(1,width) * 2 - 1) * 27 : 0;
-    const goalY = moving && mouse ? (mouse.y / Math.max(1,height) * 2 - 1) * 19 : 0;
-    panX += (goalX - panX) * (moving ? .13 : 1);
-    panY += (goalY - panY) * (moving ? .13 : 1);
+    const moving = canDrift(time);
+    const elapsed = last ? time - last : Infinity;
+    if (moving && elapsed < 30) { repaint(); return; }
+    if (moving) { age = Math.min((time - started) / 1000, INTRO_MS / 1000); last = time; }
+    else if (!finished) stopIntro();
+    const panX = canMove() && mouse ? (mouse.x / Math.max(1,width) * 2 - 1) * 27 : 0;
+    const panY = canMove() && mouse ? (mouse.y / Math.max(1,height) * 2 - 1) * 19 : 0;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
     for (const p of dots) {
@@ -122,41 +121,32 @@ if(form){
     color = getComputedStyle(host).getPropertyValue('--circuit-beam').trim() || '#beaaFF';
     repaint();
   };
-  const clearPointer = () => { mouse = null; };
-  const syncMotion = () => {
-    clearPointer();
-    last = 0;
-    root.dataset.motion = canMove() ? 'playing' : 'paused';
-    button.hidden = motion.matches;
-    const label = canMove() ? pauseLabel : playLabel;
-    button.title = label;
-    button.setAttribute('aria-label', label);
-    button.innerHTML = canMove() ? pauseMark : playMark;
-    repaint();
-  };
+  const clearPointer = () => { if (mouse) { mouse = null; repaint(); } };
   window.addEventListener('pointermove', event => {
     if (!canMove() || !fine.matches || event.pointerType !== 'mouse') return;
     const rect = host.getBoundingClientRect();
     mouse = {x:event.clientX - rect.left, y:event.clientY - rect.top};
+    repaint();
   }, {passive:true});
   root.addEventListener('pointerleave', clearPointer, {passive:true});
   window.addEventListener('blur', clearPointer);
   document.addEventListener('visibilitychange', () => {
     clearPointer();
     last = 0;
-    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
-    else repaint();
+    if (document.hidden) {
+      stopIntro();
+      if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    } else repaint();
   });
-  motion.addEventListener('change', syncMotion);
+  motion.addEventListener('change', () => {
+    clearPointer();
+    if (motion.matches) stopIntro();
+    repaint();
+  });
   fine.addEventListener('change', clearPointer);
-  button.addEventListener('click', () => {
-    preferredPause = !preferredPause;
-    try { localStorage.setItem(motionKey,preferredPause ? 'paused':'playing'); } catch {}
-    syncMotion();
-  });
+  if (!finished) setTimeout(stopIntro, INTRO_MS);
   new MutationObserver(palette).observe(root, {attributes:true,attributeFilter:['data-theme']});
   new ResizeObserver(resize).observe(host);
   palette();
   resize();
-  syncMotion();
 })();

@@ -113,7 +113,7 @@ body { isolation:isolate; }
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
 }
-.foot {color:var(--muted);background:var(--footer);}
+.foot {color:var(--muted);background:var(--footer);border-top:0;}
 .top {background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;}
 .foot .legal {border-top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
 .hero,.intro {overflow:hidden;}
@@ -225,11 +225,9 @@ body { isolation:isolate; }
 .galaxy-particle-field {
   position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
 }
-/* Keep the control below the footer links, not in the menu. */
-[data-motion="paused"] .circuit-motion {display:none}
-.foot .motion-switch {
-  display:grid;place-items:center;width:44px;height:44px;flex:none;
-  border:0;border-radius:8px;padding:0;background:transparent;color:var(--muted);
+/* Static by default and whenever reduced motion is enabled. */
+.circuit-motion {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .motion-intro .circuit-motion {visibility:visible;animation:circuit-intro-end 4.4s step-end both}
 }
-.foot .motion-switch svg {width:19px;height:19px;display:block}
-.foot .motion-switch:hover {color:var(--emphasis)}
+@keyframes circuit-intro-end {to {visibility:hidden}}

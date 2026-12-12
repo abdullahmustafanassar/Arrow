@@ -142,8 +142,11 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
   assert.match(script,/prefers-reduced-motion: reduce/);
   assert.match(script,/if \(moving\) repaint\(\)/);
   assert.match(script,/ctx.arc\(px, py, p.r, 0/);
-  assert.match(script,/arrow-background-motion/);
-  assert.match(script,/querySelector\('.foot \.legal'\)\?\.append\(button\)/);
+  assert.match(script,/INTRO_MS = 4400/);
+  assert.match(script,/time < deadline/);
+  assert.match(script,/pauseAnimations/);
+  assert.match(css,/circuit-intro-end 4\.4s step-end/);
+  assert.doesNotMatch(css + script,/motion-switch|Pause background motion|Resume background motion/);
   for (const page of ['dist/index.html','dist/ar/index.html']){
     const html=fs.readFileSync(page,'utf8');
     assert.match(html,/class="apex-lockup"[^>]+scale\(1.38\)/);
