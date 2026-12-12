@@ -231,3 +231,25 @@ body { isolation:isolate; }
   .motion-intro .circuit-motion {visibility:visible;animation:circuit-intro-end 4.4s step-end both}
 }
 @keyframes circuit-intro-end {to {visibility:hidden}}
+
+/* WhatsApp stays in the physical bottom-right corner in both languages. */
+.whatsapp-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  inline-size: 54px;
+  block-size: 54px;
+  border-radius: 50%;
+  background: #beaaff;
+  color: #1a0f2d;
+  box-shadow: 0 4px 18px #100c1b66;
+}
+.whatsapp-float svg { inline-size: 29px; block-size: 29px; }
+.whatsapp-float:hover { background: #eae3ff; }
+.whatsapp-float:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+@media (min-width: 900px) {
+  .whatsapp-float { right: 24px; bottom: 24px; inline-size: 60px; block-size: 60px; }
+}
