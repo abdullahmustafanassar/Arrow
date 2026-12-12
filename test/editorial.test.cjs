@@ -58,8 +58,10 @@ test('Every generated page has the shared theme control and branded field, not a
     const html = fs.readFileSync('dist/'+f, 'utf8');
     const main = html.split('<main id="content">')[1];
     const header = main.split('</section>')[0];
-    assert.ok(/class="apex-field(?: apex-field-hero)?" aria-hidden="true"/.test(header),f);
-    assert.ok(main.match(/class="apex-field/g).length >= 2,f);
+    assert.equal((html.match(/class="apex-canvas" aria-hidden="true"/g) || []).length,1,f);
+    assert.ok(html.indexOf('class="apex-canvas"') < html.indexOf('<main id="content">'),f);
+    assert.doesNotMatch(main,/class="apex-(?:field|canvas)"/,f);
+    assert.match(html,/<animateMotion[^>]*repeatCount="indefinite"/,f);
     assert.ok(/<h1[ >]/.test(header),f);
     assert.ok(!/<video |hero-tech-|hero-media/.test(html),f);
     assert.ok(/class="header-tools"><a class="language-switch"[\s\S]*?<button class="theme-switch"/.test(html),f);
@@ -96,4 +98,19 @@ test('Contact map shapes Arabic and prefers local labels without losing English 
   for (const id of ['highway-name-major', 'highway-name-minor', 'label_other', 'label_city', 'airport']) {
     assert.deepEqual(style.layers.find(l => l.id === id).layout['text-field'], fields, id);
   }
+});
+
+test('Apex hero preserves the exact geometric tile and the background respects reduced motion', () => {
+  const en=fs.readFileSync('dist/index.html','utf8');
+  const ar=fs.readFileSync('dist/ar/index.html','utf8');
+  for (const html of [en,ar]) {
+    assert.match(html, /class="circuit-tile-halo" d="M483 322 570 409 483 496 396 409Z"/);
+    assert.match(html, /class="circuit-tile" d="M483 330 562 409 483 488 404 409Z"/);
+    assert.match(html, /class="circuit-tile-inset" d="M483 337 555 409 483 481 411 409Z"/);
+    assert.equal((html.match(/class="circuit-diamond"/g) || []).length,8);
+  }
+  const css=fs.readFileSync('dist/assets/appearance.css','utf8');
+  assert.match(css,/\.apex-canvas\s*\{[^}]*position:fixed/);
+  assert.match(css,/prefers-reduced-motion:\s*reduce[^}]*\.circuit-motion\s*\{\s*display:none/);
+  assert.match(css,/:is\(\.hero,\.intro,\.intro\.dark,\.block,\.about-band,\.svc-band,\.contact-content,\.closer,\.foot\)\s*\{[^}]*background:none;border:0/);
 });

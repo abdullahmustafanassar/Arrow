@@ -21,9 +21,9 @@ Open http://localhost:8000. Deploy `dist/` to a static host that supports direct
 - `src/content.json`: services and original articles.
 - `build.mjs`: builds navigation and HTML routes.
 - `dist/assets`: styles, scripts, licensed fonts, logo and WebP screenshots.
-- `src/appearance.mjs`: shared Apex artwork, decorative fields and theme controls.
+- `src/appearance.mjs`: shared Apex diamond emblem, continuous circuit canvas and theme controls.
 
-The site defaults to the dark theme. The icon next to the flag saves a light/dark choice in this browser, shared by both languages. Decorative shapes use SVG instead of video and stay still with reduced motion enabled.
+The site defaults to the dark theme. The icon next to the flag saves a light/dark choice in this browser, shared by both languages. An uninterrupted dot-matrix and lilac circuit canvas runs behind every page, including the footer. Decorative signals use lightweight vector art instead of video, and moving signals are hidden under reduced motion.
 
 The contact page creates local copy/download project briefs. It does not submit them to a server. Connect Arrow Solutions’ official inbox or form service before accepting public inquiries.
 

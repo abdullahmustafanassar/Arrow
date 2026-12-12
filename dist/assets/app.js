@@ -28,14 +28,3 @@ if(form){
     const a=document.createElement('a');a.href=url;a.download='Arrow-Solutions-Project-Brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Brief downloaded. Nothing was sent.';});
   document.querySelector('#copy-brief').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(compose());status.textContent='Brief copied. Nothing was sent.';}catch{status.textContent='Clipboard is unavailable. You can download your brief instead.';}});
 }
-
-// Each band moves once as it enters view, then remains still.
-if (typeof IntersectionObserver === 'function') {
-  const observer = new IntersectionObserver(entries => {
-    entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
-      target.classList.add('apex-in-view');
-      observer.unobserve(target);
-    });
-  }, {rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.apex-field').forEach(field => observer.observe(field));
-}
