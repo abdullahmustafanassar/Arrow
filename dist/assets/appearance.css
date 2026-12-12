@@ -107,11 +107,11 @@ body { isolation:isolate; }
 :is(.hero,.intro,.intro.dark,.block,.about-band,.svc-band,.contact-content,.closer) {
   position:relative;color:var(--ink);background:none;border:0;
 }
-/* The standard project CTA spans the viewport; its content stays fully opaque. */
+/* Clear logo-tinted glass lets the live circuit field stay sharp. */
 .closer:not(.closer-custom) {
   background:color-mix(in srgb,var(--accent) 25%,transparent);
-  -webkit-backdrop-filter:blur(5px);
-  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
 .foot {color:var(--muted);background:var(--footer);}
 .top {background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;}
