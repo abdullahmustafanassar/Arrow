@@ -103,30 +103,12 @@
     },
     "author": "Rodrigo Rodrigues | WOLF Λ R T"
   },
-  "about-meeting": {
-    "source": "https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4",
-    "photographer": "Campaign Creators",
-    "alt": "A presenter leads a business meeting at a table with laptops",
-    "src": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?fit=max&w=1600&q=86&fm=jpg",
-    "license": "Unsplash License",
-    "license_url": "https://unsplash.com/license",
-    "raw_size": [
-      1400,
-      934
-    ],
-    "description": "Illustrative stock photography; the people shown are not identified as Arrow staff.",
+  "about-boardroom": {
+    "alt": "Illustration of suited professionals meeting in a double-height boardroom overlooking the city",
+    "description": "AI-generated illustration. The people and office are fictional and are not presented as Arrow Solutions staff or premises.",
     "files": {
-      "480": {
-        "path": "about-meeting-480.webp",
-        "width": 480,
-        "height": 270
-      },
-      "1080": {
-        "path": "about-meeting-1080.webp",
-        "width": 1080,
-        "height": 608
-      }
-    },
-    "author": "Campaign Creators"
+      "480": {"path":"about-boardroom-480.webp","width":480,"height":270},
+      "1080": {"path":"about-boardroom-1080.webp","width":1080,"height":608}
+    }
   }
 }

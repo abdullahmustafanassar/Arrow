@@ -29,7 +29,8 @@ if(form){
   document.querySelector('#copy-brief').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(compose());status.textContent='Brief copied. Nothing was sent.';}catch{status.textContent='Clipboard is unavailable. You can download your brief instead.';}});
 }
 
-// One decorative galaxy per page, event-driven: no animation frames while idle.
+
+// One decorative galaxy per page. The pointer affects position only.
 (() => {
   const host = document.querySelector('.apex-canvas');
   if (!host || typeof window.ResizeObserver !== 'function') return;
@@ -44,44 +45,50 @@ if(form){
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const root = document.documentElement;
-  const canMove = () => !motion.matches && fine.matches;
-  let width = 0, height = 0, frame = 0, mouse = null, dots = [], color;
+  const motionKey = 'arrow-background-motion';
+  let preferredPause = false;
+  try { preferredPause = localStorage.getItem(motionKey) === 'paused'; } catch {}
+  const canMove = () => !motion.matches && !preferredPause;
+  const button = document.createElement('button');
+  button.className = 'motion-switch';
+  button.type = 'button';
+  const ar = root.lang === 'ar';
+  const pauseLabel = ar ? 'إيقاف حركة الخلفية' : 'Pause background motion';
+  const playLabel = ar ? 'تشغيل حركة الخلفية' : 'Resume background motion';
+  const pauseMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>';
+  const playMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>';
+  document.querySelector('.header-tools')?.append(button);
+
+  let width = 0, height = 0, frame = 0, mouse = null, dots = [], color, last = 0, age = 0, panX = 0, panY = 0;
   const random = n => {
     const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
     return x - Math.floor(x);
   };
-  const repaint = () => { if (!frame) frame = requestAnimationFrame(draw); };
-  function draw() {
+  const wrap = (p, max) => ((p + 14) % (max + 28) + max + 28) % (max + 28) - 14;
+  const repaint = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(draw); };
+  function draw(time) {
     frame = 0;
+    const moving = canMove();
+    const elapsed = last ? (time - last) / 1000 : 0;
+    if (moving && last && elapsed < .030) { repaint(); return; }
+    if (moving) age += Math.min(elapsed, .060);
+    last = moving ? time : 0;
+    const goalX = moving && mouse ? (mouse.x / Math.max(1,width) * 2 - 1) * 27 : 0;
+    const goalY = moving && mouse ? (mouse.y / Math.max(1,height) * 2 - 1) * 19 : 0;
+    panX += (goalX - panX) * (moving ? .13 : 1);
+    panY += (goalY - panY) * (moving ? .13 : 1);
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
-    let settling = false;
     for (const p of dots) {
-      let dx = 0, dy = 0, glow = 0;
-      if (mouse && canMove()) {
-        const x = p.x - mouse.x, y = p.y - mouse.y;
-        const distance = Math.hypot(x, y);
-        glow = Math.max(0, 1 - distance / 155);
-        if (distance > .1 && glow > 0) {
-          const force = 42 * glow * glow;
-          dx = x / distance * force;
-          dy = y / distance * force;
-        }
-      }
-      const blend = motion.matches ? 1 : .21;
-      p.dx += (dx - p.dx) * blend;
-      p.dy += (dy - p.dy) * blend;
-      p.glow += (glow - p.glow) * blend;
-      if (Math.abs(dx - p.dx) <= .08) p.dx = dx;
-      if (Math.abs(dy - p.dy) <= .08) p.dy = dy;
-      if (Math.abs(glow - p.glow) <= .006) p.glow = glow;
-      settling ||= p.dx !== dx || p.dy !== dy || p.glow !== glow;
-      ctx.globalAlpha = p.alpha + p.glow * .52;
+      // Different travel speeds suggest depth without ever changing the dot radius.
+      const px = wrap(p.x + p.vx * age + Math.sin(age * .31 + p.phase) * 4 - Math.sin(p.phase) * 4 + panX * p.depth, width);
+      const py = wrap(p.y + p.vy * age + panY * p.depth, height);
+      ctx.globalAlpha = p.alpha;
       ctx.beginPath();
-      ctx.arc(p.x + p.dx, p.y + p.dy, p.r + p.glow * .85, 0, Math.PI * 2);
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    if (settling && !motion.matches) repaint();
+    if (moving) repaint();
   }
   function resize() {
     const bounds = host.getBoundingClientRect();
@@ -98,33 +105,58 @@ if(form){
       const n = ++i;
       if (random(n * 7) > .57) continue;
       dots.push({
-        x: x + random(n * 3) * gap * .76,
-        y: y + random(n * 5) * gap * .76,
-        r: .85 + random(n * 11) * .75,
-        alpha: .21 + random(n * 13) * .23,
-        dx:0, dy:0, glow:0,
+        x:x + random(n * 3) * gap * .76,
+        y:y + random(n * 5) * gap * .76,
+        r:.85 + random(n * 11) * .75,
+        alpha:.21 + random(n * 13) * .23,
+        vx:(random(n * 19) - .5) * 12,
+        vy:(random(n * 23) - .44) * 11 - 2,
+        phase:random(n * 17) * Math.PI * 2,
+        depth:.43 + random(n * 29) * .57,
       });
     }
+    last = 0;
     repaint();
   }
   const palette = () => {
     color = getComputedStyle(host).getPropertyValue('--circuit-beam').trim() || '#beaaFF';
     repaint();
   };
-  const reset = () => { mouse = null; repaint(); };
+  const clearPointer = () => { mouse = null; };
+  const syncMotion = () => {
+    clearPointer();
+    last = 0;
+    root.dataset.motion = canMove() ? 'playing' : 'paused';
+    button.hidden = motion.matches;
+    const label = canMove() ? pauseLabel : playLabel;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = canMove() ? pauseMark : playMark;
+    repaint();
+  };
   window.addEventListener('pointermove', event => {
-    if (!canMove() || event.pointerType !== 'mouse') return;
+    if (!canMove() || !fine.matches || event.pointerType !== 'mouse') return;
     const rect = host.getBoundingClientRect();
     mouse = {x:event.clientX - rect.left, y:event.clientY - rect.top};
-    repaint();
   }, {passive:true});
-  root.addEventListener('pointerleave', reset, {passive:true});
-  window.addEventListener('blur', reset);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
-  motion.addEventListener('change', reset);
-  fine.addEventListener('change', reset);
-  new MutationObserver(palette).observe(root, {attributes:true, attributeFilter:['data-theme']});
+  root.addEventListener('pointerleave', clearPointer, {passive:true});
+  window.addEventListener('blur', clearPointer);
+  document.addEventListener('visibilitychange', () => {
+    clearPointer();
+    last = 0;
+    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else repaint();
+  });
+  motion.addEventListener('change', syncMotion);
+  fine.addEventListener('change', clearPointer);
+  button.addEventListener('click', () => {
+    preferredPause = !preferredPause;
+    try { localStorage.setItem(motionKey,preferredPause ? 'paused':'playing'); } catch {}
+    syncMotion();
+  });
+  new MutationObserver(palette).observe(root, {attributes:true,attributeFilter:['data-theme']});
   new ResizeObserver(resize).observe(host);
   palette();
   resize();
+  syncMotion();
 })();

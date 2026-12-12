@@ -172,7 +172,13 @@ textarea{min-height:125px;resize:vertical}
 
 /* About Arrow and the photo-led journal. */
 .about-band{background:linear-gradient(120deg,#eee8ff 0%,#f7f3ff 65%,#fff 100%);border-block:1px solid var(--rule)}
-.about-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(26px,5vw,76px);align-items:center}
+.about-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(26px,5vw,76px);align-items:stretch}
+.about-split .about-photo{position:relative;min-block-size:clamp(320px,25vw,400px)}
+.about-split .about-photo img{position:absolute;inset:0;height:100%;object-position:50% 52%}
+.about-split .about-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.about-split .about-copy:has(.btn){justify-content:flex-start}
+.about-split .about-copy:has(.btn) p:last-of-type{padding-block-end:1.2rem}
+.about-split .about-copy .btn{margin-block-start:auto}
 .about-photo,.journal-cover{margin:0;min-width:0}
 .about-photo img,.journal-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 12px 34px #31215b19}
 .journal-cover figcaption{margin-top:11px;font-size:.78rem;color:var(--muted)}
@@ -196,7 +202,14 @@ textarea{min-height:125px;resize:vertical}
 .journal-card-text h2,.journal-card-text h3{font-size:clamp(1.3rem,2vw,1.85rem);margin:.15em 0 .2em;letter-spacing:-.045em;line-height:1.08}
 .journal-cover{margin-bottom:clamp(24px,5vw,46px)}
 @media(max-width:1080px){.principles,.journal-grid.journal-with-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.about-split{grid-template-columns:1fr}.about-photo img,.journal-cover img{border-radius:13px}}
+@media(max-width:1000px){
+ .about-split{grid-template-columns:1fr}
+ .about-split .about-photo{min-block-size:0}
+ .about-split .about-photo img{position:static;height:auto}
+ .about-split .about-copy:has(.btn) p:last-of-type{padding-block-end:0}
+ .about-split .about-copy .btn{margin-block-start:1.35rem}
+ .about-photo img,.journal-cover img{border-radius:13px}
+}
 @media(max-width:580px){.journal-grid.journal-with-photos{grid-template-columns:1fr}.principles{gap:10px}.principle{padding:14px}.principle p{font-size:.88rem}}
 @media(max-width:350px){.principles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.journal-picture img{transition:none}.journal-photo-card:hover img{transform:none}}

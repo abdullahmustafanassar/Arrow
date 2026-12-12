@@ -5,16 +5,28 @@ const content = require('../src/content.json');
 const photos = require('../src/photography.json');
 
 test('About section on the homepage and About page has the meeting image and four illustrated principles', () => {
-  for (const file of ['index.html', 'about/index.html']) {
+  for (const file of ['index.html', 'about/index.html','ar/index.html','ar/about/index.html']) {
     const html = fs.readFileSync('dist/' + file, 'utf8');
     const section = html.match(/<section[^>]*id="about-arrow"[\s\S]*?<\/section>/)?.[0];
     assert.ok(section, file);
-    assert.match(section, /about-meeting-480\.webp/);
+    assert.match(section, /about-boardroom-480\.webp/);
     assert.doesNotMatch(section, /<figcaption>/);
     assert.equal((section.match(/class="principle"/g) || []).length, 4);
     assert.equal((section.match(/<span class="svc-icon"><svg /g) || []).length, 4);
     assert.ok(section.indexOf('<figure') < section.indexOf('class="about-copy"'));
-    for (const title of ['Vision', 'Mission', 'Goal', 'Innovation']) assert.ok(section.includes('<h3>' + title + '</h3>'));
+    if (!file.startsWith('ar/')) for (const title of ['Vision', 'Mission', 'Goal', 'Innovation']) assert.ok(section.includes('<h3>' + title + '</h3>'));
+    if (file.startsWith('ar/')) assert.match(section,/صورة توضيحية لاجتماع/);
+  }
+});
+
+test('The About panel loads both optimized boardroom sizes and aligns both columns', () => {
+  const css=fs.readFileSync('dist/assets/site.css','utf8');
+  assert.match(css,/\.about-split\{[^}]*align-items:stretch/);
+  assert.match(css,/\.about-split \.about-copy \.btn\{margin-block-start:auto/);
+  for (const w of [480,1080]) {
+    const b=fs.readFileSync('dist/assets/editorial/about-boardroom-'+w+'.webp');
+    assert.equal(b.toString('ascii',8,12),'WEBP');
+    assert.ok(b.length<200000);
   }
 });
 
@@ -43,6 +55,9 @@ test('All posts have distinct local image pairs, mobile image sources and credit
 test('Homepage stays uncluttered and Contact keeps the actual map and full-width enquiry', () => {
   const home = fs.readFileSync('dist/index.html','utf8');
   assert.match(home, /class="apex-hero-art" aria-hidden="true"/);
+  assert.match(home, /<h1>Arrow Solutions<\/h1><p class="hero-tagline">Together we can<\/p>/);
+  const ar = fs.readFileSync('dist/ar/index.html','utf8');
+  assert.match(ar, /<h1>آرو سوليوشنز<\/h1><p class="hero-tagline">معًا نستطيع<\/p>/);
   assert.doesNotMatch(home, /class="signal"|Pause background video/);
   const page = fs.readFileSync('dist/contact/index.html','utf8');
   assert.match(page, /<iframe [^>]*title="Map of the Heliopolis area in Cairo, Egypt"/);
@@ -125,5 +140,12 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
   assert.match(css,/\.apex-canvas \.apex-canvas-traces \{display:none\}/);
   assert.match(script,/event\.pointerType !== 'mouse'/);
   assert.match(script,/prefers-reduced-motion: reduce/);
-  assert.match(script,/if \(settling && !motion\.matches\) repaint\(\)/);
+  assert.match(script,/if \(moving\) repaint\(\)/);
+  assert.match(script,/ctx.arc\(px, py, p.r, 0/);
+  assert.match(script,/arrow-background-motion/);
+  for (const page of ['dist/index.html','dist/ar/index.html']){
+    const html=fs.readFileSync(page,'utf8');
+    assert.match(html,/class="apex-lockup"[^>]+scale\(1.38\)/);
+    assert.match(html,/class="circuit-local-traces"/);
+  }
 });

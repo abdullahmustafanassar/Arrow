@@ -114,9 +114,9 @@ body { isolation:isolate; }
 @media (prefers-reduced-motion: reduce) { .circuit-motion { display:none; } }
 .hero-grid {min-height:clamp(540px,48vw,690px);gap:clamp(10px,2.5vw,42px)}
 .hero h1 {text-wrap:balance;font-size:clamp(3.8rem,8.6vw,8.6rem);line-height:.91;letter-spacing:-.085em}
-.hero h1 span {color:var(--emphasis)}
 .hero p:not(.label),.intro p:not(.label) {color:var(--muted)}
 .hero .label,.intro .label {color:var(--link)}
+.hero .hero-tagline:not(.label) {color:var(--emphasis);font-size:clamp(1.3rem,2.2vw,2rem);font-weight:700}
 .label::before {background:var(--apex-detail)}
 .intro h1 {max-width:17ch;text-wrap:balance;font-size:clamp(2.65rem,6.8vw,6.35rem)}
 .journal-article section h2 {text-wrap:balance}
@@ -219,5 +219,11 @@ body { isolation:isolate; }
 .galaxy-particle-field {
   position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
 }
-/* Preserve the logo and its double diamond, without the surrounding circuitry. */
-.hero .apex-hero-art :is(.circuit-local-traces,.circuit-frame,.circuit-brackets,.circuit-terminal,.circuit-motion) {display:none}
+/* A small, borderless control lets visitors stop all decorative motion. */
+[data-motion="paused"] .circuit-motion {display:none}
+.top .motion-switch {
+  display:grid;place-items:center;width:44px;height:44px;flex:none;
+  border:0;border-radius:8px;padding:0;background:transparent;color:var(--ink);
+}
+.top .motion-switch svg {width:19px;height:19px;display:block}
+.top .motion-switch:hover {color:var(--emphasis)}
