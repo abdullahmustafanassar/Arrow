@@ -127,7 +127,7 @@ test('Apex hero preserves the exact geometric tile and the background respects r
   const css=fs.readFileSync('dist/assets/appearance.css','utf8');
   assert.match(css,/\.apex-canvas\s*\{[^}]*position:fixed/);
   assert.match(css,/prefers-reduced-motion:\s*reduce[^}]*\.circuit-motion\s*\{\s*display:none/);
-  assert.match(css,/:is\(\.hero,\.intro,\.intro\.dark,\.block,\.about-band,\.svc-band,\.contact-content,\.closer,\.foot\)\s*\{[^}]*background:none;border:0/);
+  assert.match(css,/:is\(\.hero,\.intro,\.intro\.dark,\.block,\.about-band,\.svc-band,\.contact-content,\.closer\)\s*\{[^}]*background:none;border:0/);
 });
 
 test('every page has the shared, non-intercepting galaxy layer over a plain backdrop', () => {
@@ -148,4 +148,11 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
     assert.match(html,/class="apex-lockup"[^>]+scale\(1.38\)/);
     assert.match(html,/class="circuit-local-traces"/);
   }
+});
+
+
+test('About uses a 25% glass tint while the shared footer is solid', () => {
+  const css=fs.readFileSync('dist/assets/appearance.css','utf8');
+  assert.match(css,/\.block\.about-band\s*\{[^}]*background:rgb\(var\(--about-glass-tint\) \/ 25%\)[^}]*backdrop-filter:blur\(12px\)/);
+  assert.match(css,/\.foot\s*\{[^}]*background:var\(--footer\)/);
 });

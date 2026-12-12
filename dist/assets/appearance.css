@@ -26,6 +26,7 @@
   --circuit-icon-shadow:#090615ac;
   --header:#120d20;
   --footer:#0d0917;
+  --about-glass-tint:190 170 255;
   --contact-bg:#171022;
   --theme-rule:#d7caff2e;
   --shadow:#07040e66;
@@ -57,6 +58,7 @@
   --circuit-icon-shadow:#9171c436;
   --header:#fcfaff;
   --footer:#f0e9fc;
+  --about-glass-tint:222 208 250;
   --contact-bg:#f3edfc;
   --theme-rule:#61498931;
   --shadow:#48346b24;
@@ -104,10 +106,16 @@ body { isolation:isolate; }
 .circuit-terminal circle:last-of-type,.circuit-motion circle:last-of-type {fill:currentColor;opacity:.96;}
 .circuit-motion {opacity:.86;}
 .apex-canvas-traces .circuit-terminal {opacity:.58;}
-:is(.hero,.intro,.intro.dark,.block,.about-band,.svc-band,.contact-content,.closer,.foot) {
+:is(.hero,.intro,.intro.dark,.block,.about-band,.svc-band,.contact-content,.closer) {
   position:relative;color:var(--ink);background:none;border:0;
 }
-.foot {color:var(--muted);}
+/* Tint and blur only the backdrop; the About image, text and controls stay crisp. */
+.block.about-band {
+  background:rgb(var(--about-glass-tint) / 25%);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.foot {color:var(--muted);background:var(--footer);}
 .top {background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;}
 .foot .legal {border-top:0;}
 .hero,.intro {overflow:hidden;}
