@@ -29,41 +29,13 @@ if(form){
   document.querySelector('#copy-brief').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(compose());status.textContent='Brief copied. Nothing was sent.';}catch{status.textContent='Clipboard is unavailable. You can download your brief instead.';}});
 }
 
-(() => {
-    const video = document.querySelector('.hero-video');
-    if (!video || navigator.connection?.saveData) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const small = window.matchMedia('(max-width: 760px)');
-    // With no playback controls, limit automatic movement to under five seconds.
-    const finishAt = 4.5;
-    let finished = false;
-    let timer;
-    const finish = () => {
-        finished = true;
-        clearTimeout(timer);
-        video.pause();
-    };
-    const sync = () => {
-        if (motion.matches) {
-            clearTimeout(timer);
-            video.pause();
-            if (video.hasAttribute('src')) {
-                video.removeAttribute('src');
-                video.load();
-            }
-            video.classList.remove('has-frame');
-            return;
-        }
-        if (finished || video.hasAttribute('src')) return;
-        video.muted = true;
-        video.src = (small.matches ? '/assets/hero-tech-mobile.mp4' : '/assets/hero-tech-4k.mp4') + '#t=0,4.5';
-        timer = setTimeout(finish, 4700);
-        video.play().catch(() => clearTimeout(timer));
-    };
-    video.addEventListener('playing', () => {
-        if (!motion.matches && !finished) video.classList.add('has-frame');
+// Each band moves once as it enters view, then remains still.
+if (typeof IntersectionObserver === 'function') {
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+      target.classList.add('apex-in-view');
+      observer.unobserve(target);
     });
-    video.addEventListener('timeupdate', () => { if (video.currentTime >= finishAt) finish(); });
-    motion.addEventListener('change', sync);
-    sync();
-})();
+  }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.apex-field').forEach(field => observer.observe(field));
+}

@@ -39,7 +39,6 @@ test('locale links use decorative Egyptian and U.S. flags with accessible labels
 test('Arabic uses locally hosted Cairo; footer contact follows the social icons',()=>{
   const css=fs.readFileSync('dist/assets/site.css','utf8');
   assert.match(css,/font-family: 'Cairo';/);
-  assert.match(css,/\.hero-media\{\s*inset:0 auto 0 0;width:62%/);
   for(const subset of ['arabic','latin','latin-ext'])assert.equal(fs.readFileSync('dist/assets/fonts/cairo-'+subset+'.woff2').subarray(0,4).toString(),'wOF2');
   for(const locale of ['','ar/']){
     const page=fs.readFileSync('dist/'+locale+'index.html','utf8');

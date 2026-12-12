@@ -12,7 +12,7 @@ test('About section on the homepage and About page has the meeting image and fou
     assert.match(section, /about-meeting-480\.webp/);
     assert.doesNotMatch(section, /<figcaption>/);
     assert.equal((section.match(/class="principle"/g) || []).length, 4);
-    assert.equal((section.match(/<svg /g) || []).length, 4);
+    assert.equal((section.match(/<span class="svc-icon"><svg /g) || []).length, 4);
     assert.ok(section.indexOf('<figure') < section.indexOf('class="about-copy"'));
     for (const title of ['Vision', 'Mission', 'Goal', 'Innovation']) assert.ok(section.includes('<h3>' + title + '</h3>'));
   }
@@ -42,7 +42,7 @@ test('All posts have distinct local image pairs, mobile image sources and credit
 
 test('Homepage stays uncluttered and Contact keeps the actual map and full-width enquiry', () => {
   const home = fs.readFileSync('dist/index.html','utf8');
-  assert.match(home, /class="hero-video" muted playsinline/);
+  assert.match(home, /class="apex-hero-art" aria-hidden="true"/);
   assert.doesNotMatch(home, /class="signal"|Pause background video/);
   const page = fs.readFileSync('dist/contact/index.html','utf8');
   assert.match(page, /<iframe [^>]*title="Map of the Heliopolis area in Cairo, Egypt"/);
@@ -51,18 +51,24 @@ test('Homepage stays uncluttered and Contact keeps the actual map and full-width
   assert.match(page, /id="enquiry-form"/);
 });
 
-test('Every generated page has a single decorative video behind its page title', () => {
+test('Every generated page has the shared theme control and branded field, not a video', () => {
   const files = fs.readdirSync('dist', {recursive:true}).filter(f=>f.endsWith('.html'));
-  assert.ok(files.length >= 19);
+  assert.equal(files.length,79);
   for (const f of files) {
     const html = fs.readFileSync('dist/'+f, 'utf8');
-    const content = html.split('<main id="content">')[1];
-    assert.ok(content);
-    const header = content.split('</section>')[0];
-    assert.match(header, /<div class="hero-media" aria-hidden="true"><video class="hero-video" muted playsinline preload="none" tabindex="-1"><\/video><\/div>/, f);
-    assert.match(header, /<h1[ >]/, f);
-    assert.equal((html.match(/<video /g) || []).length, 1, f);
+    const main = html.split('<main id="content">')[1];
+    const header = main.split('</section>')[0];
+    assert.ok(/class="apex-field(?: apex-field-hero)?" aria-hidden="true"/.test(header),f);
+    assert.ok(main.match(/class="apex-field/g).length >= 2,f);
+    assert.ok(/<h1[ >]/.test(header),f);
+    assert.ok(!/<video |hero-tech-|hero-media/.test(html),f);
+    assert.ok(/class="header-tools"><a class="language-switch"[\s\S]*?<button class="theme-switch"/.test(html),f);
+    assert.ok(/class="logo header-logo"[^>]*><svg[\s\S]*?<\/svg><\/a>/.test(html),f);
+    assert.ok(/class="logo footer-logo"[^>]*><svg[\s\S]*?<\/svg><\/a>/.test(html),f);
+    assert.ok(html.indexOf('/assets/theme.js') < html.indexOf('/assets/appearance.css'),f);
+    if (f.startsWith('ar/')) assert.ok(html.includes('aria-label="التبديل إلى المظهر الفاتح"'),f);
   }
+  assert.ok(fs.readdirSync('dist/assets').every(name=>!name.startsWith('hero-tech-')));
 });
 
 test('Contact map offers a lazy high-resolution vector map and a basic fallback', () => {
