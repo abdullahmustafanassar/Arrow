@@ -35,3 +35,15 @@ test('locale links use decorative Egyptian and U.S. flags with accessible labels
   assert.match(ar,/aria-label="Switch to English"><img src="\/assets\/flags\/us\.svg" alt="" width="28" height="21"><\/a>/);
   for(const flag of ['eg','us'])assert.match(fs.readFileSync(`dist/assets/flags/${flag}.svg`,'utf8'),/<svg\b/);
 });
+
+test('Arabic uses locally hosted Cairo; footer contact follows the social icons',()=>{
+  const css=fs.readFileSync('dist/assets/site.css','utf8');
+  assert.match(css,/font-family: 'Cairo';/);
+  assert.match(css,/\.hero-media\{\s*inset:0 auto 0 0;width:62%/);
+  for(const subset of ['arabic','latin','latin-ext'])assert.equal(fs.readFileSync('dist/assets/fonts/cairo-'+subset+'.woff2').subarray(0,4).toString(),'wOF2');
+  for(const locale of ['','ar/']){
+    const page=fs.readFileSync('dist/'+locale+'index.html','utf8');
+    assert.match(page,/<ul class="foot-social-icons"[\s\S]*?<\/ul><address class="foot-contact"[\s\S]*?href="tel:\+201111188021"[\s\S]*?href="mailto:info@arrowsolutions-eg\.com"/);
+    if(locale)assert.match(page,/id="foot-contact-heading">بيانات التواصل/);
+  }
+});
