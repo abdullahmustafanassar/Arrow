@@ -1,0 +1,1147 @@
+[
+  {
+    "id": "ios-27-accessible-content",
+    "date": "2026-09-14",
+    "en": {
+      "title": "iOS 27 makes an accessibility audit worth your time",
+      "category": "Mobile & accessibility",
+      "summary": "Apple’s September release points to a better way to test captions, images and everyday tasks on iPhone.",
+      "sections": [
+        [
+          "What Apple changed",
+          "Apple began rolling out iOS 27 on September 14. Its iOS overview highlights richer image descriptions in VoiceOver, updates to Magnifier for people with low vision, and a captioning feature that can generate subtitles and translate existing ones. Availability can vary by device, language and region."
+        ],
+        [
+          "What automation cannot replace",
+          "Useful product images still need purposeful descriptions, and customer videos still need accurate captions. A generated description may identify a scene without communicating the instruction your customer needs. Review important media and write descriptions for the action it supports."
+        ],
+        [
+          "Test a real customer task",
+          "On a supported iPhone, try completing a purchase or sending an enquiry with VoiceOver on. Check whether the control names, reading order and feedback make sense without seeing the screen. Repeat in the languages your business supports."
+        ]
+      ],
+      "imageAlt": "A smartphone resting on a wooden table"
+    },
+    "ar": {
+      "title": "لماذا يستحق تطبيقك مراجعة إمكانية الوصول مع iOS 27؟",
+      "category": "الهاتف وإمكانية الوصول",
+      "summary": "يقدّم تحديث سبتمبر من آبل مناسبة لاختبار التسميات التوضيحية والصور والمهام اليومية على آيفون.",
+      "sections": [
+        [
+          "ما الذي غيّرته آبل؟",
+          "بدأت آبل طرح iOS 27 في 14 سبتمبر. وتبرز في عرضها للنظام أوصاف الصور الأكثر تفصيلاً في VoiceOver، وتحسينات تطبيق المكبّر للأشخاص ضعاف البصر، وميزة لإنشاء نصوص توضيحية للفيديو وترجمة النصوص الموجودة. قد يختلف التوفر حسب الجهاز واللغة والمنطقة."
+        ],
+        [
+          "ما الذي لا تعوّضه الأتمتة؟",
+          "تحتاج صور المنتجات المهمة إلى أوصاف توضّح الغرض منها، وتحتاج فيديوهات العملاء إلى نصوص دقيقة. فقد يتعرّف الوصف التلقائي على المشهد دون أن ينقل الإرشاد الذي يحتاجه العميل. راجع الوسائط المهمة واكتب أوصافًا تخدم الإجراء المطلوب."
+        ],
+        [
+          "اختبر مهمة حقيقية",
+          "على آيفون مدعوم، جرّب إتمام عملية شراء أو إرسال استفسار باستخدام VoiceOver. تحقّق من وضوح أسماء الأزرار وترتيب القراءة ورسائل التأكيد دون النظر إلى الشاشة. كرّر الاختبار بكل لغة يدعمها نشاطك."
+        ]
+      ],
+      "imageAlt": "هاتف ذكي على طاولة خشبية"
+    },
+    "sources": [
+      {
+        "title": "Apple Newsroom: September software releases",
+        "url": "https://www.apple.com/newsroom/2026/09/major-updates-for-apples-software-platforms-are-now-available/"
+      },
+      {
+        "title": "Apple: iOS 27 features",
+        "url": "https://www.apple.com/uk/os/ios/"
+      }
+    ],
+    "photo": {
+      "author": "Shawn Rain",
+      "source": "https://unsplash.com/photos/a-cell-phone-on-a-table-gl5ZWaEWC3I",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "android-17-accessible-audio",
+    "date": "2026-12-01",
+    "en": {
+      "title": "Android 17 previews voice broadcasts for nearby listeners",
+      "category": "Mobile & accessibility",
+      "summary": "The December Android update offers an early look at how venues could distribute audio to compatible devices.",
+      "sections": [
+        [
+          "What Google announced",
+          "Google’s December Android 17 release introduced a preview for broadcasting a voice from a phone microphone or a wired headset mic over Auracast. Nearby listeners can use compatible headphones, hearing devices or another compatible Android phone. Google also announced hearing-aid controls from the lock screen."
+        ],
+        [
+          "What a venue could try",
+          "For a guided tour, workshop or check-in desk, pilot the experience in one room before advertising it. Check where the broadcast reaches, whether visitors can find and join it, and whether the venue has staff who can explain what to do."
+        ],
+        [
+          "Keep an alternative",
+          "A preview is not a promise that every visitor’s phone or headset will work. Keep an accessible written alternative and an in-person support route. Verify device compatibility and update availability on the hardware you actually plan to use."
+        ]
+      ],
+      "imageAlt": "A smartphone and headphones on a table"
+    },
+    "ar": {
+      "title": "أندرويد 17 يتيح تجربة بث الصوت للمستمعين القريبين",
+      "category": "الهاتف وإمكانية الوصول",
+      "summary": "يقدّم تحديث أندرويد لشهر ديسمبر نظرة أولية على بث الصوت للأجهزة المتوافقة داخل الأماكن العامة.",
+      "sections": [
+        [
+          "ما الذي أعلنت عنه جوجل؟",
+          "أطلق تحديث أندرويد 17 لشهر ديسمبر معاينة لبث الصوت عبر Auracast باستخدام ميكروفون الهاتف أو ميكروفون سماعة سلكية. ويمكن للمستمعين القريبين استخدام سماعات رأس أو أجهزة سمع متوافقة، أو هاتف أندرويد متوافق آخر. وأعلنت جوجل أيضًا عن التحكم في أجهزة السمع من شاشة القفل."
+        ],
+        [
+          "ماذا يمكن للمكان أن يجرّب؟",
+          "في جولة إرشادية أو ورشة عمل أو نقطة استقبال، جرّب الحل في قاعة واحدة قبل الإعلان عنه. تحقّق من نطاق البث، وسهولة العثور عليه والانضمام إليه، ووجود موظفين يستطيعون شرح الخطوات للزوار."
+        ],
+        [
+          "وفّر بديلاً",
+          "المعاينة لا تعني أن كل هاتف أو سماعة سيعملان. احتفظ بخيار مكتوب يسهل الوصول إليه ومسار للدعم المباشر. تحقّق من التوافق وتوفر تحديث النظام على الأجهزة التي تنوي استخدامها فعلاً."
+        ]
+      ],
+      "imageAlt": "هاتف ذكي وسماعات رأس على طاولة"
+    },
+    "sources": [
+      {
+        "title": "Google: Android 17 December release",
+        "url": "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/"
+      }
+    ],
+    "photo": {
+      "author": "Raouf Nouari",
+      "source": "https://unsplash.com/photos/a-cell-phone-and-headphones-on-a-table-FBY-Eb4-lq8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "app-store-awards-product-lessons",
+    "date": "2026-12-03",
+    "en": {
+      "title": "What the 2026 App Store Awards can teach product teams",
+      "category": "Mobile product design",
+      "summary": "Apple’s December winners offer a useful prompt: choose the task you want customers to remember.",
+      "sections": [
+        [
+          "The December announcement",
+          "Apple recognized 17 apps and games in its December 3 App Store Awards announcement. The iPhone app winner was (Not Boring) Camera, while Mockup won on iPad. Apple said its editors selected winners from 45 finalists based on criteria including technical quality, design and impact."
+        ],
+        [
+          "Borrow the principle, not the visuals",
+          "The winners are not a checklist for copying another app’s style. Start by defining what users should be able to do especially well: take a photo, sketch an idea, place an order or find a document. Then make that action easy to discover."
+        ],
+        [
+          "Try a five-minute test",
+          "Hand a colleague the app without a walkthrough. Ask them to complete your primary task, then have them describe what they expected at each confusing point. Use that observation to simplify one step before adding another feature."
+        ]
+      ],
+      "imageAlt": "An iPhone next to a keyboard on a desk"
+    },
+    "ar": {
+      "title": "ما الذي تتعلّمه فرق المنتجات من جوائز App Store لعام 2026؟",
+      "category": "تصميم تطبيقات الهاتف",
+      "summary": "تدفع نتائج جوائز آبل في ديسمبر إلى سؤال عملي: ما المهمة التي تريد أن يتذكرها عملاؤك؟",
+      "sections": [
+        [
+          "إعلان ديسمبر",
+          "كرّمت آبل 17 تطبيقًا ولعبة في جوائز App Store التي أعلنتها في 3 ديسمبر. وفاز تطبيق (Not Boring) Camera على آيفون، فيما فاز Mockup على آيباد. وقالت آبل إن محرريها اختاروا الفائزين من بين 45 متأهلاً وفق معايير تشمل الجودة التقنية والتصميم والأثر."
+        ],
+        [
+          "استفد من الفكرة لا من الشكل",
+          "الجوائز ليست دعوة إلى تقليد تصميم تطبيق آخر. حدّد المهمة التي ينبغي لمستخدميك تنفيذها بسهولة، مثل التقاط صورة أو رسم فكرة أو تقديم طلب أو العثور على مستند، ثم اجعل الوصول إليها واضحًا."
+        ],
+        [
+          "جرّب اختبارًا من خمس دقائق",
+          "اطلب من زميل استخدام التطبيق دون شرح مسبق وإتمام المهمة الأساسية. دعه يخبرك بما توقعه عند كل نقطة مربكة، ثم استخدم ملاحظاته لتبسيط خطوة واحدة قبل إضافة ميزة جديدة."
+        ]
+      ],
+      "imageAlt": "هاتف آيفون بجوار لوحة مفاتيح على مكتب"
+    },
+    "sources": [
+      {
+        "title": "Apple Newsroom: 2026 App Store Award winners",
+        "url": "https://www.apple.com/newsroom/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/"
+      },
+      {
+        "title": "Apple Developer: App Store Awards 2026",
+        "url": "https://developer.apple.com/app-store/app-store-awards-2026/"
+      }
+    ],
+    "photo": {
+      "author": "Sayan Majhi",
+      "source": "https://unsplash.com/photos/a-cell-phone-sitting-next-to-a-keyboard-on-a-desk-mOwGqW_013c",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "play-discovery-deep-links",
+    "date": "2026-10-13",
+    "en": {
+      "title": "Google Play’s new comparisons put app listings under a spotlight",
+      "category": "App marketing",
+      "summary": "The October update makes accurate feature descriptions and working deep links especially important.",
+      "sections": [
+        [
+          "What changed in October",
+          "Google announced that Ask Play can generate side-by-side comparisons in search results. When shoppers ask about details such as subscriptions or offline use, it can summarize store listings and user reviews. Google also described voice-based app recommendations through Gemini Live."
+        ],
+        [
+          "Make the listing answer real questions",
+          "Write down the questions buyers actually ask before installing. Distinguish a free trial from a paid subscription, explain what works offline and avoid claiming a feature is available on platforms your app does not support. Show genuine screenshots of those tasks."
+        ],
+        [
+          "Check every path after install",
+          "Google highlighted a deep-link emulator in Play Console. Use it to confirm that links reach the intended screen, then test on a physical device with the app installed and signed out. If access requires an account, explain why and return users to the promised destination afterward."
+        ]
+      ],
+      "imageAlt": "An Android phone with app icons next to a stylus"
+    },
+    "ar": {
+      "title": "مقارنات Google Play الجديدة تضع وصف تطبيقك تحت المجهر",
+      "category": "تسويق التطبيقات",
+      "summary": "يزيد تحديث أكتوبر أهمية الوصف الدقيق للمزايا والروابط التي تقود إلى الشاشات الصحيحة.",
+      "sections": [
+        [
+          "ما الذي تغيّر في أكتوبر؟",
+          "أعلنت جوجل أن Ask Play يستطيع إنشاء مقارنات جنبًا إلى جنب ضمن نتائج البحث. فعندما يسأل المستخدمون عن الاشتراكات أو العمل دون إنترنت، يمكن للأداة تلخيص أوصاف المتجر وتقييمات المستخدمين. وذكرت جوجل أيضًا توصيات التطبيقات بالصوت عبر Gemini Live."
+        ],
+        [
+          "أجب عن الأسئلة الفعلية",
+          "دوّن ما يسأله العملاء قبل تثبيت التطبيق. ميّز بين التجربة المجانية والاشتراك المدفوع، واشرح ما يعمل دون إنترنت، ولا تعد بمزايا لا تتوفر على المنصات التي يدعمها التطبيق. اعرض لقطات حقيقية لهذه المهام."
+        ],
+        [
+          "تحقّق من كل مسار بعد التثبيت",
+          "أشارت جوجل إلى محاكي الروابط العميقة في Play Console. استخدمه للتأكد من فتح الشاشة المطلوبة، ثم اختبر على جهاز حقيقي والتطبيق مثبّت والمستخدم غير مسجّل الدخول. وإذا تطلب المسار حسابًا، فوضّح السبب وأعد المستخدم إلى الوجهة المطلوبة بعد الدخول."
+        ]
+      ],
+      "imageAlt": "هاتف أندرويد تظهر عليه أيقونات تطبيقات بجوار قلم رقمي"
+    },
+    "sources": [
+      {
+        "title": "Android Developers Blog: Google Play discovery and engagement updates",
+        "url": "https://android-developers.googleblog.com/2026/10/new-tools-for-discovery-and-engagement.html"
+      }
+    ],
+    "photo": {
+      "author": "Dr Failov",
+      "source": "https://unsplash.com/photos/smartphone-with-stylus-on-desk-A6SHqnX7V1E",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "android-device-migration-quality",
+    "date": "2026-08-26",
+    "en": {
+      "title": "Plan now for Google Play’s device-transfer requirements",
+      "category": "Mobile engineering",
+      "summary": "Google’s August announcement gives app teams two reasons to test older phones and the move to a new one.",
+      "sections": [
+        [
+          "What Google announced",
+          "Google Play’s August quality announcement described new memory requirements with enforcement planned for February 2027 and a device-migration sign-in requirement from April 2027. Going over the memory thresholds may affect publishing or visibility. Google’s announcement says games are currently exempt from the sign-in requirement."
+        ],
+        [
+          "Simulate a real phone upgrade",
+          "For an app with accounts, test a move from one Android phone to another with a test user. Google points developers to Android Restore Credentials for the zero-tap sign-in flow. Include a fallback that lets users sign in safely if restoration is unavailable."
+        ],
+        [
+          "Measure the slowest realistic setup",
+          "Check memory on the least powerful devices your users are likely to own, not just your newest test phone. Compare repeat visits, large image galleries and screens with long lists. Use Android vitals to prioritize the problems that affect users."
+        ]
+      ],
+      "imageAlt": "A tablet and a smartphone on a table"
+    },
+    "ar": {
+      "title": "استعد لمتطلبات Google Play لنقل الحسابات بين الأجهزة",
+      "category": "هندسة تطبيقات الهاتف",
+      "summary": "يوضح إعلان جوجل في أغسطس لماذا ينبغي اختبار الهواتف الأقدم والانتقال إلى هاتف جديد.",
+      "sections": [
+        [
+          "ما الذي أعلنت عنه جوجل؟",
+          "عرض إعلان جودة التطبيقات في أغسطس متطلبات جديدة للذاكرة مع بدء تطبيقها المخطط في فبراير 2027، ومتطلبًا لتسجيل الدخول بعد نقل الجهاز من أبريل 2027. وقد يؤثر تجاوز حدود الذاكرة على النشر أو الظهور. وتشير جوجل إلى إعفاء الألعاب حاليًا من متطلب تسجيل الدخول."
+        ],
+        [
+          "حاكِ الانتقال إلى هاتف جديد",
+          "في التطبيقات التي تستخدم حسابات، اختبر انتقال حساب تجريبي من هاتف أندرويد إلى آخر. وتوجّه جوجل المطوّرين إلى Android Restore Credentials لتسجيل الدخول دون نقرات. أضف مسارًا آمنًا لتسجيل الدخول إذا تعذّرت الاستعادة."
+        ],
+        [
+          "اختبر على الأجهزة الأقل قدرة",
+          "افحص استهلاك الذاكرة على أضعف الأجهزة التي قد يستخدمها عملاؤك، لا على أحدث هاتف للاختبار فقط. قارن الزيارات المتكررة ومعارض الصور الكبيرة والشاشات ذات القوائم الطويلة. استخدم Android vitals لترتيب المشكلات بحسب أثرها على المستخدمين."
+        ]
+      ],
+      "imageAlt": "جهاز لوحي وهاتف ذكي على طاولة"
+    },
+    "sources": [
+      {
+        "title": "Android Developers Blog: August quality and secure onboarding announcement",
+        "url": "https://android-developers.googleblog.com/2026/08/app-quality-memory-optimization-secure-onboarding.html"
+      }
+    ],
+    "photo": {
+      "author": "Jakub Żerdzicki",
+      "source": "https://unsplash.com/photos/a-tablet-and-a-cell-phone-sitting-on-a-table-SE3hxMBkOCs",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "astro-75-portable-website-builds",
+    "date": "2026-12-10",
+    "en": {
+      "title": "Astro 7.5 makes it easier to release the build you tested",
+      "category": "Web development",
+      "summary": "A portable build can be tested in one environment and moved to another without running the build again.",
+      "sections": [
+        [
+          "What changed",
+          "Astro 7.5 removes a source of deployment surprises: its generated server resolves files relative to its entry point, rather than relying on the directory used to build the site. That means teams can move the build output to a different location without regenerating it just because the path changed."
+        ],
+        [
+          "Why it matters",
+          "If a company validates the output in staging and recompiles it for production, it may not be releasing the exact files it checked. A portable artifact makes it easier to promote what passed review and to keep the previous version for rollback."
+        ],
+        [
+          "What to try",
+          "Build once and test the output from a different directory. Check a rendered page and a static asset. If you use the standalone Node adapter, package the runtime dependencies beside the output; a movable build still needs its runtime."
+        ]
+      ],
+      "imageAlt": "A person working at a desk with a laptop and a second display"
+    },
+    "ar": {
+      "title": "Astro 7.5 يسهّل نشر النسخة التي اختبرتها بالفعل",
+      "category": "تطوير الويب",
+      "summary": "يمكن اختبار ناتج البناء في بيئة ونقله إلى أخرى من دون إعادة بنائه.",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "أزال Astro 7.5 سببًا محتملًا لمفاجآت النشر: أصبح الخادم الناتج يحدد مواقع الملفات نسبةً إلى ملف تشغيله بدل الاعتماد على مسار المجلد الذي بُني فيه الموقع. وبذلك يمكن للفرق نقل ملفات البناء من دون إعادة توليدها لمجرد تغيّر المسار."
+        ],
+        [
+          "لماذا يهم ذلك؟",
+          "إذا راجعت الشركة ناتج البناء في البيئة التجريبية ثم أعادت بناءه للإنتاج، فقد لا تنشر الملفات نفسها التي راجعتها. وتسهّل الحزمة القابلة للنقل نشر النسخة التي اجتازت المراجعة والاحتفاظ بالنسخة السابقة للرجوع إليها عند الحاجة."
+        ],
+        [
+          "ماذا تجرّب؟",
+          "ابنِ المشروع مرة واحدة واختبر تشغيل الناتج من مسار مختلف. تحقّق من صفحة يعرضها الخادم ومن ملف ثابت. وإذا كنت تستخدم محوّل Node بوضع التشغيل المستقل، فضع تبعيات التشغيل بجوار الناتج؛ إذ تظل الحزمة بحاجة إليها."
+        ]
+      ],
+      "imageAlt": "شخص يعمل على مكتب يضم حاسوبًا محمولًا وشاشة ثانية"
+    },
+    "sources": [
+      {
+        "title": "Astro 7.5 release announcement",
+        "url": "https://astro.build/blog/astro-750/"
+      }
+    ],
+    "photo": {
+      "author": "Mikhail Fesenko",
+      "source": "https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-a-computer-monitor-p6YWrjhmjhM",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "firefox-162-accessible-sections",
+    "date": "2026-12-08",
+    "en": {
+      "title": "Firefox 162 distinguishes section headers and footers",
+      "category": "Accessibility",
+      "summary": "The update is a reminder to distinguish page-wide navigation from the structure of individual articles and panels.",
+      "sections": [
+        [
+          "What changed",
+          "Firefox 162 added support for the sectionheader and sectionfooter accessibility roles. A header or footer inside elements such as an article or section can now carry that section-level meaning instead of being represented as generic. These roles are distinct from the banner and contentinfo landmarks of a whole page."
+        ],
+        [
+          "Why it matters",
+          "A blog can have a site header, an article header and related panels, all visually styled alike. Their HTML should still describe what each part does. Otherwise someone inspecting the page structure may have to infer which controls belong to the whole site."
+        ],
+        [
+          "What to check",
+          "Start with a real article and a dense dashboard. Review their heading order and landmarks, then navigate them with a keyboard and a screen reader. One browser's implementation does not establish how every browser and assistive technology combination will behave."
+        ]
+      ],
+      "imageAlt": "Laptop showing code beside a phone on a wooden desk"
+    },
+    "ar": {
+      "title": "Firefox 162 يميّز رأس القسم وتذييله",
+      "category": "إمكانية الوصول",
+      "summary": "يذكّرنا التحديث بأهمية التمييز بين بنية الموقع بالكامل وبنية المقالات والأقسام داخله.",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "أضاف Firefox 162 دعم دورَي إمكانية الوصول sectionheader وsectionfooter. يمكن الآن أن يشير الرأس أو التذييل داخل عناصر مثل المقال أو القسم إلى دوره في ذلك القسم بدل اعتباره عنصرًا عامًا. ويختلف هذان الدوران عن معلمي الرأس والتذييل على مستوى الصفحة كلها."
+        ],
+        [
+          "لماذا يهم ذلك؟",
+          "قد يتشابه تصميم رأس الموقع ورأس المقال واللوحات المرتبطة به في مدونة واحدة. لكن ينبغي أن يصف HTML وظيفة كل جزء. وإلّا فقد يضطر من يستعرض بنية الصفحة إلى استنتاج أي أدوات التنقل تخص الموقع كله."
+        ],
+        [
+          "ما الذي ينبغي اختباره؟",
+          "ابدأ بمقال حقيقي ولوحة بيانات مزدحمة. راجع ترتيب العناوين والمعالم، ثم جرّب التنقل بلوحة المفاتيح وقارئ الشاشة. دعم الميزة في متصفح واحد لا يضمن سلوكها نفسه مع كل المتصفحات وتقنيات المساعدة."
+        ]
+      ],
+      "imageAlt": "حاسوب محمول يعرض شيفرة برمجية وبجواره هاتف على مكتب خشبي"
+    },
+    "sources": [
+      {
+        "title": "Mozilla: Firefox 162 notes for developers",
+        "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162"
+      }
+    ],
+    "photo": {
+      "author": "Bayu Syaits",
+      "source": "https://unsplash.com/photos/laptop-and-phone-on-a-desk-with-coding-software-open-oYzjGQ7LCVE",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "vite-84-local-workflow",
+    "date": "2026-11-26",
+    "en": {
+      "title": "Vite 8.4 gives lazy-loaded features a better second chance",
+      "category": "Web development",
+      "summary": "A new release improves how styles are fetched when compatible browsers retry a dynamic import.",
+      "sections": [
+        [
+          "What changed",
+          "Vite 8.4 updates its preload helper so that styles for a dynamically imported part of a page are requested again when the import runs again. This works alongside changes in supported browsers that allow another attempt after a module fetch fails."
+        ],
+        [
+          "Where this helps",
+          "Think of a product filter, dashboard report or map panel that loads only when requested. If the first request fails on an unreliable connection, a second attempt can recover in some situations. It still needs a visible error state and a clear way for a user to try again."
+        ],
+        [
+          "What to test",
+          "On a staging site, simulate a transient connection failure during a lazy feature's first load. Restore the connection and retry from the interface. Check that the feature and its styles both appear. An asset removed during a deployment is a separate problem; a retry cannot fetch a missing file."
+        ]
+      ],
+      "imageAlt": "Mechanical keyboard and mouse on a black desk mat"
+    },
+    "ar": {
+      "title": "Vite 8.4 يمنح المزايا المؤجّلة فرصة أفضل عند إعادة المحاولة",
+      "category": "تطوير الويب",
+      "summary": "يحسّن الإصدار جلب ملفات التنسيق عندما يعيد متصفح متوافق محاولة الاستيراد الديناميكي.",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "حدّث Vite 8.4 آلية التحميل المسبق لتطلب من جديد تنسيقات الجزء المستورد ديناميكيًا من الصفحة عند تكرار الاستيراد. ويعمل ذلك مع تغييرات في المتصفحات المدعومة تتيح إعادة المحاولة بعد تعذّر جلب وحدة برمجية."
+        ],
+        [
+          "أين تظهر الفائدة؟",
+          "تخيّل مرشّح منتجات أو تقريرًا أو لوحة خرائط لا تُحمّل إلا عند الطلب. إذا فشل الطلب الأول بسبب اتصال غير مستقر، فقد تنجح المحاولة الثانية في بعض الحالات. لكن الواجهة ما زالت تحتاج إلى رسالة خطأ واضحة وطريقة سهلة لإعادة المحاولة."
+        ],
+        [
+          "ما الذي ينبغي اختباره؟",
+          "في بيئة الاختبار، حاكِ انقطاعًا مؤقتًا عند تحميل ميزة مؤجّلة لأول مرة. أعد الاتصال وكرّر المحاولة من الواجهة، ثم تحقّق من ظهور الميزة وتنسيقاتها. أمّا حذف ملف أثناء النشر فمشكلة مختلفة؛ فلا يمكن لإعادة المحاولة جلب ملف مفقود."
+        ]
+      ],
+      "imageAlt": "لوحة مفاتيح ميكانيكية وفأرة على بساط مكتب أسود"
+    },
+    "sources": [
+      {
+        "title": "Vite 8.4 release announcement",
+        "url": "https://vite.dev/blog/announcing-vite8-4"
+      }
+    ],
+    "photo": {
+      "author": "Devang Saklani",
+      "source": "https://unsplash.com/photos/a-computer-desk-with-a-keyboard-mouse-and-monitor-MZ_OkY1S790",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "safari-adaptive-dark-mode",
+    "date": "2026-11-03",
+    "en": {
+      "title": "Safari's adaptive dark mode makes contrast worth rechecking",
+      "category": "Web design",
+      "summary": "WebKit previewed a user-enabled setting that can darken light websites that have not declared dark-mode support.",
+      "sections": [
+        [
+          "What WebKit previewed",
+          "In its Safari 27.3 beta announcement, WebKit described Adaptive Dark Mode. When users enable it, Safari can adapt a light page that has not declared dark-mode support. The browser may transform colors and some logos rather than simply inverting every photograph."
+        ],
+        [
+          "Where to look first",
+          "Start with a checkout or enquiry page. Can you still see the focus ring, a disabled field, and an error next to the right input? After that, inspect dark logos with transparent backgrounds and charts that depend on a light canvas."
+        ],
+        [
+          "Keep design in your hands",
+          "If those screens need to stay predictable, design a dark palette and declare support with color-scheme once it is ready. If a particular screen must remain light, review WebKit's light-only guidance. Test the actual result with users' preferred settings rather than relying on a mock-up."
+        ]
+      ],
+      "imageAlt": "Computer screen showing a grid of colorful images on a white desk"
+    },
+    "ar": {
+      "title": "الوضع الداكن التكيّفي في Safari يستحق مراجعة تباين الألوان",
+      "category": "تصميم الويب",
+      "summary": "عرض WebKit خيارًا يفعّله المستخدم لتعتيم المواقع الفاتحة التي لم تعلن دعم الوضع الداكن.",
+      "sections": [
+        [
+          "ما الذي عرضه WebKit؟",
+          "قدّم WebKit ميزة الوضع الداكن التكيّفي في إعلان Safari 27.3 التجريبي. عند تفعيلها، يمكن للمتصفح تعتيم صفحة فاتحة لم تعلن دعم الوضع الداكن. وقد يغيّر ألوانها وبعض شعاراتها بدل عكس ألوان كل صورة."
+        ],
+        [
+          "من أين تبدأ المراجعة؟",
+          "ابدأ بصفحة الدفع أو الاستفسار. هل ما زال إطار التركيز ظاهرًا؟ وهل يمكن تمييز الحقل المعطّل وربط الخطأ بالحقل المناسب؟ افحص بعد ذلك الشعارات الداكنة ذات الخلفية الشفافة والرسوم البيانية المصممة لخلفية فاتحة."
+        ],
+        [
+          "حافظ على التحكم في التصميم",
+          "إذا أردت مظهرًا متسقًا لهذه الشاشات، فصمّم لوحة ألوان داكنة وأعلن دعمها باستخدام color-scheme بعد تجهيزها. وإذا كان يجب إبقاء شاشة بعينها فاتحة، فراجع إرشادات WebKit الخاصة بالوضع الفاتح فقط. اختبر النتيجة مع إعدادات المستخدم الفعلية بدل الاعتماد على نموذج التصميم."
+        ]
+      ],
+      "imageAlt": "شاشة حاسوب تعرض شبكة من الصور الملونة على مكتب أبيض"
+    },
+    "sources": [
+      {
+        "title": "WebKit: Introducing Adaptive Dark Mode",
+        "url": "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/"
+      }
+    ],
+    "photo": {
+      "author": "Faizur Rehman",
+      "source": "https://unsplash.com/photos/a-desk-with-a-computer-monitor-and-keyboard-XWPoEJnLQAc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "chrome-devtools-lighthouse-audits",
+    "date": "2026-11-13",
+    "en": {
+      "title": "Chrome DevTools can bring several Lighthouse checks into one review",
+      "category": "Website performance",
+      "summary": "Chrome's December DevTools roundup describes a way to run and interpret audits across several categories at once.",
+      "sections": [
+        [
+          "What Chrome announced",
+          "In its December DevTools roundup, published in November, Google described support for multi-category Lighthouse reports in DevTools' AI assistance. It can run performance, accessibility, best-practice and SEO checks together and use the failing audit titles and scores to explain findings."
+        ],
+        [
+          "Start with a customer journey",
+          "Run the checks on a page where something matters, such as a product page or a lead form. Keep the device settings and login state consistent when you compare results. Investigate individual findings before assigning work; one high score can hide a problem in a different category."
+        ],
+        [
+          "Keep a human check",
+          "A lab audit is a useful triage tool, not proof that a visitor can finish a task. After a fix, repeat the audit and walk through the same journey using a keyboard and a real phone. Compare with field data when you have it."
+        ]
+      ],
+      "imageAlt": "Angled view of a monitor and white keyboard on a wooden desk"
+    },
+    "ar": {
+      "title": "أدوات Chrome تجمع عدة فحوصات من Lighthouse في مراجعة واحدة",
+      "category": "أداء المواقع",
+      "summary": "يشرح ملخص أدوات المطوّرين لشهر ديسمبر طريقة تشغيل فحوصات متعددة وقراءة نتائجها معًا.",
+      "sections": [
+        [
+          "ما الذي أعلن عنه Chrome؟",
+          "أوضحت Google في ملخص أدوات المطوّرين لشهر ديسمبر، المنشور في نوفمبر، أن ميزة المساعدة بالذكاء الاصطناعي تدعم تقارير Lighthouse متعددة الفئات. أصبح بإمكانها تشغيل فحوصات الأداء وإمكانية الوصول وأفضل الممارسات وتحسين محركات البحث معًا، والاستعانة بعناوين الفحوصات غير المجتازة ودرجاتها لشرح النتائج."
+        ],
+        [
+          "ابدأ بمسار مهم للعميل",
+          "شغّل الفحوصات على صفحة ذات أثر، مثل صفحة منتج أو نموذج استفسار. استخدم إعدادات الجهاز وحالة تسجيل الدخول نفسها عند مقارنة النتائج. وافحص النتائج كلًّا على حدة قبل توزيع المهام؛ فقد تخفي درجة عالية مشكلة في فئة أخرى."
+        ],
+        [
+          "أبقِ المراجعة البشرية",
+          "يساعد الفحص المعملي على ترتيب الأولويات، لكنه لا يثبت أن الزائر يستطيع إتمام مهمة. أعد الفحص بعد الإصلاح، وجرّب المسار نفسه بلوحة المفاتيح وعلى هاتف حقيقي. ثم قارن النتائج ببيانات الاستخدام الفعلي إن توفرت."
+        ]
+      ],
+      "imageAlt": "لقطة مائلة لشاشة ولوحة مفاتيح بيضاء على مكتب خشبي"
+    },
+    "sources": [
+      {
+        "title": "Chrome for Developers: New in DevTools, December 2026",
+        "url": "https://developer.chrome.com/blog/new-in-devtools-december-2026"
+      }
+    ],
+    "photo": {
+      "author": "Martin Katler",
+      "source": "https://unsplash.com/photos/a-desk-with-a-keyboard-mouse-and-monitor-on-it-h7kSnHjnWRc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "aws-lambda-web-functions",
+    "date": "2026-10-12",
+    "en": {
+      "title": "AWS Lambda Web Functions bring ordinary HTTP servers to serverless",
+      "category": "Cloud engineering",
+      "summary": "What AWS’s October launch changes for teams running APIs, webhooks and server-rendered pages.",
+      "sections": [
+        [
+          "What changed",
+          "AWS introduced Lambda Web Functions on October 12, 2026. An application listens on a port and handles HTTP requests using a framework such as Express or Hono, rather than adapting every request into a Lambda event. The service supports native HTTP streaming and can handle concurrent requests within a single warm environment."
+        ],
+        [
+          "Where to start",
+          "A small webhook endpoint or a read-only API is a better first migration than your main checkout. Compare response time during traffic spikes, error rates and cost with the service you already run. Test streamed responses behind your normal proxy before committing to that design."
+        ],
+        [
+          "What to check",
+          "Confirm that the service is available in your chosen region. Keep state outside the function and make sure concurrent requests do not share request-specific data. Document how to roll back before moving production traffic."
+        ]
+      ],
+      "imageAlt": "A developer’s workspace with code on screens and keyboards in the foreground"
+    },
+    "ar": {
+      "title": "تتيح AWS Lambda Web Functions تشغيل خوادم HTTP المعتادة دون إدارة الخوادم",
+      "category": "هندسة الحوسبة السحابية",
+      "summary": "ما الذي يغيّره إطلاق AWS في أكتوبر لفرق واجهات البرمجة وخطافات الويب والصفحات التي تُصيّر على الخادم؟",
+      "sections": [
+        [
+          "ما الجديد؟",
+          "أطلقت AWS خدمة Lambda Web Functions في 12 أكتوبر 2026. يستمع التطبيق إلى الطلبات على منفذ ويعالج طلبات HTTP باستخدام إطار مثل Express أو Hono، دون تكييف كل طلب في صورة حدث Lambda. تدعم الخدمة بثّ استجابات HTTP ويمكن لبيئة تشغيل جاهزة واحدة معالجة طلبات متزامنة."
+        ],
+        [
+          "من أين تبدأ؟",
+          "إن نقطة استقبال صغيرة لخطافات الويب أو واجهة للقراءة فقط هي بداية أنسب من نقل عملية الدفع الرئيسية. قارن زمن الاستجابة عند ارتفاع الطلب ومعدلات الأخطاء والتكلفة بالخدمة الحالية. اختبر الاستجابات المتدفقة عبر الوكيل المعتاد قبل اعتماد التصميم."
+        ],
+        [
+          "ما الذي ينبغي التحقق منه؟",
+          "تأكد من توفّر الخدمة في المنطقة المختارة. احتفظ بحالة التطبيق خارج الوظيفة، وتأكد من عدم مشاركة البيانات الخاصة بكل طلب بين الطلبات المتزامنة. وثّق طريقة العودة إلى الإصدار السابق قبل نقل حركة الإنتاج."
+        ]
+      ],
+      "imageAlt": "مساحة عمل مطوّر تظهر فيها الشيفرة على الشاشات ولوحات المفاتيح في المقدمة"
+    },
+    "sources": [
+      {
+        "title": "AWS launch announcement",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/"
+      }
+    ],
+    "photo": {
+      "author": "Jakub Żerdzicki",
+      "source": "https://unsplash.com/photos/a-coders-workspace-filled-with-code-and-keyboards-FjtWczJWRlc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "bigquery-structured-ai-aggregation",
+    "date": "2026-12-02",
+    "en": {
+      "title": "BigQuery can turn feedback themes into structured SQL results",
+      "category": "Data and AI",
+      "summary": "Google’s December guide shows how AI.AGG can return defined fields instead of a single written summary.",
+      "sections": [
+        [
+          "What Google showed",
+          "Google Cloud’s December 2, 2026 guide describes how BigQuery’s generally available AI.AGG function can summarize groups of unstructured inputs. An optional output schema lets teams request typed results, such as fields for issue categories and arrays of recurring themes, so downstream queries can use the results directly."
+        ],
+        [
+          "A practical pilot",
+          "Try a weekly review of support feedback. Group messages by product, request a short list of themes, and have an analyst compare the results with a sample of the original messages. Remove irrelevant personal details before sending content to the model."
+        ],
+        [
+          "Keep reporting honest",
+          "Use deterministic SQL counts for billing, service targets and other figures that must be exact. Treat model-written themes as interpretation, not measurement. Estimate token consumption on a small date range before scheduling a recurring job."
+        ]
+      ],
+      "imageAlt": "A person reviews spreadsheet data on a laptop in a workspace"
+    },
+    "ar": {
+      "title": "يحوّل BigQuery موضوعات ملاحظات العملاء إلى نتائج SQL مهيكلة",
+      "category": "البيانات والذكاء الاصطناعي",
+      "summary": "يوضح دليل Google الصادر في ديسمبر كيف تُرجع دالة AI.AGG حقولًا محددة بدل ملخص نصي واحد.",
+      "sections": [
+        [
+          "ما الذي عرضته Google؟",
+          "يوضّح دليل Google Cloud الصادر في 2 ديسمبر 2026 كيف تلخّص دالة AI.AGG، المتاحة عمومًا في BigQuery، مجموعات من المدخلات غير المهيكلة. ويتيح مخطط اختياري للمخرجات طلب نتائج محددة النوع، مثل حقول لفئات المشكلات ومصفوفات للموضوعات المتكررة، لتستخدمها الاستعلامات اللاحقة مباشرة."
+        ],
+        [
+          "تجربة عملية",
+          "جرّب مراجعة أسبوعية لملاحظات الدعم. اجمع الرسائل حسب المنتج واطلب قائمة قصيرة بالموضوعات، ثم اطلب من محلل مقارنتها بعينة من الرسائل الأصلية. احذف التفاصيل الشخصية غير اللازمة قبل إرسال المحتوى إلى النموذج."
+        ],
+        [
+          "احرص على دقة التقارير",
+          "استخدم استعلامات SQL الحتمية لحساب الفواتير وأهداف الخدمة وسائر المؤشرات التي تتطلّب دقة. تعامل مع الموضوعات التي يقترحها النموذج كتفسير لا كقياس. قدّر استهلاك الرموز على فترة قصيرة قبل جدولة مهمة دورية."
+        ]
+      ],
+      "imageAlt": "شخص يراجع بيانات جدول إلكتروني على حاسوب محمول في مساحة عمل"
+    },
+    "sources": [
+      {
+        "title": "Google Cloud’s December AI.AGG guide",
+        "url": "https://cloud.google.com/blog/products/data-analytics/extract-structured-insights-from-across-entire-tables-of-unstructured-data-with-bigquery-ai"
+      },
+      {
+        "title": "BigQuery release notes · October 15",
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#October_15_2026"
+      }
+    ],
+    "photo": {
+      "author": "Rodrigo Rodrigues | WOLF Λ R T",
+      "source": "https://unsplash.com/photos/woman-working-on-a-laptop-with-spreadsheet-data-hpbduAj7wew",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "github-actions-retention",
+    "date": "2026-10-01",
+    "en": {
+      "title": "GitHub Actions retention now covers checks, runs and statuses",
+      "category": "Developer tools",
+      "summary": "October’s expanded cleanup policy is a reason to review how your team keeps release evidence.",
+      "sections": [
+        [
+          "What changed",
+          "On October 1, 2026, GitHub announced that the Actions retention period also governs checks, workflow runs and statuses on GitHub.com. Records older than the configured period are cleaned up, including checks and statuses created by third-party apps. Changing the setting does not bring deleted records back."
+        ],
+        [
+          "Why that matters",
+          "Teams may rely on a pull-request badge or a workflow link to reconstruct why a release was approved. If that evidence expires, the link alone will not support an audit or an incident review. Start by checking your repository settings and any limits inherited from your organization."
+        ],
+        [
+          "A simple housekeeping plan",
+          "Decide which records matter beyond the Actions window, assign an owner, and record approvals in an existing release system where appropriate. Avoid exporting logs wholesale: they can contain information your team should not retain unnecessarily."
+        ]
+      ],
+      "imageAlt": "Two monitors display programming code at a workstation"
+    },
+    "ar": {
+      "title": "تشمل سياسة الاحتفاظ في GitHub Actions الآن الفحوصات وعمليات التشغيل والحالات",
+      "category": "أدوات المطوّرين",
+      "summary": "يوفّر توسيع سياسة الحذف في أكتوبر فرصة لمراجعة كيفية حفظ أدلة اعتماد الإصدارات.",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "أعلنت GitHub في 1 أكتوبر 2026 أن فترة الاحتفاظ في Actions تنطبق أيضًا على الفحوصات وعمليات تشغيل مسارات العمل والحالات على GitHub.com. تُحذف السجلات بعد انقضاء المدة المحددة، بما في ذلك الفحوصات والحالات التي تنشئها تطبيقات خارجية. لا يؤدي تغيير الإعداد إلى استعادة السجلات المحذوفة."
+        ],
+        [
+          "لماذا يهم؟",
+          "قد تعتمد الفرق على شارة طلب دمج أو رابط لمسار عمل لإعادة تتبّع أسباب اعتماد إصدار. إذا انتهت مدة الاحتفاظ بالأدلة، فلن يكفي الرابط في التدقيق أو مراجعة حادثة. ابدأ بإعدادات المستودع والحدود الموروثة من مؤسستك."
+        ],
+        [
+          "خطة تنظيم بسيطة",
+          "حدّد السجلات المطلوبة لما بعد فترة الاحتفاظ، وعيّن مسؤولًا عنها، ووثّق الموافقات في نظام الإصدارات الحالي عند الحاجة. تجنّب تصدير السجلات كاملة لأنها قد تتضمن بيانات لا داعي للاحتفاظ بها."
+        ]
+      ],
+      "imageAlt": "شاشتان تعرضان شيفرة برمجية في مساحة عمل"
+    },
+    "sources": [
+      {
+        "title": "GitHub Actions retention announcement",
+        "url": "https://github.blog/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses/"
+      }
+    ],
+    "photo": {
+      "author": "Jakub Żerdzicki",
+      "source": "https://unsplash.com/photos/coding-on-dual-monitors-S8E1yLUNAw8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "azure-cross-subscription-vm-backup",
+    "date": "2026-11-18",
+    "en": {
+      "title": "Azure Backup can protect VMs across subscriptions",
+      "category": "Cloud operations",
+      "summary": "Microsoft’s November release gives teams a way to centralize Azure virtual-machine backup without combining workload subscriptions.",
+      "sections": [
+        [
+          "What launched",
+          "In its November 18, 2026 Azure Update, Microsoft reported general availability of cross-subscription backup for Azure virtual machines. A team can use a Recovery Services vault in a different subscription, provided the vault and VM are in the same tenant and Azure region."
+        ],
+        [
+          "When it helps",
+          "An organization with separate application and operations subscriptions can put routine backup oversight in a dedicated subscription. The feature centralizes backup administration; it does not mean backups automatically move to another tenant or region. Document who can configure protection and who can authorize a restore."
+        ],
+        [
+          "Test the recovery",
+          "Start with one non-critical VM. Confirm the expected recovery points, restore to a test destination, and verify that the application starts and its data is usable. Measure recovery time against your target before changing policies more widely."
+        ]
+      ],
+      "imageAlt": "Two racks of electronic equipment and cabling at a data center"
+    },
+    "ar": {
+      "title": "يتيح Azure Backup حماية الأجهزة الافتراضية عبر اشتراكات متعددة",
+      "category": "تشغيل الحوسبة السحابية",
+      "summary": "يتيح إصدار Microsoft في نوفمبر توحيد إدارة النسخ الاحتياطي لأجهزة Azure الافتراضية دون دمج اشتراكات تشغيل التطبيقات.",
+      "sections": [
+        [
+          "ما الذي أُتيح؟",
+          "أعلنت Microsoft في تحديث Azure بتاريخ 18 نوفمبر 2026 الإتاحة العامة للنسخ الاحتياطي لأجهزة Azure الافتراضية عبر الاشتراكات. يمكن للفريق استخدام خزنة Recovery Services في اشتراك آخر، بشرط أن تكون الخزنة والجهاز الافتراضي ضمن المستأجر والمنطقة نفسيهما."
+        ],
+        [
+          "متى يفيد؟",
+          "تستطيع المؤسسة التي تفصل بين اشتراكات التطبيقات والتشغيل تنظيم الإشراف على النسخ الاحتياطي في اشتراك مخصص. تُوحّد الميزة إدارة النسخ ولا تنقلها تلقائيًا إلى مستأجر أو منطقة أخرى. وثّق من يمكنه إعداد الحماية ومن يحق له اعتماد الاستعادة."
+        ],
+        [
+          "اختبر الاستعادة",
+          "ابدأ بجهاز افتراضي غير حرج. تحقّق من نقاط الاستعادة المتوقعة، ثم استعد نسخة إلى وجهة اختبار وتأكد من أن التطبيق يعمل وبياناته قابلة للاستخدام. قِس زمن الاستعادة مقارنة بالهدف قبل تعميم التغيير."
+        ]
+      ],
+      "imageAlt": "رفّان لمعدات إلكترونية وكابلات في مركز بيانات"
+    },
+    "sources": [
+      {
+        "title": "Microsoft Azure launch update",
+        "url": "https://azure.microsoft.com/en-us/updates?id=581048"
+      },
+      {
+        "title": "Microsoft Learn: Azure Backup release notes",
+        "url": "https://learn.microsoft.com/en-us/azure/backup/whats-new"
+      }
+    ],
+    "photo": {
+      "author": "Eric Stoynov",
+      "source": "https://unsplash.com/photos/two-server-racks-filled-with-electronic-components-and-wires-k27hkqXuveo",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "chatgpt-business-plugin-admin",
+    "date": "2026-10-15",
+    "en": {
+      "title": "ChatGPT Business adds bulk plugin controls for administrators",
+      "category": "Business AI",
+      "summary": "OpenAI’s October update helps admins manage multiple plugins together without skipping the review of their dependencies.",
+      "sections": [
+        [
+          "What changed",
+          "OpenAI’s October 15, 2026 ChatGPT Business release notes say workspace admins can manage up to 25 plugins at a time in the Admin Console. The bulk controls can allow users to install selected plugins, install them for the workspace, or disable them. The interface supports dependency review and reports results for individual plugins."
+        ],
+        [
+          "Group by purpose",
+          "Start with tools needed for one job, such as reviewing project briefs. Record who owns each tool and which connected data the workflow actually needs. Keep that initial set small, and avoid enabling tools simply because they appear next to an approved one."
+        ],
+        [
+          "Check the rollout",
+          "After a bulk change, inspect the individual results and ask a pilot group to run a representative task. Review existing workspace permissions separately instead of assuming a bulk change makes every tool available to everyone."
+        ]
+      ],
+      "imageAlt": "People collaborating around a computer in an office"
+    },
+    "ar": {
+      "title": "يضيف ChatGPT Business أدوات للإدارة الجماعية للإضافات",
+      "category": "الذكاء الاصطناعي للأعمال",
+      "summary": "يساعد تحديث OpenAI في أكتوبر المسؤولين على إدارة إضافات متعددة مع مراجعة متطلباتها.",
+      "sections": [
+        [
+          "ما الجديد؟",
+          "توضح ملاحظات إصدار ChatGPT Business بتاريخ 15 أكتوبر 2026 أن مسؤولي مساحة العمل يستطيعون إدارة ما يصل إلى 25 إضافة دفعة واحدة من لوحة الإدارة. يمكن إتاحة الإضافات المختارة ليثبّتها المستخدمون، أو تثبيتها لمساحة العمل، أو تعطيلها. تتيح الواجهة مراجعة المتطلبات وتعرض النتيجة لكل إضافة."
+        ],
+        [
+          "جمّع الأدوات حسب الغرض",
+          "ابدأ بالأدوات اللازمة لمهمة واحدة مثل مراجعة موجزات المشاريع. وثّق من يتولى كل أداة والبيانات المتصلة التي يحتاج إليها العمل فعلًا. احصر المجموعة الأولى في الأدوات الضرورية ولا تفعّل أداة لمجرد ظهورها بجوار أخرى معتمدة."
+        ],
+        [
+          "تحقّق من التطبيق",
+          "بعد التغيير الجماعي، راجع نتائج كل إضافة واطلب من مجموعة تجريبية تنفيذ مهمة نموذجية. راجع صلاحيات مساحة العمل بشكل منفصل ولا تفترض أن التعديل الجماعي يتيح الأدوات تلقائيًا للجميع."
+        ]
+      ],
+      "imageAlt": "أشخاص يتعاونون حول جهاز حاسوب في مكتب"
+    },
+    "sources": [
+      {
+        "title": "OpenAI ChatGPT Business release notes",
+        "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+      }
+    ],
+    "photo": {
+      "author": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/team-collaborating-around-a-computer-in-an-office-UikYLDQj9_I",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  },
+  {
+    "id": "search-console-ai-reporting-api",
+    "date": "2026-12-09",
+    "en": {
+      "title": "Google brings AI search metrics into the Search Console API",
+      "category": "Search & marketing",
+      "summary": "Export AI search visibility to your own reporting, without mistaking impressions for sales.",
+      "imageAlt": "A monitor showing Google Search Console statistics for a blog",
+      "sections": [
+        [
+          "What Google announced",
+          "Google’s December 9 update adds programmatic access to performance in generative AI features, including AI Overviews and AI Mode. Dashboards can collect clicks, impressions and click-through rate. The data does not include keyword-level reporting or average ranking for those features."
+        ],
+        [
+          "Give AI traffic its own view",
+          "Add a panel that separates AI visibility from conventional search reporting. Start with a weekly view by landing page, and compare only equivalent markets and time ranges. Do not add AI impressions to general search totals without checking how the two measures overlap."
+        ],
+        [
+          "Connect visibility to useful outcomes",
+          "Next, compare those pages with site analytics for enquiries or purchases. An impression says the page appeared, not that someone became a customer. If an export is empty, check the period and the property before treating the result as a tracking fault."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "جوجل تتيح مقاييس البحث بالذكاء الاصطناعي في واجهة Search Console البرمجية",
+      "category": "البحث والتسويق",
+      "summary": "أضف ظهور صفحاتك في البحث بالذكاء الاصطناعي إلى تقاريرك، من دون الخلط بين مرات الظهور والمبيعات.",
+      "imageAlt": "شاشة تعرض إحصاءات مدونة في Google Search Console",
+      "sections": [
+        [
+          "ما الذي أعلنته جوجل؟",
+          "يتيح تحديث 9 ديسمبر الوصول البرمجي إلى بيانات الأداء في ميزات الذكاء الاصطناعي التوليدي، ومنها النظرات العامة بالذكاء الاصطناعي ووضع الذكاء الاصطناعي. ويمكن للوحات التقارير جلب النقرات ومرات الظهور ونسبة النقر إلى الظهور، لكن البيانات لا تتضمن تفصيلاً حسب كلمات البحث أو متوسط ترتيب النتائج لهذه الميزات."
+        ],
+        [
+          "خصص عرضاً مستقلاً للبيانات",
+          "أضف لوحة تفصل الظهور في نتائج الذكاء الاصطناعي عن تقارير البحث المعتادة. ابدأ بعرض أسبوعي حسب صفحة الهبوط، وقارن أسواقاً وفترات زمنية متكافئة. لا تجمع مرات الظهور في نتائج الذكاء الاصطناعي مع إجمالي البحث قبل التحقق من التداخل بين المقياسين."
+        ],
+        [
+          "اربط الظهور بالنتائج المهمة",
+          "قارن أداء تلك الصفحات ببيانات تحليلات موقعك حول الاستفسارات أو عمليات الشراء. ظهور الصفحة لا يعني أن أحداً أصبح عميلاً. وإذا كان ملف التصدير خالياً، فتحقق من الفترة والموقع المحددين قبل اعتبار ذلك خللاً في التتبع."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Search Central: December 9 Search Console API update",
+        "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+      }
+    ],
+    "photo": {
+      "author": "Justin Morgan",
+      "source": "https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-data-on-it-VxLhYXuLQN8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "illustrative": true
+    }
+  },
+  {
+    "id": "ga4-purchase-event-deduplication",
+    "date": "2026-12-11",
+    "en": {
+      "title": "GA4 can reconcile purchases sent from more than one source",
+      "category": "Analytics",
+      "summary": "An order reported by a browser and a back office should not become two purchases in analytics.",
+      "imageAlt": "A laptop screen with analytics charts and statistics",
+      "sections": [
+        [
+          "What changed",
+          "On December 11, Google announced purchase-event deduplication using transaction IDs. The feature is documented as a beta. It can reconcile records imported from a back office or sent by a server with events that Analytics collected from a website tag."
+        ],
+        [
+          "Start with the order identifier",
+          "Map both feeds to the same unique ID from your order system. Test a duplicate purchase, a purchase missing from the tag, and a separate order with a similar amount. Confirm that the IDs stay stable across retries and that you meet the documented identifier and consent requirements."
+        ],
+        [
+          "Keep your source of truth",
+          "Check counts and totals against your order system over the same dates before using the new feed for reporting. Leave refund reporting in the test too: Google says standard refund events are handled separately from this deduplication logic."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "تحليلات جوجل 4 توحّد بيانات الشراء الواردة من أكثر من مصدر",
+      "category": "التحليلات",
+      "summary": "الطلب المسجّل من المتصفح ومن النظام الداخلي يجب ألا يظهر كعمليتي شراء في التقارير.",
+      "imageAlt": "شاشة حاسوب محمول تعرض رسوم التحليلات والإحصاءات",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "أعلنت جوجل في 11 ديسمبر إزالة تكرار أحداث الشراء باستخدام معرّفات المعاملات. وتصف وثائقها الميزة بأنها تجريبية. ويمكنها مطابقة السجلات المستوردة من النظام الداخلي أو المرسلة من الخادم مع الأحداث التي رصدتها أداة التتبع على الموقع."
+        ],
+        [
+          "ابدأ بمعرّف الطلب",
+          "اربط المصدرين بالمعرّف الفريد نفسه من نظام الطلبات. اختبر طلباً ورد مرتين، وطلباً لم تسجله أداة التتبع، وطلباً مستقلاً بقيمة مقاربة. تأكد من ثبات المعرّفات عند إعادة الإرسال ومن مراعاة متطلبات المعرّفات والموافقة الواردة في الوثائق."
+        ],
+        [
+          "احتفظ بمرجعك الأساسي",
+          "قارن الأعداد والإجماليات بنظام الطلبات للفترة نفسها قبل اعتماد المصدر الجديد في التقارير. واختبر عمليات رد المبالغ أيضاً، إذ توضح جوجل أن أحداث رد المبالغ القياسية تُعالج بمعزل عن آلية إزالة التكرار هذه."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Analytics release notes",
+        "url": "https://support.google.com/analytics/answer/9164320?hl=en"
+      },
+      {
+        "title": "Google Analytics: improving measurement for purchase events (Beta)",
+        "url": "https://support.google.com/analytics/answer/16391665"
+      }
+    ],
+    "photo": {
+      "author": "Swello",
+      "source": "https://unsplash.com/photos/a-laptop-screen-displays-data-analytics-charts-and-statistics-fDisDvdiqrQ",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "illustrative": true
+    }
+  },
+  {
+    "id": "shopify-fall-2026-local-payment-methods",
+    "date": "2026-10-28",
+    "en": {
+      "title": "Shopify adds local payment options: which ones belong at checkout?",
+      "category": "Commerce technology",
+      "summary": "Shopify’s Fall 2026 release broadens payment choice. Start by checking where your customers actually buy.",
+      "imageAlt": "A shopper holds a payment card beside a laptop",
+      "sections": [
+        [
+          "What Shopify announced",
+          "Shopify’s October 28 merchant release announced seven local methods for Shopify Payments online checkout, including Alipay, MB WAY and OXXO. A payment option in the announcement is not necessarily available to every merchant or customer: check compatibility for your store and the buyer’s market."
+        ],
+        [
+          "Pick one market first",
+          "Look at where checkout abandonment is highest and ask local customers how they prefer to pay. Start with a single relevant method instead of turning everything on. Test from the buyer’s region and device, then document the behavior of any payment that completes later."
+        ],
+        [
+          "Make the trial measurable",
+          "Compare payment completion and cancellations for the same market and device mix. Also check refunds and support questions. Keep a payment option because it serves customers better, not just because it appears on a longer list."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "شوبيفاي تضيف وسائل دفع محلية: أيّها يناسب صفحة الدفع؟",
+      "category": "تقنيات التجارة",
+      "summary": "يوسّع إصدار شوبيفاي لخريف 2026 خيارات الدفع. ابدأ بالسوق الذي يشتري منه عملاؤك فعلاً.",
+      "imageAlt": "متسوق يحمل بطاقة دفع بجوار حاسوب محمول",
+      "sections": [
+        [
+          "ما الذي أعلنته شوبيفاي؟",
+          "أعلن إصدار التجار في 28 أكتوبر سبع وسائل محلية جديدة للدفع عبر الإنترنت باستخدام Shopify Payments، منها Alipay وMB WAY وOXXO. ولا يعني إدراج وسيلة في الإعلان أنها متاحة لكل متجر أو مشترٍ؛ تحقق من توافقها مع متجرك وسوق العميل."
+        ],
+        [
+          "ابدأ بسوق واحدة",
+          "حدّد أين يترك العملاء عملية الدفع أكثر من غيرها، واسألهم عن وسائل الدفع المفضلة محلياً. جرّب وسيلة واحدة مناسبة بدلاً من تفعيل جميع الخيارات. اختبرها من منطقة العميل وجهازه، ووثّق ما يحدث إذا لم يكتمل الدفع فوراً."
+        ],
+        [
+          "اجعل التجربة قابلة للقياس",
+          "قارن معدلات إتمام الدفع والإلغاء في السوق نفسها ولأجهزة متقاربة. راجع أيضاً المبالغ المستردة واستفسارات الدعم. أبقِ وسيلة الدفع لأنها تحسّن تجربة العملاء، لا لأنها تطيل قائمة الخيارات."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Shopify Newsroom: Fall 2026 merchant edition",
+        "url": "https://www.shopify.com/news/fall-26-edition-merchant"
+      }
+    ],
+    "photo": {
+      "author": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/man-holding-credit-card-while-looking-at-laptop-4OPaeyML_lM",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "illustrative": true
+    }
+  },
+  {
+    "id": "google-tag-manager-unification",
+    "date": "2026-11-17",
+    "en": {
+      "title": "Google tag and Tag Manager converge: what to check before a rollout",
+      "category": "Marketing operations",
+      "summary": "Audit who owns your tracking setup and how tags initialize before changing the site code.",
+      "imageAlt": "A computer monitor displaying source code with warm light behind it",
+      "sections": [
+        [
+          "What changed",
+          "On November 17, Google announced that Google tags are becoming Tag Manager containers. Sites using a standalone tag can gain interface-based configuration, debugging and version history. Google says the upgrade itself is not meant to change how existing tags behave on the page."
+        ],
+        [
+          "Make a short inventory",
+          "Write down which destinations receive data, which team owns each tag, and whether your setup relies on custom initialization. Google recommends using Tag Manager initialization triggers for new snippets. Check the release notes before editing legacy code; Google lists a separate January 2027 timetable for unsupported installations."
+        ],
+        [
+          "Test the journeys that matter",
+          "Run a test purchase or lead submission with both accepted and declined tracking consent. Verify which events fire, which destinations receive them, and that a single action does not produce two conversions. Keep a known-good container version available."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "جوجل توحّد Google tag وTag Manager: ما الذي يستحق المراجعة؟",
+      "category": "عمليات التسويق",
+      "summary": "اعرف من يدير إعدادات التتبع ومتى تبدأ الوسوم بالعمل، قبل تعديل شيفرة الموقع.",
+      "imageAlt": "شاشة حاسوب تعرض شيفرة برمجية أمام إضاءة دافئة",
+      "sections": [
+        [
+          "ما الذي تغيّر؟",
+          "أعلنت جوجل في 17 نوفمبر أن وسوم Google tag ستصبح حاويات في Tag Manager. ويمكن بذلك للمواقع التي تستخدم وسماً مستقلاً الاستفادة من إعدادات تُدار من الواجهة وأدوات استكشاف الأخطاء وسجل الإصدارات. وتوضح جوجل أن التحديث بحد ذاته لا يهدف إلى تغيير سلوك الوسوم الحالية على الصفحة."
+        ],
+        [
+          "أنشئ قائمة مختصرة",
+          "سجّل الوجهات التي تستقبل البيانات والفريق المسؤول عن كل وسم وما إذا كان الإعداد يعتمد على آلية بدء مخصصة. توصي جوجل باستخدام مشغلات التهيئة في Tag Manager للمقتطفات الجديدة. راجع ملاحظات الإصدار قبل تعديل الشيفرة القديمة، إذ خصصت جوجل موعداً مختلفاً في يناير 2027 للإعدادات غير المدعومة."
+        ],
+        [
+          "اختبر رحلات الاستخدام المهمة",
+          "نفّذ طلب شراء أو إرسال استفسار تجريبياً في حالتي قبول التتبع ورفضه. تحقق من الأحداث التي تعمل والوجهات التي تستقبلها، ومن أن الإجراء الواحد لا ينتج عمليتي تحويل. احتفظ بإصدار معروف أنه يعمل من الحاوية."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Tag Manager release notes",
+        "url": "https://support.google.com/tagmanager/answer/4620708?hl=en-gb"
+      }
+    ],
+    "photo": {
+      "author": "Harshit Katiyar",
+      "source": "https://unsplash.com/photos/computer-screen-displaying-lines-of-code-5sLNGV2EFRM",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "illustrative": true
+    }
+  },
+  {
+    "id": "meta-one-business-tools-pilot",
+    "date": "2026-09-15",
+    "en": {
+      "title": "Meta One for business: test one workflow before buying a bundle",
+      "category": "Digital marketing",
+      "summary": "New subscription tools may help with social publishing, but only if they improve a workflow you already use.",
+      "imageAlt": "Social media app icons displayed on a smartphone",
+      "sections": [
+        [
+          "What Meta announced",
+          "Meta introduced Meta One on September 15 with subscription options for businesses and creators. The announcement describes enhanced profiles and business messaging tools. Higher tiers may include more publishing and analytics features. Meta says coverage, benefits and availability vary by app, account and region."
+        ],
+        [
+          "Choose the bottleneck",
+          "Pick one real problem, such as gaps in story scheduling or slow replies to simple questions. Confirm the specific capability is available in your account. Record the time and effort your current process takes before you consider a paid plan."
+        ],
+        [
+          "Set an exit rule",
+          "Test on one account with a clear owner and a short review period. Measure the change against your baseline, not against the number of features enabled. If you trial automated replies, keep a human responsible for questions about refunds, stock or unusual requests."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "Meta One للأعمال: اختبر مهمة واحدة قبل الاشتراك في حزمة",
+      "category": "التسويق الرقمي",
+      "summary": "قد تساعد أدوات الاشتراك الجديدة في النشر على شبكات التواصل، إذا حسّنت إجراءً تستخدمه بالفعل.",
+      "imageAlt": "أيقونات تطبيقات التواصل الاجتماعي على شاشة هاتف ذكي",
+      "sections": [
+        [
+          "ما الذي أعلنته ميتا؟",
+          "قدّمت ميتا Meta One في 15 سبتمبر بخيارات اشتراك للشركات وصنّاع المحتوى. ويذكر الإعلان ملفات تعريف محسّنة وأدوات لمراسلات الأعمال. وقد توفّر الخطط الأعلى مزايا إضافية للنشر والتحليلات. وتوضح ميتا أن نطاق الخدمة والمزايا وتوافرها تختلف حسب التطبيق والحساب والمنطقة."
+        ],
+        [
+          "اختر نقطة تعطّل محددة",
+          "ركّز على مشكلة فعلية، مثل صعوبة جدولة القصص أو تأخر الرد على الأسئلة البسيطة. تحقق من توافر الميزة نفسها في حسابك، وسجّل الوقت والجهد اللذين يتطلبهما العمل حالياً قبل التفكير في الاشتراك المدفوع."
+        ],
+        [
+          "حدّد متى تنهي التجربة",
+          "جرّب على حساب واحد، وعيّن مسؤولاً واضحاً وحدّد فترة قصيرة للمراجعة. قارن التغيّر بطريقة عملك السابقة لا بعدد الميزات المفعّلة. وإذا اختبرت الردود الآلية، فليتولّ شخص مسؤول الأسئلة المتعلقة برد المبالغ أو المخزون أو الطلبات غير المعتادة."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Meta Newsroom: Introduction to Meta One",
+        "url": "https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/"
+      }
+    ],
+    "photo": {
+      "author": "dlxmedia.hu",
+      "source": "https://unsplash.com/photos/a-smartphone-displays-social-media-app-icons-ZMlcuVf2URA",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "illustrative": true
+    }
+  }
+]

@@ -6,7 +6,7 @@ const collect=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDir
 
 test('every English page has a server-rendered RTL counterpart and a reciprocal switch',()=>{
   const pages=collect('dist').filter(f=>!f.startsWith('dist/ar/'));
-  assert.equal(pages.length,19);
+  assert.equal(pages.length,19+JSON.parse(fs.readFileSync('src/tech-news.json','utf8')).length);
   for(const en of pages){
     const url='/'+en.slice('dist/'.length).replace(/index\.html$/,'');
     const ar=fs.readFileSync('dist/ar'+url+'index.html','utf8');

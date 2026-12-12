@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {news, newsRows, newsById, dateLabel} from './src/tech-news.mjs';
 import {alternateLinks, arabicPage, arabicPath, languageSwitch} from './src/localize.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const {services,posts}=read('src/content.json'), projects=read('src/cases.json');
@@ -17,7 +18,7 @@ const companySchema=JSON.stringify({'@context':'https://schema.org','@type':'Org
 
 const symbol='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#FFFFFF" d="M5 54 27 9h12l22 45H46L33 26 19 54Z"/><path fill="#BEAAFF" d="M26 43 38 38l5 11-21 5Z"/></svg>';
 const logo='<a class="logo" href="/" aria-label="Arrow Solutions home">'+symbol+'<span>Arrow Solutions</span></a>';
-const navs=[['/','Home'],['/work/','Work'],['/services/','Services'],['/about/','About'],['/blog/','Blog'],['/contact/','Contact']];
+const navs=[['/','Home'],['/about/','About Us'],['/work/','Portfolio'],['/services/','Services'],['/blog/','Blog'],['/contact/','Contact Us']];
 const route=p=>p==='/'?'dist/index.html':'dist'+p+'index.html';
 const write=(p,t)=>{const f=route(p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,t)};
 const btn=(p,t,c='ink')=>'<a class="btn btn-'+c+'" href="'+esc(p)+'">'+esc(t)+'</a>';
@@ -37,7 +38,7 @@ function page(p,title,description,main){
  const discovery=indexable?'<meta name="robots" content="index,follow"><link rel="canonical" href="'+publicOrigin+p+'">':'<meta name="robots" content="noindex,follow">';
  const social=p==='/404/'?'':'<meta property="og:site_name" content="Arrow Solutions"><meta property="og:url" content="'+shareOrigin+p+'"><meta property="og:image" content="'+shareOrigin+'/assets/arrow-social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arrow Solutions Apex logo and Together we can in soft lilac"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+shareOrigin+'/assets/arrow-social.png"><meta name="twitter:image:alt" content="Arrow Solutions Apex logo and Together we can">';
  const schema=indexable&&p==='/'?'<script type="application/ld+json">'+companySchema+'</script>':'';
- const base='<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#141025"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/app.js" defer></script></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+logo+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+btn('/contact/','Start a project','accent')+'</nav><!--locale-switch--></div></header><main id="content">'+main+'</main>'+footer+'</body></html>';
+ const base='<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#141025"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/app.js" defer></script></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+logo+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><!--locale-switch--></div></header><main id="content">'+main+'</main>'+footer+'</body></html>';
  write(p,base.replace('<!--locale-switch-->',languageSwitch(p)));
  write(arabicPath(p),arabicPage(base,p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)));
 }
@@ -64,13 +65,27 @@ const icons=[
 ];
 const icon=n=>'<span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[n]+'</svg></span>';
 const servicesPreview='<div class="svc-list">'+services.map(([id,t,d],i)=>'<article class="svc">'+icon(i)+'<h3>'+esc(t)+'</h3><p>'+esc(d)+'</p><a class="jump" href="/services/#'+id+'" aria-label="Explore '+esc(t)+'">Explore service</a></article>').join('')+'</div>';
-const photography=read('src/photography.json');
+const photography={...read('src/photography.json'),...Object.fromEntries(news.map(n=>[n.id,{...n.photo,alt:n.en.imageAlt}]))};
 const photo=(id,sizes,decorative=false,eager=false)=>{
  const asset=photography[id];
  const stem='/assets/editorial/'+esc(id);
  return '<img src="'+stem+'-1080.webp" srcset="'+stem+'-480.webp 480w, '+stem+'-1080.webp 1080w" sizes="'+sizes+'" width="1080" height="608" alt="'+esc(decorative?'':asset.alt)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
 };
-const photoCredit=(id,context='Photo')=>'<figcaption>'+esc(context)+' · <a href="'+esc(photography[id].source)+'">'+esc(photography[id].author)+'</a> / Unsplash</figcaption>';
+const legacyPhotoCredit=(id,context='Photo')=>'<figcaption>'+esc(context)+' · <a href="'+esc(photography[id].source)+'">'+esc(photography[id].author)+'</a> / Unsplash</figcaption>';
+const photoCredit=id=>{
+ const asset = photography[id];
+ if(!newsById.has(id)) return legacyPhotoCredit(id);
+ return '<figcaption>Illustrative photo · <a href="'+esc(asset.source)+'"><bdi>'+esc(asset.author)+'</bdi></a> · <a href="'+esc(asset.licenseUrl)+'"><span lang="en" data-keep-language>'+esc(asset.license)+'</span></a></figcaption>';
+};
+const sourceDate=(id,detail=false)=>{
+ const n=newsById.get(id);
+ return n?'<p class="journal-date">'+(detail?'<span>Source date</span> · ':'')+'<time datetime="'+esc(n.date)+'">'+esc(dateLabel(n.date))+'</time></p>':'';
+};
+const articleSources=id=>{
+ const n=newsById.get(id);
+ if(!n)return '';
+ return '<section class="article-sources"><h2>Official sources</h2><ul>'+n.sources.map(({title,url})=>'<li><a href="'+esc(url)+'"><span lang="en" data-keep-language>'+esc(title)+'</span></a></li>').join('')+'</ul></section>';
+};
 const principles=[
  ['Vision','Make technology and creative expertise accessible to businesses that want to grow and work smarter.','<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>'],
  ['Mission','Strengthen brands’ digital presence with compelling visual content, dependable platforms and technology that helps them compete.','<path d="m7 17 10-10m-7 0h7v7M5 8V5h3m8 0h3v3m0 8v3h-3m-8 0H5v-3"/>'],
@@ -78,13 +93,13 @@ const principles=[
  ['Innovation','Our team of more than 30 brings different skills and perspectives together, from campaign ideas to new web and software solutions.','<path d="M9 18h6m-5 3h4m2-7a5 5 0 1 0-8 0l1 2h6l1-2ZM12 1v1M3 9H1m22 0h-2M4 3l2 2m14-2-2 2"/>']
 ];
 const aboutBlock=(home=false)=>'<section class="block about-band" id="about-arrow" aria-labelledby="about-heading"><div class="wrap"><div class="about-split"><figure class="about-photo">'+photo('about-meeting','(max-width: 760px) 92vw, (max-width: 1360px) 44vw, 620px')+'</figure><div class="about-copy">'+label('About us')+'<h2 id="about-heading">Creativity meets technology.</h2><p>Arrow Solutions was founded by industry veterans with experience in digital media, finance, e-commerce and business strategy. We bring those perspectives together in advertising, media production, web development and business technology.</p><p>From customer-facing campaigns to the tools teams use every day, we connect the creative work with the systems that make it useful.</p>'+(home?btn('/about/','More about Arrow','light'):'')+'</div></div><div class="principles" aria-label="What guides Arrow">'+principles.map(([name,copy,mark],i)=>'<article class="principle"><div class="principle-top"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+mark+'</svg></span><span class="principle-number" aria-hidden="true">0'+(i+1)+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(copy)+'</p></article>').join('')+'</div></div></section>';
-const postCards=(rows,heading='h2')=>'<div class="journal-grid journal-with-photos">'+rows.map(([id,t,k,d])=>'<a class="journal-card journal-photo-card" href="/blog/'+id+'/"><div class="journal-picture">'+photo(id,'(max-width: 580px) 92vw, (max-width: 1080px) 44vw, 300px',true)+'</div><div class="journal-card-text"><span class="meta">'+esc(k)+'</span><'+heading+'>'+esc(t)+'</'+heading+'><p>'+esc(d)+'</p><span class="jump">Read article <span aria-hidden="true">↗</span></span></div></a>').join('')+'</div>';
+const postCards=(rows,heading='h2')=>'<div class="journal-grid journal-with-photos">'+rows.map(([id,t,k,d])=>'<a class="journal-card journal-photo-card" href="/blog/'+id+'/"><div class="journal-picture">'+photo(id,'(max-width: 580px) 92vw, (max-width: 1080px) 44vw, 300px',true)+'</div><div class="journal-card-text"><span class="meta">'+esc(k)+'</span>'+sourceDate(id)+'<'+heading+'>'+esc(t)+'</'+heading+'><p>'+esc(d)+'</p><span class="jump">Read article <span aria-hidden="true">↗</span></span></div></a>').join('')+'</div>';
 page('/','Arrow Solutions | Digital Products, Business Systems & Marketing','Arrow Solutions works across web applications, mobile apps, digital marketing, CRM, HR portals and project management systems. Explore seven projects.',
  '<section class="hero">'+headerMedia+'<div class="wrap hero-grid"><div class="hero-copy">'+label('Independent digital & business solutions')+'<h1>Together <span>we can</span></h1><p>Web and mobile products, marketing, and the software that helps teams do better work.</p><div class="hero-actions">'+btn('/work/','Explore our work','accent')+btn('/services/','See what we do','ghost')+'</div></div></div></section>'+
  aboutBlock(true)+
  '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Selected work')+'<h2>Seven projects.</h2><p>From fine jewellery to architecture and hospitality, explore what each live website does and see how it looks on desktop and mobile.</p></div>'+btn('/work/','View all work','light')+'</div>'+cards([projects[1],projects[6],projects[2],projects[4]],'featured')+'</div></section>'+
  '<section class="block svc-band"><div class="wrap"><div class="headrow"><div>'+label('What we do')+'<h2>Built for real work.</h2></div>'+btn('/services/','Explore all services','light')+'</div>'+servicesPreview+'</div></section>'+
- '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Arrow Solutions journal')+'<h2>Useful ideas.</h2></div>'+btn('/blog/','Read the blog','light')+'</div>'+postCards(posts,'h3')+'</div></section>'+closer());
+ '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Arrow Solutions journal')+'<h2>Useful ideas.</h2></div>'+btn('/blog/','Read the blog','light')+'</div>'+postCards([...newsRows,...posts].slice(0,4),'h3')+'</div></section>'+closer());
 page('/work/','Selected Work | Arrow Solutions','Seven project write-ups with screenshots and links to the original websites.',
  intro('Portfolio','See the work.','Seven projects across commerce, hospitality, law, architecture and more. Each page explores the live website and the experience it presents.')+
  '<section class="block"><div class="wrap"><div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>'+Array.from(new Set(groups)).map(x=>'<button type="button" class="filter" data-filter="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div><p id="filter-status" class="filter-status" role="status">7 projects shown</p>'+cards(projects)+'</div></section>'+closer());
@@ -105,11 +120,13 @@ page('/about/','About | Arrow Solutions','Meet Arrow Solutions, a business solut
  intro('About Arrow Solutions','Software with direction.','Arrow Solutions brings product design, development and marketing together so the website, the workflows behind it and the people who use them can work better together.')+
  aboutBlock()+
  '<section class="block"><div class="wrap"><h2 class="section-title">How we work.</h2><p class="subtitle">We start from the results the business needs, then decide what technology can help get there.</p><div class="process"><div><h3>Discover</h3><p>Map the people, constraints, bottlenecks and actions that matter.</p></div><div><h3>Design &amp; build</h3><p>Prototype the key journey, agree what’s in scope, and build against it.</p></div><div><h3>Launch &amp; learn</h3><p>Test on real devices, hand over the system and use feedback to decide what comes next.</p></div></div></div></section>'+closer('Let’s find the right direction.'));
-page('/blog/','Blog | Arrow Solutions','Practical notes on digital products, marketing, software and business operations.',
- intro('The Arrow Solutions journal','Useful ideas.','Practical notes on choosing, building and improving the tools your business depends on.')+'<section class="block"><div class="wrap">'+postCards(posts)+'</div></section>'+closer());
-for(const [id,t,k,d,sections] of posts){
+page('/blog/','Blog | Arrow Solutions','Practical tech news, product updates, and guides on digital products and business operations.',
+ intro('The Arrow Solutions journal','Useful ideas.','Relevant releases, practical guides and useful ideas for teams building with technology.')+
+ (newsRows.length?'<section class="block"><div class="wrap"><div class="headrow"><div><h2>Latest tech news</h2><p>Recent releases, platform changes and what they mean for your business.</p></div></div>'+postCards(newsRows,'h3')+'</div></section>':'')+
+ '<section class="block svc-band"><div class="wrap"><div class="headrow"><div><h2>Practical guides</h2></div></div>'+postCards(posts,'h3')+'</div></section>'+closer());
+for(const [id,t,k,d,sections] of [...newsRows,...posts]){
  page('/blog/'+id+'/',t+' | Arrow Solutions Journal',d,intro(k,t,d,{back:['/blog/','All articles']})+
- '<section class="block journal-article"><article class="wrap narrow"><figure class="journal-cover">'+photo(id,'(max-width: 760px) 92vw, 760px',false,true)+photoCredit(id)+'</figure>'+sections.map(([h,p])=>'<section><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></section>').join('')+'</article></section>'+closer());
+ '<section class="block journal-article"><article class="wrap narrow">'+sourceDate(id,true)+'<figure class="journal-cover">'+photo(id,'(max-width: 760px) 92vw, 760px',false,true)+photoCredit(id)+'</figure>'+sections.map(([h,p])=>'<section><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></section>').join('')+articleSources(id)+'</article></section>'+closer());
 }
 page('/contact/','Contact Us | Arrow Solutions','Contact Arrow Solutions in Heliopolis, Cairo, Egypt. Call, email, or send an enquiry about a website, app or business system.',
  intro('Contact us','Let’s talk about your project.','Tell us what you’re building and where you could use a hand.')+

@@ -258,3 +258,10 @@ textarea{min-height:125px;resize:vertical}
 .top .language-switch{width:44px;height:44px;min-height:44px;padding:0;box-sizing:border-box}
 .top .language-switch img{display:block;width:28px;height:21px;border-radius:2px;box-shadow:0 0 0 1px #ffffff38}
 .top .language-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.journal-date{color:#5e5571;font-size:.86rem;font-weight:700;line-height:1.45;margin:.15rem 0 .65rem}
+.journal-article .journal-date{margin:0 0 1rem}
+.article-sources{border:1px solid #ded4f0;background:#f8f5ff;border-radius:16px;padding:1.2rem 1.4rem;margin-block-start:2.4rem;overflow-wrap:anywhere}
+.article-sources ul{margin-block:.6rem 0;padding-inline-start:1.35rem}
+.article-sources a{color:#5131bb;text-decoration:underline;text-underline-offset:.18em}
+[dir="rtl"] .article-sources a span{display:inline-block;direction:ltr;unicode-bidi:isolate}

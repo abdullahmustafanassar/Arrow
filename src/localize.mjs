@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import {newsTranslations} from './tech-news.mjs';
 
-const ar = JSON.parse(fs.readFileSync(new URL('./locale-ar.json',import.meta.url),'utf8'));
+const ar = {...newsTranslations,...JSON.parse(fs.readFileSync(new URL('./locale-ar.json',import.meta.url),'utf8'))};
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode = s => s.replace(/&(amp|lt|gt|quot|#39);/g,(_,c)=>({'amp':'&','lt':'<','gt':'>','quot':'"','#39':"'"})[c]);
 const rtlRoute = /^\/(?:$|(?:work|services|about|blog|contact|privacy|404)\/)/;
@@ -35,7 +36,7 @@ export function arabicPage(html,p,origin) {
     const tag=token.match(/^<([a-z][\w:-]*)\b/i)?.[1]?.toLowerCase();
     if (!tag) return token;
     if (tag==='html') return '<html lang="ar" dir="rtl">';
-    if (['script','svg','style'].includes(tag)) {opaque=tag;return token;}
+    if (['script','svg','style'].includes(tag) || (tag==='span' && token.includes('data-keep-language'))) {opaque=tag;return token;}
     if (tag==='link' && token.includes('rel="alternate"')) return token;
     if ((tag==='link' && token.includes('rel="canonical"')) ||
         (tag==='meta' && token.includes('property="og:url"'))) {

@@ -29,7 +29,7 @@ test('All posts have distinct local image pairs, mobile image sources and credit
     distinct.add(info.source);
     for (const width of [480,1080]) {
       const asset = '/assets/editorial/' + id + '-' + width + '.webp';
-      assert.ok(journal.includes(asset) && home.includes(asset));
+      assert.ok(journal.includes(asset));
       const bytes = fs.readFileSync('dist'+asset);
       assert.equal(bytes.toString('ascii',8,12), 'WEBP');
       assert.ok(bytes.length < 240000, 'photo exceeds the size budget');
