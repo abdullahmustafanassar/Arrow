@@ -114,3 +114,16 @@ test('Apex hero preserves the exact geometric tile and the background respects r
   assert.match(css,/prefers-reduced-motion:\s*reduce[^}]*\.circuit-motion\s*\{\s*display:none/);
   assert.match(css,/:is\(\.hero,\.intro,\.intro\.dark,\.block,\.about-band,\.svc-band,\.contact-content,\.closer,\.foot\)\s*\{[^}]*background:none;border:0/);
 });
+
+test('every page has the shared, non-intercepting galaxy layer over a plain backdrop', () => {
+  const css = fs.readFileSync('dist/assets/appearance.css','utf8');
+  const script = fs.readFileSync('dist/assets/app.js','utf8');
+  assert.match(css,/\.apex-canvas\s*\{\s*background:radial-gradient\(circle,var\(--circuit-dot\)/);
+  assert.match(css,/\.galaxy-particle-field\s*\{[^}]*pointer-events:none/);
+  assert.match(script,/if \(!host \|\| typeof window\.ResizeObserver/);
+  assert.match(script,/window.addEventListener\('pointermove'/);
+  assert.match(css,/\.apex-canvas \.apex-canvas-traces \{display:none\}/);
+  assert.match(script,/event\.pointerType !== 'mouse'/);
+  assert.match(script,/prefers-reduced-motion: reduce/);
+  assert.match(script,/if \(settling && !motion\.matches\) repaint\(\)/);
+});

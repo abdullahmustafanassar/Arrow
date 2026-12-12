@@ -209,3 +209,15 @@ body { isolation:isolate; }
 @media(max-width:340px) {
   .foot .footgrid {column-gap:14px}
 }
+
+/* One uninterrupted galaxy behind the content, with static dots as the fallback. */
+.apex-canvas {
+  background:radial-gradient(circle,var(--circuit-dot) 1.05px,transparent 1.5px) 0 0 / 32px 32px,var(--paper);
+}
+.apex-canvas.has-particle-field {background-image:none}
+.apex-canvas .apex-canvas-traces {display:none}
+.galaxy-particle-field {
+  position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
+}
+/* Preserve the logo and its double diamond, without the surrounding circuitry. */
+.hero .apex-hero-art :is(.circuit-local-traces,.circuit-frame,.circuit-brackets,.circuit-terminal,.circuit-motion) {display:none}
