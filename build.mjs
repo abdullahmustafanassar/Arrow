@@ -44,7 +44,8 @@ function page(p,title,description,main){
 }
 const label=s=>'<p class="label">'+esc(s)+'</p>';
 const intro=(ey,title,desc,opt={})=>'<section class="intro"><div class="wrap">'+(opt.back?'<a class="bread" href="'+opt.back[0]+'">'+esc(opt.back[1])+'</a><br>':'')+label(ey)+'<h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></section>';
-const closer=(t='Have a project in mind?')=>'<section class="closer"><div class="wrap"><div><h2>'+esc(t)+'</h2><p>Tell us what you’re building, who it serves and where you’re getting stuck.</p></div>'+btn('/contact/','Build your brief')+'</div></section>';
+const standardCloser='Have a project in mind?';
+const closer=(t=standardCloser)=>'<section class="closer'+(t===standardCloser?'':' closer-custom')+'"><div class="wrap"><div><h2>'+esc(t)+'</h2><p>Tell us what you’re building, who it serves and where you’re getting stuck.</p></div>'+btn('/contact/','Build your brief')+'</div></section>';
 const colors=['#EAE3FF','#FFD8CF','#E6F6C3','#D9CBFF','#EFE4FF','#DEE5F7','#F1D9EE'];
 const groups=['Commerce','Commerce','Company showcase','Product landing','Customer experience','Company showcase','Company showcase'];
 const projectPath=p=>'/work/'+p.slug+'/';

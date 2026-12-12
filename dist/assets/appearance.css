@@ -26,7 +26,6 @@
   --circuit-icon-shadow:#090615ac;
   --header:#120d20;
   --footer:#0d0917;
-  --about-glass-tint:190 170 255;
   --contact-bg:#171022;
   --theme-rule:#d7caff2e;
   --shadow:#07040e66;
@@ -58,7 +57,6 @@
   --circuit-icon-shadow:#9171c436;
   --header:#fcfaff;
   --footer:#f0e9fc;
-  --about-glass-tint:222 208 250;
   --contact-bg:#f3edfc;
   --theme-rule:#61498931;
   --shadow:#48346b24;
@@ -109,15 +107,15 @@ body { isolation:isolate; }
 :is(.hero,.intro,.intro.dark,.block,.about-band,.svc-band,.contact-content,.closer) {
   position:relative;color:var(--ink);background:none;border:0;
 }
-/* Tint and blur only the backdrop; the About image, text and controls stay crisp. */
-.block.about-band {
-  background:rgb(var(--about-glass-tint) / 25%);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+/* The standard project CTA spans the viewport; its content stays fully opaque. */
+.closer:not(.closer-custom) {
+  background:color-mix(in srgb,var(--accent) 25%,transparent);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
 }
 .foot {color:var(--muted);background:var(--footer);}
 .top {background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;}
-.foot .legal {border-top:0;}
+.foot .legal {border-top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
 .hero,.intro {overflow:hidden;}
 @media (prefers-reduced-motion: reduce) { .circuit-motion { display:none; } }
 .hero-grid {min-height:clamp(540px,48vw,690px);gap:clamp(10px,2.5vw,42px)}
@@ -227,11 +225,11 @@ body { isolation:isolate; }
 .galaxy-particle-field {
   position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
 }
-/* A small, borderless control lets visitors stop all decorative motion. */
+/* Keep the control below the footer links, not in the menu. */
 [data-motion="paused"] .circuit-motion {display:none}
-.top .motion-switch {
+.foot .motion-switch {
   display:grid;place-items:center;width:44px;height:44px;flex:none;
-  border:0;border-radius:8px;padding:0;background:transparent;color:var(--ink);
+  border:0;border-radius:8px;padding:0;background:transparent;color:var(--muted);
 }
-.top .motion-switch svg {width:19px;height:19px;display:block}
-.top .motion-switch:hover {color:var(--emphasis)}
+.foot .motion-switch svg {width:19px;height:19px;display:block}
+.foot .motion-switch:hover {color:var(--emphasis)}

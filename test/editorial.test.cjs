@@ -143,6 +143,7 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
   assert.match(script,/if \(moving\) repaint\(\)/);
   assert.match(script,/ctx.arc\(px, py, p.r, 0/);
   assert.match(script,/arrow-background-motion/);
+  assert.match(script,/querySelector\('.foot \.legal'\)\?\.append\(button\)/);
   for (const page of ['dist/index.html','dist/ar/index.html']){
     const html=fs.readFileSync(page,'utf8');
     assert.match(html,/class="apex-lockup"[^>]+scale\(1.38\)/);
@@ -151,8 +152,15 @@ test('every page has the shared, non-intercepting galaxy layer over a plain back
 });
 
 
-test('About uses a 25% glass tint while the shared footer is solid', () => {
+test('only the standard project call to action gets the translucent brand overlay', () => {
   const css=fs.readFileSync('dist/assets/appearance.css','utf8');
-  assert.match(css,/\.block\.about-band\s*\{[^}]*background:rgb\(var\(--about-glass-tint\) \/ 25%\)[^}]*backdrop-filter:blur\(12px\)/);
+  assert.match(css,/\.closer:not\(\.closer-custom\)\s*\{[^}]*background:color-mix\(in srgb,var\(--accent\) 25%,transparent\)/);
+  assert.doesNotMatch(css,/about-glass-tint|\.block\.about-band\s*\{/);
   assert.match(css,/\.foot\s*\{[^}]*background:var\(--footer\)/);
+  for(const locale of ['', 'ar/']){
+    const home=fs.readFileSync('dist/'+locale+'index.html','utf8');
+    const about=fs.readFileSync('dist/'+locale+'about/index.html','utf8');
+    assert.match(home,/<section class="closer">/);
+    assert.match(about,/<section class="closer closer-custom">/);
+  }
 });

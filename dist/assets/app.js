@@ -57,7 +57,7 @@ if(form){
   const playLabel = ar ? 'تشغيل حركة الخلفية' : 'Resume background motion';
   const pauseMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>';
   const playMark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>';
-  document.querySelector('.header-tools')?.append(button);
+  document.querySelector('.foot .legal')?.append(button);
 
   let width = 0, height = 0, frame = 0, mouse = null, dots = [], color, last = 0, age = 0, panX = 0, panY = 0;
   const random = n => {
