@@ -206,7 +206,7 @@ body { isolation:isolate; }
 }
 .foot .footgrid > :is(.foot-about,.foot-links,.foot-social) {grid-column:auto;min-width:0;margin:0;text-align:start;align-self:start}
 .foot .footgrid h2 {display:flex;align-items:center;min-block-size:var(--foot-heading-block);line-height:1.35;margin:0 0 12px;padding:0}
-.foot .foot-links ul {gap:6px}
+.foot .foot-links ul {gap:2px}
 .foot .foot-about p {margin:0}
 .foot .footgrid .footer-logo {display:grid;inline-size:max-content;max-inline-size:100%;padding:0;margin:0 0 12px;line-height:0}
 @media(max-width:930px) {
@@ -221,9 +221,9 @@ body { isolation:isolate; }
 }
 
 /* Keep the larger brand mark aligned without moving the adjacent links. */
-.foot .footgrid>.foot-about {--foot-heading-block:2.625rem}
+.foot .footgrid>.foot-about {--foot-heading-block:3.25rem}
 @media(min-width:576px) {
-  .foot .footgrid>.foot-about>.footer-logo {margin-block-end:10px}
+  .foot .footgrid>.foot-about>.footer-logo {margin-block-end:0}
 }
 
 /* One uninterrupted galaxy behind the content, with static dots as the fallback. */
