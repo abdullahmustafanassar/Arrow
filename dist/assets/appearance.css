@@ -206,9 +206,10 @@ body { isolation:isolate; }
 }
 .foot .footgrid > :is(.foot-about,.foot-links,.foot-social) {grid-column:auto;min-width:0;margin:0;text-align:start;align-self:start}
 .foot .footgrid h2 {display:flex;align-items:center;min-block-size:var(--foot-heading-block);line-height:1.35;margin:0 0 12px;padding:0}
-.foot .foot-links ul {gap:2px}
+.foot .foot-links ul {gap:0}
+.foot .foot-links li a {padding-block:1px}
 .foot .foot-about p {margin:0}
-.foot .footgrid .footer-logo {display:grid;inline-size:max-content;max-inline-size:100%;padding:0;margin:0 0 12px;line-height:0}
+.foot .footgrid .footer-logo {display:grid;inline-size:max-content;max-inline-size:100%;padding:0;margin:0 0 18px;line-height:0}
 @media(max-width:930px) {
   .foot .footgrid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
 }
@@ -220,11 +221,8 @@ body { isolation:isolate; }
   .foot .footgrid {column-gap:14px}
 }
 
-/* Keep the larger brand mark aligned without moving the adjacent links. */
+/* Keep the larger brand mark scoped to the logo column. */
 .foot .footgrid>.foot-about {--foot-heading-block:3.25rem}
-@media(min-width:576px) {
-  .foot .footgrid>.foot-about>.footer-logo {margin-block-end:0}
-}
 
 /* One uninterrupted galaxy behind the content, with static dots as the fallback. */
 .apex-canvas {
