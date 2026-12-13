@@ -115,7 +115,7 @@ body { isolation:isolate; }
 }
 .foot {color:var(--muted);background:var(--footer);border-top:0;}
 .top {background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;}
-.foot .legal {border-top:0;text-align:center;}
+.foot .legal {border-top:1px solid var(--rule);text-align:center;}
 .hero,.intro {overflow:hidden;}
 @media (prefers-reduced-motion: reduce) { .circuit-motion { display:none; } }
 .hero-grid {min-height:clamp(540px,48vw,690px);gap:clamp(10px,2.5vw,42px)}
