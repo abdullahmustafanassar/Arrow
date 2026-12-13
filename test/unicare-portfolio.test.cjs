@@ -18,6 +18,6 @@ test('UniCare leads both homepages without replacing any portfolio case',()=>{
       assert.ok(entry.includes(source),source);
       assert.equal(fs.readFileSync('dist'+source).subarray(8,12).toString(),'WEBP');
     }
-    assert.equal((home.match(/class="foot-description"/g)||[]).length,3);
+    assert.doesNotMatch(home,/class="foot-description"/);
   }
 });
