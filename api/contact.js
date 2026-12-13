@@ -1,6 +1,7 @@
+const { createHmac }=require('node:crypto');
+const {enquiryTemplate,confirmationTemplate,localeFor}=require('../src/contact-email.cjs');
 const DESTINATION = 'info@arrowsolutions-eg.com';
 const allowedOrigins = new Set(['https://arrowsolutions-eg.com','https://www.arrowsolutions-eg.com','https://arrow-solutions.vercel.app']);
-const html = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const oneLine = s => typeof s === 'string' ? s.trim().replace(/\s+/g,' ') : '';
 function formData(body) {
   const name = oneLine(body.name), email = typeof body.email === 'string' ? body.email.trim() : '';
@@ -10,11 +11,28 @@ function formData(body) {
       email.length > 180 || phone.length > 35 || service.length > 100 || message.length < 10 || message.length > 4000) return null;
   return {name,email,phone,service,message};
 }
-function messageTemplate(d) {
-  const rows = [['Name',d.name],['Email',d.email],['Phone',d.phone],['Service',d.service]].filter(([,v]) => v);
-  const text = ['Arrow Solutions | Together we can','New website enquiry','',...rows.map(([k,v])=>k+': '+v),'',d.message].join('\n');
-  const body = rows.map(([k,v])=>'<tr><th scope="row" align="left" style="padding:9px 12px;border-bottom:1px solid #eae3ff;color:#625c73;font-size:13px">'+html(k)+'</th><td style="padding:9px 12px;border-bottom:1px solid #eae3ff;overflow-wrap:anywhere">'+html(v)+'</td></tr>').join('');
-  return {text,html:'<!doctype html><html lang="en"><body style="margin:0;background:#f9f7ff;color:#141025;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f9f7ff"><tr><td align="center" style="padding:28px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:white"><tr><td style="background:#141025;padding:25px 28px;color:white"><img src="https://arrowsolutions-eg.com/assets/icon-180.png" width="38" height="38" alt="" style="vertical-align:middle;margin-right:9px"><strong style="font-size:23px">Arrow Solutions</strong><p style="color:#beaaff;margin:8px 0 0">Together we can</p></td></tr><tr><td style="padding:28px"><h1 style="font-size:25px;margin:0 0 13px">New website enquiry</h1><p style="line-height:1.5">A visitor sent this message from the Arrow Solutions contact page. Reply directly to respond.</p><table width="100%" cellspacing="0" cellpadding="0" style="background:#f9f7ff;border-collapse:collapse">'+body+'</table><h2 style="font-size:17px;margin:24px 0 8px">Message</h2><p style="line-height:1.6;overflow-wrap:anywhere">'+html(d.message).replace(/\r?\n/g,'<br>')+'</p></td></tr><tr><td style="background:#eae3ff;color:#141025;padding:16px 28px;font-size:13px">Arrow Solutions · Heliopolis, Cairo, Egypt</td></tr></table></td></tr></table></body></html>'};
+// Bounded in-instance suppression supplements (does not replace) Turnstile.
+const recipientLimit=new Map(), maxRecipients=2048, confirmationWindow=60*60*1000;
+const digest=(secret,value)=>createHmac('sha256',secret).update(value).digest('hex');
+function allowConfirmation(email,secret,now){
+  if(recipientLimit.size>=maxRecipients)for(const [key,row] of recipientLimit)if(row.until<=now)recipientLimit.delete(key);
+  const identity=digest(secret,email.toLowerCase());
+  let row=recipientLimit.get(identity);
+  if(!row||row.until<=now){
+    if(recipientLimit.size>=maxRecipients&&!row)return false;
+    row={until:now+confirmationWindow,count:0};
+    recipientLimit.set(identity,row);
+  }
+  if(row.count>=3)return false;
+  row.count++;return true;
+}
+async function deliver(apiKey,idempotencyKey,payload,timeout){
+  const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{
+    Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':idempotencyKey
+  },body:JSON.stringify(payload),signal:AbortSignal.timeout(timeout)});
+  if(!result.ok)return false;
+  const data=await result.json();
+  return typeof data.id==='string'&&Boolean(data.id);
 }
 async function handler(req,res) {
   res.setHeader('Cache-Control','no-store');
@@ -39,11 +57,19 @@ async function handler(req,res) {
     if(!security.ok) return send(502,{error:'Verification is temporarily unavailable. Please try again.'});
     const verified=await security.json();
     if(!verified.success || verified.action!=='arrow-contact' || verified.hostname!==new URL(req.headers.origin).hostname) return send(400,{error:'Verification expired or failed. Please try again.'});
-    const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:ARROW_CONTACT_FROM,to:[DESTINATION],reply_to:fields.email,subject:'New Arrow Solutions website enquiry',...messageTemplate(fields)}),signal:AbortSignal.timeout(9000)});
-    if(!result.ok) return send(502,{error:'The mail service could not accept this enquiry. Please try again or call us.'});
-    const resultData=await result.json();
-    if(!resultData.id) return send(502,{error:'The mail service could not confirm submission.'});
-    return send(202,{accepted:true});
+    // Deduplicate identical form retries with fresh Turnstile tokens, using separate keys for both emails.
+    const now=Date.now(),language=localeFor(req.headers.referer);
+    const key=digest(RESEND_API_KEY,JSON.stringify([Math.floor(now/900000),language,fields]));
+    if(!await deliver(RESEND_API_KEY,'arrow-enquiry-'+key,{from:ARROW_CONTACT_FROM,to:[DESTINATION],reply_to:fields.email,...enquiryTemplate(fields)},9000))
+      return send(502,{error:'The mail service could not confirm submission. Please try again or call us.'});
+    let confirmationAccepted=false;
+    if(fields.email.toLowerCase()!==DESTINATION && allowConfirmation(fields.email,RESEND_API_KEY,now)){
+      try{
+        confirmationAccepted=await deliver(RESEND_API_KEY,'arrow-confirmation-'+key,{from:ARROW_CONTACT_FROM,to:[fields.email],reply_to:DESTINATION,...confirmationTemplate(language)},5000);
+      }catch{ /* Do not reflect customer addresses or provider errors. */ }
+    }
+    // An accepted enquiry must not become a failure or trigger resubmission if the confirmation fails.
+    return send(202,{accepted:true,confirmationAccepted});
   }catch{return send(502,{error:'Unable to confirm submission. Please try again or call us.'});}
 }
 module.exports=handler;
