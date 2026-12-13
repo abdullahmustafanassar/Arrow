@@ -200,21 +200,22 @@ body { isolation:isolate; }
 
 /* Keep the four footer groups on one start line and mirrored in Arabic. */
 .foot .footgrid {
-  --foot-heading-block:2.375rem;
+  --foot-heading-block:3.25rem;
   grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr)) minmax(0,1.12fr);
   align-items:start;justify-items:stretch;column-gap:clamp(20px,3vw,48px);row-gap:32px;
 }
 .foot .footgrid > :is(.foot-about,.foot-links,.foot-social) {grid-column:auto;min-width:0;margin:0;text-align:start;align-self:start}
 .foot .footgrid h2 {display:flex;align-items:center;min-block-size:var(--foot-heading-block);line-height:1.35;margin:0 0 12px;padding:0}
 .foot .foot-links ul {gap:6px}
-.foot .foot-about p {margin:0}
+.foot .foot-about p {margin:0;padding-block-start:2px}
 .foot .footgrid .footer-logo {display:grid;inline-size:max-content;max-inline-size:100%;padding:0;margin:0 0 12px;line-height:0}
 @media(max-width:930px) {
   .foot .footgrid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
 }
-@media(max-width:575px) {
+@media(max-width:620px) {
   .foot .footgrid > :is(.foot-about,.foot-social) {grid-column:1/-1}
   .foot .footgrid h2 {min-block-size:auto}
+  .foot .foot-about p {padding-block-start:0}
 }
 @media(max-width:340px) {
   .foot .footgrid {column-gap:14px}
