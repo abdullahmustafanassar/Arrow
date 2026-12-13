@@ -1143,5 +1143,125 @@
       "licenseUrl": "https://unsplash.com/license",
       "illustrative": true
     }
+  },
+  {
+    "id": "cloudflare-artifacts-pilot-repos",
+    "date": "2026-12-13",
+    "en": {
+      "title": "Cloudflare Artifacts is available: start with a disposable repository",
+      "category": "Cloud & development",
+      "summary": "Cloudflare’s Git-compatible storage is now generally available. A temporary preview is a better first test than moving your team’s source code.",
+      "imageAlt": "Open laptop displaying code against a dark workspace",
+      "sections": [
+        [
+          "What changed on December 10",
+          "Cloudflare made Artifacts generally available, including on the Workers Free plan. It can store versioned files through a Git-compatible interface, and its tooling supports local testing. A shallow fork copies the files at a single commit without bringing along earlier history, branches or tags."
+        ],
+        [
+          "Where we would try it first",
+          "Choose a task that benefits from a short-lived copy, such as testing a website template with placeholder content. Keep the original repository where the team already reviews changes, and use the temporary copy to compare two outputs without creating another long-lived project."
+        ],
+        [
+          "Set a limit and an exit plan",
+          "Use a template without credentials or client data. Decide who may access the copy, check the current storage and operation allowances, and confirm you can restore the exact file version you started with. Clean up temporary copies and their access tokens when the test ends. A pilot is successful if it saves a real step without adding another place to maintain."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "Cloudflare Artifacts متاح الآن: ابدأ بمستودع مؤقت",
+      "category": "السحابة والتطوير",
+      "summary": "أصبحت خدمة التخزين المتوافقة مع Git متاحة للجميع. اختبرها في نسخة معاينة مؤقتة قبل التفكير في نقل الشفرة المصدرية لفريقك.",
+      "imageAlt": "حاسوب محمول مفتوح يعرض شفرة برمجية في مساحة عمل داكنة",
+      "sections": [
+        [
+          "ما الذي تغيّر في 10 ديسمبر؟",
+          "أتاحت Cloudflare خدمة Artifacts رسميًا، بما في ذلك لمستخدمي خطة Workers المجانية. تخزّن الخدمة نسخًا من الملفات عبر واجهة متوافقة مع Git، وتتيح أدواتها إجراء الاختبارات محليًا. ويمكن إنشاء نسخة فرعية تضم الملفات عند نقطة حفظ محددة دون نسخ سجل التعديلات أو الفروع أو الوسوم السابقة."
+        ],
+        [
+          "أين نبدأ التجربة؟",
+          "اختر مهمة تستفيد من نسخة قصيرة العمر، مثل اختبار قالب موقع بمحتوى تجريبي. أبقِ المستودع الأصلي في المكان الذي يراجع فيه الفريق التغييرات حاليًا، واستخدم النسخة المؤقتة لمقارنة نتيجتين دون إنشاء مشروع آخر يحتاج إلى متابعة مستمرة."
+        ],
+        [
+          "ضع حدودًا واضحة وخطة لإنهاء التجربة",
+          "استخدم قالبًا لا يحتوي على بيانات اعتماد أو معلومات للعملاء. حدّد من يستطيع الوصول إلى النسخة، وراجع حدود التخزين والعمليات الحالية، وتحقّق من إمكانية استعادة نسخة الملفات الأصلية بدقة. احذف النسخ المؤقتة وألغِ رموز الوصول إليها بعد انتهاء الاختبار. تنجح التجربة إذا اختصرت خطوة فعلية دون إضافة مكان آخر يحتاج إلى صيانة."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Cloudflare changelog: Artifacts general availability",
+        "url": "https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/"
+      },
+      {
+        "title": "Cloudflare Artifacts documentation",
+        "url": "https://developers.cloudflare.com/artifacts/"
+      }
+    ],
+    "photo": {
+      "author": "Markus Spiske",
+      "source": "https://www.pexels.com/photo/black-laptop-computer-turned-on-showing-computer-codes-177598/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  {
+    "id": "responsive-product-image-budget",
+    "date": "2026-12-13",
+    "en": {
+      "title": "Give product photos a performance budget before launch",
+      "category": "Web performance",
+      "summary": "Keep the mobile product page light without taking away the detail a shopper needs to make a decision.",
+      "imageAlt": "A laptop and smartphone displayed together on a desk",
+      "sections": [
+        [
+          "Start on the busiest product page",
+          "Take a product page with several photos and test it on a real phone with the cache cold. Note which image appears largest in the first screen and how much it transfers. Look at the main photo and the gallery separately: a shopper needs the first photo immediately, not every angle at once."
+        ],
+        [
+          "Serve the size that fits the layout",
+          "Export a small set of image widths from each original and describe the displayed width with sizes alongside srcset. Let the browser pick a candidate. Set intrinsic dimensions so the layout can reserve space. Defer gallery photos below the fold, but avoid lazy-loading the likely Largest Contentful Paint image at the top."
+        ],
+        [
+          "Check quality as well as bytes",
+          "Inspect product text, stitching or finishes that shoppers actually compare. Offer full-resolution detail when they choose to zoom, rather than loading it for everyone by default. Record the chosen file, bytes transferred and LCP before and after the change on comparable tests so results are easier to interpret."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "حدّد ميزانية أداء لصور المنتجات قبل إطلاق المتجر",
+      "category": "أداء الويب",
+      "summary": "خفّف حجم صفحة المنتج على الهاتف من دون حجب التفاصيل التي يحتاج إليها العميل قبل الشراء.",
+      "imageAlt": "حاسوب محمول وهاتف ذكي معروضان على مكتب",
+      "sections": [
+        [
+          "ابدأ بصفحة منتج كثيرة الزيارات",
+          "اختبر صفحة تضم عدة صور على هاتف حقيقي من دون الاعتماد على النسخ المخزّنة مؤقتًا. لاحظ أي صورة تشغل أكبر مساحة في الجزء الظاهر من الصفحة، وسجّل حجم البيانات التي نُقلت لتحميلها. قيّم الصورة الأساسية ومعرض الصور كلًا على حدة، فالعميل يحتاج إلى الصورة الأولى فورًا، لا إلى كل زوايا المنتج دفعة واحدة."
+        ],
+        [
+          "قدّم مقاسًا يناسب موضع العرض",
+          "صدّر مجموعة صغيرة من المقاسات لكل صورة أصلية، واستخدم sizes مع srcset لوصف العرض المتوقع وترك اختيار الملف للمتصفح. حدّد الأبعاد الأصلية للصورة كي تحجز الصفحة مكانها قبل التحميل. أجّل تحميل الصور التي تظهر بعد التمرير، لكن لا تؤجّل الصورة الرئيسية إذا كانت على الأرجح أكبر عنصر محتوى ظاهر في بداية الصفحة."
+        ],
+        [
+          "راجع التفاصيل إلى جانب حجم البيانات",
+          "تحقّق من وضوح الملصقات أو الخياطة أو تشطيب الأسطح، بحسب ما يقارنه العملاء فعلًا. أتح الصورة الكاملة عند طلب التكبير بدل تحميلها تلقائيًا للجميع. وسجّل الملف المختار وحجم البيانات المنقولة وزمن ظهور أكبر عنصر محتوى (LCP) قبل التعديل وبعده في اختبارات متقاربة الظروف."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "web.dev: Serve responsive images",
+        "url": "https://web.dev/articles/serve-responsive-images/"
+      },
+      {
+        "title": "web.dev: Optimize Largest Contentful Paint",
+        "url": "https://web.dev/articles/optimize-lcp"
+      }
+    ],
+    "photo": {
+      "author": "Jakub Zerdzicki",
+      "source": "https://www.pexels.com/photo/modern-workspace-with-laptop-and-smartphone-38164328/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 ]

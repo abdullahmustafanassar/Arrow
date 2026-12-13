@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const crypto=require('node:crypto');
 const read=f=>fs.readFileSync(f,'utf8');
 const news=JSON.parse(read('src/tech-news.json'));
+const originals=JSON.parse(read('src/content.json')).posts;
 
 test('the primary navigation has the requested route order in both locales',()=>{
  const expected=[['/','Home','الرئيسية'],['/about/','About Us','من نحن'],['/work/','Portfolio','معرض الأعمال'],['/services/','Services','خدماتنا'],['/blog/','Blog','المدونة'],['/contact/','Contact Us','تواصل معنا']];
@@ -13,11 +14,15 @@ test('the primary navigation has the requested route order in both locales',()=>
    assert.deepEqual(links,expected.map(([url,en,arName])=>[ar?'/ar'+url:url,ar?arName:en]));
  }
 });
-test('all 20 tech articles have distinct local photos, both languages, and source links',()=>{
- assert.equal(news.length,20);
+test('all tech articles have distinct local photos, both languages, and source links',()=>{
+ assert.ok(news.length > 0);
+ assert.equal(new Set(news.map(article=>article.id)).size,news.length);
+ const photoSources=new Set();
  const editorialDir='dist/assets/editorial/';
  const imgHashes=new Set();
  for(const n of news){
+   assert.ok(!photoSources.has(n.photo.source),n.id);
+   photoSources.add(n.photo.source);
    const w=fs.readFileSync(editorialDir+n.id+'-1080.webp');
    const hash=crypto.createHash('sha256').update(w).digest('hex');
    assert.ok(!imgHashes.has(hash),n.id);
@@ -39,7 +44,7 @@ test('all 20 tech articles have distinct local photos, both languages, and sourc
    }
  }
  const en=read('dist/blog/index.html');
- assert.equal((en.match(/class="journal-card journal-photo-card"/g)||[]).length,24);
+ assert.equal((en.match(/class="journal-card journal-photo-card"/g)||[]).length,originals.length+news.length);
  const home=read('dist/index.html');
  assert.equal((home.match(/class="journal-card journal-photo-card"/g)||[]).length,4);
 });
