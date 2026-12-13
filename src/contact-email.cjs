@@ -16,12 +16,10 @@ function layout(title,preheader,body,language='en'){
  return '<!doctype html><html lang="'+l.lang+'" dir="'+l.dir+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title></head>'+
  '<body style="margin:0;padding:0;background:#f4f0fc;color:#141025;font-family:Arial,sans-serif"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all">'+esc(preheader)+'</div>'+
  '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#f4f0fc"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border:1px solid #ded7ed;border-radius:14px;overflow:hidden">'+
- '<tr><td bgcolor="#beaaff" height="5" style="font-size:0;line-height:0">&nbsp;</td></tr>'+
- '<tr><td bgcolor="#141025" style="background:#141025;background-image:linear-gradient(115deg,#141025 30%,#38266a);padding:24px 26px;color:#ffffff">'+
- '<table role="presentation" dir="ltr" cellspacing="0" cellpadding="0"><tr><td width="58" valign="middle"><img src="'+ORIGIN+'/assets/icon-180.png" width="48" height="48" alt="" style="display:block;border:0;border-radius:11px"></td>'+
- '<td><strong style="display:block;color:#ffffff;font-size:24px;line-height:1.15">Arrow Solutions</strong><span style="color:#beaaff;font-size:13px;line-height:1.55">'+l.slogan+'</span></td></tr></table>'+
- '<p style="margin:18px 0 0;color:#beaaff;font-size:12px;font-weight:bold;letter-spacing:1px">'+(language==='ar'?'رسائل الموقع':'WEBSITE CORRESPONDENCE')+'</p>'+
- '<h1 style="color:#ffffff;font-size:29px;line-height:1.16;margin:7px 0 0">'+esc(title)+'</h1></td></tr>'+
+ '<tr><td bgcolor="#141025" style="padding:0"><img src="'+ORIGIN+'/assets/arrow-email-banner.jpg" width="618" height="229" alt="Arrow Solutions — '+esc(l.slogan)+'" style="display:block;width:100%;max-width:618px;height:auto;border:0;color:#ffffff;font-size:19px"></td></tr>'+
+ '<tr><td bgcolor="#141025" style="background:#141025;padding:15px 26px 20px;color:#ffffff;border-top:1px solid #493664">'+
+ '<p style="margin:0;color:#beaaff;font-size:12px;font-weight:bold;letter-spacing:1px">'+(language==='ar'?'رسائل الموقع':'WEBSITE CORRESPONDENCE')+'</p>'+
+ '<h1 style="color:#ffffff;font-size:26px;line-height:1.16;margin:6px 0 0">'+esc(title)+'</h1></td></tr>'+
  '<tr><td style="padding:24px 26px;background:#ffffff">'+body+'</td></tr>'+
  '<tr><td bgcolor="#211733" style="padding:22px 26px;color:#eae3ff"><strong style="color:#ffffff;font-size:15px">Arrow Solutions</strong><p style="margin:6px 0;color:#d4c8ee;font-size:13px;line-height:1.5">'+l.office+'</p>'+
  '<p style="margin:10px 0;color:#d4c8ee;font-size:12px"><a href="'+base+'/" style="color:#e7daff">'+l.website+'</a>&nbsp; · &nbsp;<a href="'+base+'/privacy/" style="color:#e7daff">'+l.privacy+'</a>&nbsp; · &nbsp;<a href="mailto:'+DESTINATION+'" style="color:#e7daff">'+DESTINATION+'</a></p>'+
