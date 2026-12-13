@@ -271,5 +271,44 @@
         "alt": "Featured architecture projects on the Tiraz website"
       }
     }
+  },
+  {
+    "slug": "unicare",
+    "name": "UniCare",
+    "url": "https://www.unicareegy.com/",
+    "sector": "Healthcare navigation",
+    "type": "Healthcare web prototype",
+    "summary": "A patient-facing prototype for Egypt that brings provider discovery, insurance information and appointment preparation into one place.",
+    "overview": "UniCare explores how people in Egypt could find a hospital or clinic, understand a sample insurance plan and prepare to book. The public demo pairs a provider directory and sample booking flows with patient education articles. It uses fictional providers and coverage and does not provide medical care or real insurance approvals.",
+    "features": [
+      "Searchable sample hospital and clinic directory",
+      "Sample insurance estimates and appointment steps",
+      "Patient education articles with cited sources",
+      "Responsive baby-blue interface with light and dark modes"
+    ],
+    "sources": [
+      "https://www.unicareegy.com/",
+      "https://www.unicareegy.com/blog"
+    ],
+    "desktopAlt": "UniCare homepage showing the care search and baby-blue emblem",
+    "mobileAlt": "UniCare homepage displayed on a narrow mobile screen",
+    "detailAlt": "UniCare medical blog with patient education articles and search filters",
+    "captures": {
+      "desktop": {
+        "image": "unicare-desktop.webp",
+        "source": "https://www.unicareegy.com/",
+        "alt": "UniCare homepage showing the care search and baby-blue emblem"
+      },
+      "mobile": {
+        "image": "unicare-mobile.webp",
+        "source": "https://www.unicareegy.com/",
+        "alt": "UniCare homepage displayed on a narrow mobile screen"
+      },
+      "detail": {
+        "image": "unicare-detail.webp",
+        "source": "https://www.unicareegy.com/blog",
+        "alt": "UniCare medical blog with patient education articles and search filters"
+      }
+    }
   }
 ]

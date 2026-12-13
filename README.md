@@ -2,7 +2,7 @@
 
 Together we can.
 
-A static, portfolio-led agency website. The seven case studies describe publicly visible site features, with locally hosted captures and original Arrow Solutions design assets. No third-party credentials, trackers, or portfolio metrics are included.
+A static, portfolio-led agency website. The portfolio case studies describe publicly visible site features, with locally hosted captures and original Arrow Solutions design assets. No third-party credentials, trackers, or portfolio metrics are included.
 
 ## Run locally
 

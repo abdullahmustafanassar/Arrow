@@ -254,3 +254,22 @@ body { isolation:isolate; }
   .whatsapp-float { right: 24px; bottom: 24px; inline-size: 60px; block-size: 60px; }
   .whatsapp-float svg { inline-size:37px; block-size:37px; }
 }
+
+/* Balanced footer groups and a feature that leaves the existing work grid intact. */
+.foot .footgrid > :is(.foot-about,.foot-links,.foot-social) {display:flex;flex-direction:column}
+.foot .footgrid .foot-about h2 {order:-1}
+.foot .footgrid .foot-description {color:var(--muted);font-size:.91rem;line-height:1.55;margin:0 0 11px;max-inline-size:38ch}
+.foot .footgrid .foot-contact .foot-description {margin:0}
+.foot .footgrid .foot-links .foot-description {min-block-size:3lh}
+.grid-work.featured-primary {grid-template-columns:minmax(0,1fr);margin-block-end:20px}
+.featured-primary .work-card {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+.featured-primary .work-card .info {align-content:center;gap:12px;padding:clamp(20px,4vw,50px)}
+.featured-primary .work-card .media {aspect-ratio:auto;min-height:250px;align-items:stretch;padding:clamp(12px,2.4vw,28px)}
+.featured-primary .work-card .media img {aspect-ratio:1366/850;border-radius:9px;object-position:top center}
+@media(max-width:700px) {
+ .featured-primary .work-card {grid-template-columns:minmax(0,1fr)}
+ .featured-primary .work-card .media {min-height:0}
+}
+@media(max-width:575px) {
+ .foot .footgrid .foot-links .foot-description {min-block-size:4lh}
+}
