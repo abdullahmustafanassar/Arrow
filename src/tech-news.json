@@ -1263,5 +1263,129 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  {
+    "id": "native-dialog-keyboard-checklist",
+    "date": "2026-12-14",
+    "en": {
+      "title": "Before replacing a custom modal, test the native dialog",
+      "category": "Web & accessibility",
+      "summary": "Chrome’s 2026 roundup highlights declarative controls. A keyboard test will tell you whether a native dialog can simplify your site without breaking a task.",
+      "imageAlt": "A hand writing notes in a notebook on an office desk",
+      "sections": [
+        [
+          "Start with the right job for a modal",
+          "Chrome’s December 8 CSS Wrapped describes invoker commands as one of the year’s UI improvements. A native HTML dialog is worth testing for a short decision that should pause the page, like confirming whether to discard an edit. Keep a full page for long forms and use inline help for information that doesn’t interrupt the task."
+        ],
+        [
+          "Test the behavior, not just the appearance",
+          "Give the dialog a clear, accessible name. Open it with the keyboard and check that focus starts somewhere useful. Tab forward and backward to make sure focus stays inside, dismiss with Escape or a visible button, and check that focus returns to the opener unless the next step has a better destination."
+        ],
+        [
+          "Keep a working path in older browsers",
+          "On supported browsers, a button can open a modal using commandfor and the show-modal command. Check the browsers your customers use before removing an existing implementation. If declarative commands are unavailable but showModal() is supported, use that method as a fallback rather than leaving an unresponsive button. Retest on a phone and with a screen reader."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "قبل استبدال النافذة المخصّصة، اختبر نافذة HTML الأصلية",
+      "category": "الويب وإمكانية الوصول",
+      "summary": "تستعرض جوجل في حصاد Chrome لعام 2026 أدوات تحكّم مباشرة من HTML. ويكشف اختبار لوحة المفاتيح ما إذا كانت النافذة الأصلية تبسّط المهمة دون تعطيلها.",
+      "imageAlt": "يد تكتب ملاحظات في دفتر على مكتب",
+      "sections": [
+        [
+          "اختر مهمة تستحق إيقاف التفاعل مع الصفحة",
+          "استعرضت جوجل في تقرير CSS Wrapped الصادر في 8 ديسمبر أوامر التحكّم من الأزرار ضمن تحسينات واجهات الويب. تستحق نافذة HTML الأصلية التجربة عند طلب قرار قصير، مثل تأكيد تجاهل تعديل. أمّا النماذج الطويلة فالأفضل تخصيص صفحة لها، والمعلومات التي لا تستدعي مقاطعة المستخدم يمكن عرضها مباشرة إلى جوار العنصر المعني."
+        ],
+        [
+          "اختبر السلوك، لا الشكل وحده",
+          "امنح النافذة اسمًا واضحًا تتعرّف عليه أدوات المساعدة. افتحها بلوحة المفاتيح وتحقّق من أن التركيز يبدأ في موضع مناسب. جرّب التنقّل للأمام والخلف للتأكد من بقائه داخل النافذة، ثم أغلقها بزر ظاهر أو بمفتاح Escape. تأكّد من عودة التركيز إلى زر الفتح ما لم تكن هناك وجهة أنسب للمهمة التالية."
+        ],
+        [
+          "وفّر مسارًا بديلًا للمتصفحات الأقدم",
+          "في المتصفحات الداعمة، يمكن للزر فتح النافذة باستخدام commandfor والأمر show-modal. راجع المتصفحات التي يستعملها عملاؤك قبل حذف التنفيذ الحالي. إذا لم تتوفر الأوامر المباشرة لكن المتصفح يدعم showModal()، فاستخدمها بديلًا بدل ترك زر لا يستجيب. أعد الاختبار على الهاتف وباستخدام قارئ شاشة."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Chrome for Developers: CSS Wrapped 2026",
+        "url": "https://developer.chrome.com/blog/css-wrapped-2026"
+      },
+      {
+        "title": "Chrome for Developers: Declarative dialog and popover control",
+        "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/declarative-dialog-popover-control"
+      },
+      {
+        "title": "W3C: Modal dialog pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      }
+    ],
+    "photo": {
+      "author": "Jakub Zerdzicki",
+      "source": "https://www.pexels.com/photo/hands-writing-in-notebook-on-modern-office-desk-34862446/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/legal-pages/license/"
+    }
+  },
+  {
+    "id": "arabic-english-page-alternates",
+    "date": "2026-12-14",
+    "en": {
+      "title": "Make every Arabic page find its English counterpart",
+      "category": "SEO & localization",
+      "summary": "Use paired links and language annotations so readers can switch languages without losing the page they came for.",
+      "imageAlt": "A hand browsing a website on a smartphone",
+      "sections": [
+        [
+          "Pair the page, not just the language",
+          "Give each language version its own crawlable URL. From an Arabic article, the English switch should go to that same article in English, not send the reader to the homepage. If a translation doesn’t exist, label the destination accurately instead of presenting a different page as a translation."
+        ],
+        [
+          "Send consistent signals to search engines",
+          "Google recommends marking alternate language versions with hreflang. For a simple Arabic–English pair, use ar and en when you’re targeting the languages rather than specific countries. List the pair, including the current page, on both pages and use absolute URLs. Keep each genuinely translated page on its own canonical URL unless there is a separate duplicate-URL reason to consolidate it."
+        ],
+        [
+          "Test before handing the site over",
+          "Open the Arabic and English URLs directly and check that both load without a forced language redirect. Switch both ways, check the title and visible copy, and confirm that the Arabic page reads right to left. Review the page source for matching alternate links and verify that a sitemap or language selector doesn’t point to a draft or redirect. These checks reduce confusion; they don’t guarantee indexing or rankings."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "اربط كل صفحة عربية بنظيرتها الإنجليزية",
+      "category": "تحسين الظهور والتعريب",
+      "summary": "اربط الصفحات المتناظرة وحدّد لغاتها لكي يستطيع القارئ تبديل اللغة دون أن يفقد الصفحة التي جاء لقراءتها.",
+      "imageAlt": "يد تتصفّح موقعًا على هاتف ذكي",
+      "sections": [
+        [
+          "اربط الصفحة نفسها لا اللغة فحسب",
+          "امنح كل نسخة لغوية عنوانًا مستقلًا يمكن لمحركات البحث الوصول إليه. إذا كان القارئ يتصفّح مقالًا عربيًا، فليفتح زر اللغة المقال نفسه بالإنجليزية بدل نقله إلى الصفحة الرئيسية. وعندما لا تتوفر ترجمة، سمِّ الوجهة بوضوح بدل تقديم صفحة مختلفة على أنها الترجمة."
+        ],
+        [
+          "قدّم إشارات متّسقة لمحركات البحث",
+          "توصي جوجل باستخدام hreflang للإشارة إلى النسخ اللغوية البديلة. للمحتوى العربي والإنجليزي الموجّه إلى متحدثي اللغتين عمومًا، استخدم ar وen دون تحديد بلد ما لم يكن ذلك مقصودًا. أدرج رابطَي النسختين، بما فيهما رابط الصفحة الحالية، في كلتا الصفحتين واستخدم عناوين كاملة. واجعل العنوان الأساسي (canonical) لكل ترجمة فعلية يشير إليها، ما لم توجد نسخة مكرّرة من العنوان نفسه تستدعي التوحيد."
+        ],
+        [
+          "اختبر المسارات قبل تسليم الموقع",
+          "افتح العنوانين العربي والإنجليزي مباشرةً وتحقّق من تحميلهما دون إعادة توجيه إجبارية حسب اللغة. جرّب التبديل في الاتجاهين، وراجع العنوان والنص الظاهر واتجاه القراءة من اليمين إلى اليسار. وافحص مصدر الصفحة للتأكد من تطابق روابط النسخ البديلة، ومن أن خريطة الموقع أو مفتاح اللغة لا يقودان إلى مسودة أو عنوان يعيد التوجيه. تحُدّ هذه الاختبارات من الالتباس لكنها لا تضمن الفهرسة أو ترتيبًا بعينه."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Search Central: Localized versions of your pages",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      },
+      {
+        "title": "Google Search Central: Managing multi-regional and multilingual sites",
+        "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+      }
+    ],
+    "photo": {
+      "author": "K.",
+      "source": "https://www.pexels.com/photo/browsing-the-website-on-a-smartphone-17793437/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/legal-pages/license/"
+    }
   }
 ]
