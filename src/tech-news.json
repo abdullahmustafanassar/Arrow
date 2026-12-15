@@ -1387,5 +1387,125 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/legal-pages/license/"
     }
+  },
+  {
+    "id": "measure-slow-actions-inp",
+    "date": "2026-12-15",
+    "en": {
+      "title": "Find out why your website feels slow after a tap",
+      "category": "Web performance",
+      "summary": "Trace a single click or tap before rewriting the page. A delay can start before your button handler even runs.",
+      "imageAlt": "A person works on a laptop beside a cup of coffee and books",
+      "sections": [
+        [
+          "Pick the action customers actually use",
+          "Try opening a product filter, expanding a price estimate or adding an item to a basket on a typical customer phone. Record the device, page and steps so someone else can repeat the run. Interaction to Next Paint (INP) measures responsiveness during real visits. A single lab trace can explain one slow action; it is not an INP result for all your visitors."
+        ],
+        [
+          "Find where the time went",
+          "Record the action in the browser’s performance tools. Look at the wait before the event handler begins, the time the handler takes, and the wait for the browser to show the next frame. If unrelated work delayed the handler, start there. If the handler itself is expensive, give the customer immediate visual feedback and defer work that does not need to finish before the interface updates."
+        ],
+        [
+          "Check the fix on the same path",
+          "Repeat the same steps several times with the same device and data. Check that the feedback appears promptly and that the action still completes correctly. If you have real-user measurements, compare equivalent groups before and after the release, especially mobile visitors. Keep the trace and reproduction steps next to the change so future releases can be checked against the same scenario."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "لماذا يبدو موقعك بطيئًا بعد الضغط على زر؟",
+      "category": "أداء الويب",
+      "summary": "تتبّع ضغطة واحدة قبل إعادة بناء الصفحة. فقد يبدأ التأخير قبل أن ينفّذ المتصفح أي إجراء مرتبط بالزر.",
+      "imageAlt": "شخص يعمل على حاسوب محمول بجوار فنجان قهوة وكتب",
+      "sections": [
+        [
+          "ابدأ بإجراء يستخدمه عملاؤك بالفعل",
+          "جرّب فتح مرشّح المنتجات أو عرض تفاصيل عرض السعر أو إضافة منتج إلى السلة على هاتف يشبه ما يستخدمه عملاؤك. سجّل الجهاز والصفحة والخطوات حتى يتمكن زميلك من إعادة الاختبار. يقيس مؤشر INP استجابة الصفحة أثناء الزيارات الفعلية. قد يفسّر تسجيل واحد في بيئة الاختبار سبب بطء إجراء معيّن، لكنه لا يمثّل تجربة جميع الزوار."
+        ],
+        [
+          "حدّد أين يضيع الوقت",
+          "سجّل الإجراء في أدوات قياس الأداء بالمتصفح. راقب مدة الانتظار قبل بدء تنفيذ الإجراء، والوقت الذي يستغرقه التنفيذ، ثم الوقت اللازم حتى يظهر التحديث على الشاشة. إذا تسبّبت مهمة أخرى في تأخير بدء التنفيذ فابدأ بها. وإذا كان التنفيذ نفسه بطيئًا، فأظهر للمستخدم استجابة فورية وأجّل العمل الذي لا يتوقف عليه تحديث الواجهة."
+        ],
+        [
+          "أعد اختبار المسار نفسه بعد الإصلاح",
+          "كرّر الخطوات عدة مرات على الجهاز نفسه وبالبيانات نفسها. تأكّد من ظهور الاستجابة سريعًا ومن اكتمال الإجراء كما ينبغي. وإذا توفرت لديك قياسات من زيارات فعلية، فقارن مجموعات متشابهة قبل التحديث وبعده، خصوصًا مستخدمي الهواتف. احتفظ بتسجيل الأداء وخطوات الاختبار مع التغيير حتى تستطيع العودة إلى السيناريو نفسه لاحقًا."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google Chrome team: Optimize Interaction to Next Paint",
+        "url": "https://web.dev/articles/optimize-inp"
+      },
+      {
+        "title": "Google Chrome team: Measuring Interaction to Next Paint",
+        "url": "https://web.dev/codelabs/measuring-inp"
+      }
+    ],
+    "photo": {
+      "author": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/person-typing-on-a-laptop-6889180/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  {
+    "id": "test-csp-in-report-only",
+    "date": "2026-12-15",
+    "en": {
+      "title": "Test a website security policy before it blocks anything",
+      "category": "Website operations",
+      "summary": "A report-only Content Security Policy gives you a way to see which legitimate resources a proposed policy would block.",
+      "imageAlt": "Network cables plugged into patch panels in a data center",
+      "sections": [
+        [
+          "Separate testing from enforcement",
+          "Content Security Policy tells the browser which resources a page can use. The W3C specification distinguishes an enforced policy from a report-only one: a report-only policy monitors proposed violations without blocking resources itself. Keep any existing enforced policy in place and test the candidate separately, starting in staging."
+        ],
+        [
+          "Exercise the pages people depend on",
+          "List the resources that should load on purpose. Then try a contact form, a locale switch, an embedded map and any consent-dependent features you actually use. A blocked resource in a test report is a prompt to investigate, not a reason to allow a new domain automatically. Check that it belongs to an approved feature and that it is still needed."
+        ],
+        [
+          "Agree on a release and rollback check",
+          "Have the site owner and developer review expected sources and unexplained violations before enforcing a change. Where reports are collected centrally, limit access, collection and retention because reports can contain page or resource URLs. After rollout, retest the same customer journeys and keep the last working policy available to restore if a critical flow breaks."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "اختبر سياسة أمان موقعك قبل أن تبدأ في الحجب",
+      "category": "تشغيل المواقع",
+      "summary": "يتيح وضع الإبلاغ فقط لسياسة أمان المحتوى معرفة الموارد المشروعة التي قد يحجبها المتصفح عند تطبيق السياسة المقترحة.",
+      "imageAlt": "كابلات شبكة موصولة بلوحات توزيع داخل مركز بيانات",
+      "sections": [
+        [
+          "افصل الاختبار عن التطبيق الفعلي",
+          "تحدد سياسة أمان المحتوى الموارد التي يسمح المتصفح للصفحة باستخدامها. وتفرّق مواصفة W3C بين السياسة المُطبّقة فعليًا وسياسة الإبلاغ فقط: ترصد الأخيرة المخالفات المحتملة دون أن تحجب الموارد بنفسها. أبقِ سياسة الأمان الحالية كما هي، واختبر السياسة الجديدة بشكل منفصل في بيئة الاختبار أولًا."
+        ],
+        [
+          "جرّب المسارات التي يعتمد عليها الزوار",
+          "احصر الموارد التي يحتاج الموقع إلى تحميلها. ثم اختبر نموذج التواصل وتبديل اللغة والخريطة المضمّنة وأي ميزات تعتمد على موافقة الزائر. ظهور مورد في تقرير الاختبار يستدعي التحقّق منه، لا إضافة نطاقه إلى قائمة السماح تلقائيًا. تأكّد من أن المورد يعود إلى ميزة معتمدة وما زال الموقع بحاجة إليه."
+        ],
+        [
+          "اتفق على خطوات النشر والتراجع",
+          "ليُراجع صاحب الموقع والمطوّر المصادر المتوقعة والمخالفات التي لم تُفسّر قبل تطبيق التغيير. وإذا جمعت التقارير مركزيًا، فحدّد من يمكنه الاطلاع عليها، وما الذي تجمعه، ومدة الاحتفاظ به، فقد تتضمن روابط صفحات أو موارد. بعد النشر، أعد اختبار المسارات نفسها واحتفظ بآخر سياسة عملت بنجاح للرجوع إليها إذا تعطّلت وظيفة أساسية."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C: Content Security Policy Level 3",
+        "url": "https://www.w3.org/TR/CSP3/"
+      },
+      {
+        "title": "MDN: Content Security Policy implementation guidance",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP"
+      }
+    ],
+    "photo": {
+      "author": "Brett Sayles",
+      "source": "https://www.pexels.com/photo/cables-plugged-into-patch-panel-5073493/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 ]
