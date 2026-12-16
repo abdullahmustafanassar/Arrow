@@ -15,7 +15,7 @@ test('featured products lead both homepages and both portfolio indexes',()=>{
       const entry=read('work/'+p.slug+'/');
       assert.ok(entry.includes(p.url));
       assert.ok(entry.includes('id="project-gallery"'));
-      assert.ok(p.cover.endsWith('-portfolio-cover-dec16.webp'));
+      assert.ok(p.cover.endsWith('-portfolio-cover-iphone18.webp'));
       assert.ok(read().includes('/assets/'+p.cover));
       assert.ok(entry.includes('/assets/'+p.cover));
       assert.equal(fs.readFileSync('dist/assets/'+p.cover).subarray(8,12).toString(),'WEBP');

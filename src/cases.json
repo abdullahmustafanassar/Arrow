@@ -48,7 +48,7 @@
     },
     "group": "Business software",
     "tint": "#D9CBFF",
-    "cover": "arrow-crm-portfolio-cover-dec16.webp"
+    "cover": "arrow-crm-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "arrow-hr",
@@ -99,7 +99,7 @@
     },
     "group": "Business software",
     "tint": "#EAE3FF",
-    "cover": "arrow-hr-portfolio-cover-dec16.webp"
+    "cover": "arrow-hr-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "unicare",
@@ -166,7 +166,7 @@
     },
     "group": "Customer experience",
     "tint": "#CFE8FA",
-    "cover": "unicare-portfolio-cover-dec16.webp"
+    "cover": "unicare-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "toptrade",
@@ -215,7 +215,7 @@
     },
     "group": "Commerce",
     "tint": "#EAE3FF",
-    "cover": "toptrade-portfolio-cover-dec16.webp"
+    "cover": "toptrade-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "sarana-diamonds",
@@ -238,7 +238,7 @@
     "desktopAlt": "Sarana Diamonds’ fine-jewellery storefront",
     "mobileAlt": "Sarana Diamonds’ collection catalogue on a narrow screen",
     "detailAlt": "The Sarana Diamonds jewellery collection grid",
-    "cover": "sarana-diamonds-portfolio-cover-dec16.webp",
+    "cover": "sarana-diamonds-portfolio-cover-iphone18.webp",
     "captures": {
       "desktop": {
         "image": "sarana-diamonds-desktop-dec16.webp",
@@ -313,7 +313,7 @@
     },
     "group": "Company showcase",
     "tint": "#E6F6C3",
-    "cover": "evergreen-portfolio-cover-dec16.webp"
+    "cover": "evergreen-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "mwslaty",
@@ -361,7 +361,7 @@
     },
     "group": "Product landing",
     "tint": "#D9CBFF",
-    "cover": "mwslaty-portfolio-cover-dec16.webp"
+    "cover": "mwslaty-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "little-ocean",
@@ -411,7 +411,7 @@
     },
     "group": "Customer experience",
     "tint": "#EFE4FF",
-    "cover": "little-ocean-portfolio-cover-dec16.webp"
+    "cover": "little-ocean-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "el-halaby-lawyers",
@@ -459,7 +459,7 @@
     },
     "group": "Company showcase",
     "tint": "#DEE5F7",
-    "cover": "el-halaby-lawyers-portfolio-cover-dec16.webp"
+    "cover": "el-halaby-lawyers-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "tiraz",
@@ -508,6 +508,6 @@
     },
     "group": "Company showcase",
     "tint": "#F1D9EE",
-    "cover": "tiraz-portfolio-cover-dec16.webp"
+    "cover": "tiraz-portfolio-cover-iphone18.webp"
   }
 ]
