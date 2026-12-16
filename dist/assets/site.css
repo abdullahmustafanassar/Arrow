@@ -305,3 +305,25 @@ textarea{min-height:125px;resize:vertical}
 .work-card:hover .work-cover img {transform:none}
 .project-cover img {display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:clamp(12px,2vw,22px)}
 .project-cover {max-width:1060px}
+
+/* Project mobile gallery: preserve the desktop grid and replace its one phone tile on phones. */
+.phone-gallery {display:none}
+@media (max-width:640px) {
+  .project-gallery .project-shot-phone {display:none}
+  .phone-gallery {display:block;margin-block-start:2rem;min-inline-size:0}
+  .phone-gallery > h3 {font-size:1.4rem;margin:0 0 .4rem}
+  .phone-gallery > .subtitle {margin:0 0 .8rem}
+  .phone-controls:not([hidden]) {display:flex;align-items:center;justify-content:flex-end;gap:.8rem;margin-block-end:.65rem}
+  .phone-controls output {min-inline-size:3rem;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+  .phone-controls button {display:grid;place-items:center;min-inline-size:44px;min-block-size:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:inherit;font:inherit;font-size:1.7rem;line-height:1;cursor:pointer}
+  .phone-controls button[aria-disabled="true"] {opacity:.48;cursor:default}
+  [dir="rtl"] .phone-controls button span {transform:scaleX(-1)}
+  .phone-track {display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;padding:0 0 .4rem;margin:0;overscroll-behavior-x:contain}
+  .phone-slide {flex:0 0 100%;min-inline-size:0;scroll-snap-align:start}
+  .phone-slide figure {height:100%}
+  .phone-stage {display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+  .phone-stage:focus-visible {outline-offset:-4px}
+  .iphone-frame {display:block;position:relative;inline-size:min(68%,228px);padding:15px 5px 9px;border:1px solid #787984;border-radius:25px;background:#111217;box-shadow:0 8px 22px #0004}
+  .iphone-frame::before {content:"";position:absolute;inset-block-start:4px;inset-inline-start:40%;inline-size:20%;block-size:6px;border-radius:8px;background:#030406;box-shadow:0 0 0 1px #25262c}
+  .iphone-frame img {display:block;inline-size:100%;block-size:auto;aspect-ratio:440/956;border-radius:15px;object-fit:cover}
+}

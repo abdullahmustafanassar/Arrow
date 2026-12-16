@@ -1,0 +1,166 @@
+{
+  "arrow-crm": [
+    {
+      "image": "arrow-crm-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://crm.arrowsolutions-eg.com/"
+    },
+    {
+      "image": "arrow-crm-phone-modules-dec16.webp",
+      "title": "Module showcase",
+      "description": "Explore the sales, marketing, and service modules presented on the public site.",
+      "source": "https://crm.arrowsolutions-eg.com/#modules"
+    },
+    {
+      "image": "arrow-crm-phone-pricing-dec16.webp",
+      "title": "Subscription options",
+      "description": "The pricing section groups plans by term so visitors can compare options at a glance.",
+      "source": "https://crm.arrowsolutions-eg.com/#rollout"
+    }
+  ],
+  "arrow-hr": [
+    {
+      "image": "arrow-hr-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://hr.arrowsolutions-eg.com/"
+    },
+    {
+      "image": "arrow-hr-phone-modules-dec16.webp",
+      "title": "Module showcase",
+      "description": "Explore previews of employee records, organisation structure and attendance.",
+      "source": "https://hr.arrowsolutions-eg.com/#modules"
+    },
+    {
+      "image": "arrow-hr-phone-pricing-dec16.webp",
+      "title": "Subscription options",
+      "description": "The pricing section groups plans by term so visitors can compare options at a glance.",
+      "source": "https://hr.arrowsolutions-eg.com/#pricing"
+    }
+  ],
+  "unicare": [
+    {
+      "image": "unicare-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://www.unicareegy.com/"
+    },
+    {
+      "image": "unicare-phone-directory-dec16.webp",
+      "title": "Provider directory",
+      "description": "The directory organises sample providers by specialty and location.",
+      "source": "https://www.unicareegy.com/directory"
+    },
+    {
+      "image": "unicare-phone-journal-dec16.webp",
+      "title": "Medical blog",
+      "description": "A searchable collection of patient education guides and practical health articles.",
+      "source": "https://www.unicareegy.com/blog"
+    }
+  ],
+  "toptrade": [
+    {
+      "image": "toptrade-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://www.toptradeeg.com/"
+    },
+    {
+      "image": "toptrade-phone-catalogue-dec16.webp",
+      "title": "Product catalogue",
+      "description": "Product listings make it easier to browse hospitality equipment by category.",
+      "source": "https://www.toptradeeg.com/products"
+    }
+  ],
+  "sarana-diamonds": [
+    {
+      "image": "sarana-diamonds-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://saranadiamonds.com/"
+    },
+    {
+      "image": "sarana-diamonds-phone-collection-dec16.webp",
+      "title": "Jewellery collection",
+      "description": "Browse individual pieces from the public collection.",
+      "source": "https://saranadiamonds.com/products"
+    }
+  ],
+  "evergreen": [
+    {
+      "image": "evergreen-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://evergreen-egp.com/"
+    },
+    {
+      "image": "evergreen-phone-projects-dec16.webp",
+      "title": "Project listings",
+      "description": "Grouped project listings show the range of sports and contracting work.",
+      "source": "https://evergreen-egp.com/Projects"
+    }
+  ],
+  "mwslaty": [
+    {
+      "image": "mwslaty-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://mwslaty.com/"
+    },
+    {
+      "image": "mwslaty-phone-features-dec16.webp",
+      "title": "Wallet features",
+      "description": "The concept presents wallet features for passengers and drivers.",
+      "source": "https://mwslaty.com/"
+    },
+    {
+      "image": "mwslaty-phone-how-dec16.webp",
+      "title": "Payment concept",
+      "description": "The landing page illustrates the concept rather than a live payment transaction.",
+      "source": "https://mwslaty.com/"
+    }
+  ],
+  "little-ocean": [
+    {
+      "image": "little-ocean-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://littleoceaneg.com/"
+    },
+    {
+      "image": "little-ocean-phone-menu-dec16.webp",
+      "title": "Restaurant menu",
+      "description": "The menu groups seafood dishes into categories for quicker browsing.",
+      "source": "https://littleoceaneg.com/Our-Menu"
+    }
+  ],
+  "el-halaby-lawyers": [
+    {
+      "image": "el-halaby-lawyers-mobile.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://elhalabylawyers.com/"
+    },
+    {
+      "image": "el-halaby-lawyers-phone-team-dec16.webp",
+      "title": "Attorney directory",
+      "description": "Meet the attorneys presented on the firm’s public website.",
+      "source": "https://elhalabylawyers.com/#attorney"
+    }
+  ],
+  "tiraz": [
+    {
+      "image": "tiraz-phone-home-dec16.webp",
+      "title": "Mobile homepage",
+      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
+      "source": "https://tirazcons.com/"
+    },
+    {
+      "image": "tiraz-phone-portfolio-dec16.webp",
+      "title": "Architecture portfolio",
+      "description": "Project photography presents examples of architecture and interior design.",
+      "source": "https://tirazcons.com/Portfolio"
+    }
+  ]
+}

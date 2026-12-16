@@ -5,6 +5,7 @@ import {alternateLinks, arabicPage, arabicPath, languageSwitch} from './src/loca
 import {circuitField, heroEmblem, symbol, themeSwitch} from './src/appearance.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const {services,posts}=read('src/content.json'), projects=read('src/cases.json');
+const mobileScreens=read('src/mobile-screens.json');
 const renderTime='December 2026';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const publicOrigin='https://arrowsolutions-eg.com';
@@ -120,13 +121,21 @@ for(const [i,p] of projects.entries()){
   return '<figure class="project-shot'+sizeClass+'"><a class="project-shot-media" href="'+esc(pic(p,size))+'" aria-label="Open full-size screenshot">'+picTag(p,size)+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(frame.description || frame.alt)+'</p><div class="project-shot-meta"><span>'+esc(date)+'</span>'+(frame.source?'<a class="linkline" href="'+esc(frame.source)+'">Source page</a>':'')+'</div></figcaption></figure>';
  };
  const gallery=['desktop','workspace','detail','insurance','journal','mobile'].filter(size=>p.captures?.[size]&&picExists(p,size)).map(shot).join('');
+ const phoneFrames=mobileScreens[p.slug];
+ if (!phoneFrames || phoneFrames.length<2) throw new Error('Missing mobile screens for '+p.slug);
+ const phoneSlides=phoneFrames.map(({image,title,description,source},index)=>{
+  if (!fs.existsSync('dist/assets/'+image)) throw new Error('Missing mobile asset '+image);
+  const href='/assets/'+esc(image);
+  return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage" href="'+href+'" aria-label="Open full-size mobile screenshot"><span class="iphone-frame"><img src="'+href+'" alt="'+esc(title)+'" width="440" height="956" loading="lazy" decoding="async"></span></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+phoneFrames.length+'</span><a class="linkline" href="'+esc(source)+'">Source page</a></div></figcaption></figure></li>';
+ }).join('');
+ const phoneGallery='<section class="phone-gallery" aria-labelledby="project-mobile-gallery" data-phone-gallery><h3 id="project-mobile-gallery">Mobile screens</h3><p class="subtitle">Swipe to explore how the site looks on a phone.</p><div class="phone-controls" hidden><button type="button" data-step="-1" aria-controls="project-phone-track" aria-label="Previous mobile screen"><span aria-hidden="true">‹</span></button><output aria-live="polite" dir="ltr">1 / '+phoneFrames.length+'</output><button type="button" data-step="1" aria-controls="project-phone-track" aria-label="Next mobile screen"><span aria-hidden="true">›</span></button></div><ul id="project-phone-track" class="phone-track" tabindex="0" aria-label="Mobile screens">'+phoneSlides+'</ul></section><script src="/assets/portfolio-phones.js" defer></script>';
  const next=projects[(i+1)%projects.length];
  const credit=p.slug==='unicare'?'This portfolio entry shows the public UniCare prototype and its sample workflows.':p.slug.startsWith('arrow-')?'Public product site and interface previews.':['toptrade','sarana-diamonds','evergreen','little-ocean','el-halaby-lawyers'].includes(p.slug)?'The live site credits Arrow Solutions.':'This case study describes the public site as supplied; delivery scope is not independently verified.';
  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,
  intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
  '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
  '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Website</b><a class="linkline" href="'+esc(p.url)+'">'+esc(new URL(p.url).hostname)+'</a></li><li><b>Format</b><span>'+esc(p.type)+'</span></li></ul></div><div><h2>What the site does</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">'+esc(credit)+' Screenshots document the public interface, not back-office features or project results.</div></div></div></section>'+
- '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap">'+label('Project gallery')+'<h2 id="project-gallery" class="section-title">See how each interface works.</h2><p class="subtitle">Open an image to view it at full size, or follow the source link to see the live page.</p><div class="project-gallery">'+gallery+'</div></div></section>'+
+ '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap">'+label('Project gallery')+'<h2 id="project-gallery" class="section-title">See how each interface works.</h2><p class="subtitle">Open an image to view it at full size, or follow the source link to see the live page.</p><div class="project-gallery">'+gallery+'</div>'+phoneGallery+'</div></section>'+
  '<section class="block"><div class="wrap headrow"><div>'+label('Next project')+'<h2>'+esc(next.name)+'</h2></div>'+btn(projectPath(next),'View project')+'</div></section>',p.cover);
 }
 page('/services/','Services | Arrow Solutions','Web and mobile development, digital marketing, CRM systems, HR portals and project management.',
