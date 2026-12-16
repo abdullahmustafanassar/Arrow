@@ -82,7 +82,7 @@ test('Every generated page has the shared theme control and branded field, not a
     assert.ok(/class="header-tools"><a class="language-switch"[\s\S]*?<button class="theme-switch"/.test(html),f);
     assert.ok(/class="logo header-logo"[^>]*><svg[\s\S]*?<\/svg><\/a>/.test(html),f);
     assert.ok(/class="logo footer-logo"[^>]*><svg[\s\S]*?<\/svg><\/a>/.test(html),f);
-    assert.ok(html.indexOf('/assets/theme.js') < html.indexOf('/assets/appearance.css'),f);
+    assert.ok(html.includes('/assets/theme-system.js') && html.indexOf('/assets/theme-system.js') < html.indexOf('/assets/appearance.css'),f);
     if (f.startsWith('ar/')) assert.ok(html.includes('aria-label="التبديل إلى المظهر الفاتح"'),f);
   }
   assert.ok(fs.readdirSync('dist/assets').every(name=>!name.startsWith('hero-tech-')));

@@ -6,6 +6,7 @@ import {circuitField, heroEmblem, symbol, themeSwitch} from './src/appearance.mj
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const {services,posts}=read('src/content.json'), projects=read('src/cases.json');
 const mobileScreens=read('src/mobile-screens.json');
+const screenshotThemes=read('src/screenshot-themes.json');
 const renderTime='December 2026';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const publicOrigin='https://arrowsolutions-eg.com';
@@ -47,7 +48,7 @@ function page(p,title,description,main,shareCover){
  const coverAlt=shareCover?title:'Arrow Solutions Apex logo and Together we can';
  const social=p==='/404/'?'':'<meta property="og:site_name" content="Arrow Solutions"><meta property="og:url" content="'+shareOrigin+p+'"><meta property="og:image" content="'+esc(coverUrl)+'"><meta property="og:image:type" content="'+(shareCover?'image/webp':'image/png')+'"><meta property="og:image:width" content="'+(shareCover?'1280':'1200')+'"><meta property="og:image:height" content="'+(shareCover?'768':'630')+'"><meta property="og:image:alt" content="'+esc(shareCover?coverAlt:coverAlt+' in soft lilac')+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(coverUrl)+'"><meta name="twitter:image:alt" content="'+esc(coverAlt)+'">';
  const schema=indexable&&p==='/'?'<script type="application/ld+json">'+companySchema+'</script>':'';
- const base='<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#100c1b"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><script src="/assets/theme.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><script src="/assets/app.js" defer></script></head><body>'+circuitField+'<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+brandLink('header')+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><div class="header-tools"><!--locale-switch--></div></div></header><main id="content">'+main+'</main>'+footer+'<!--whatsapp-link--></body></html>';
+ const base='<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#100c1b"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><script src="/assets/theme-system.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><script src="/assets/app.js" defer></script></head><body>'+circuitField+'<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+brandLink('header')+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><div class="header-tools"><!--locale-switch--></div></div></header><main id="content">'+main+'</main>'+footer+'<!--whatsapp-link--></body></html>';
  write(p,base.replace('<!--locale-switch-->',languageSwitch(p)+themeSwitch()).replace('<!--whatsapp-link-->',whatsappLink()));
  write(arabicPath(p),arabicPage(base,p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)+themeSwitch(true)).replace('<!--whatsapp-link-->',whatsappLink(true)));
 }
@@ -59,6 +60,14 @@ const groups=[...new Set(projects.map(p=>p.group))];
 const projectPath=p=>'/work/'+p.slug+'/';
 const pic=(p,size)=>'/assets/'+(p.captures?.[size]?.image || p.slug+'-'+size+'.webp');
 const picExists=(p,size)=>fs.existsSync('dist'+pic(p,size));
+const screenshotAttrs=image=>{
+ const themes=screenshotThemes[image];
+ if (!themes) return '';
+ for (const mode of ['light','dark']) {
+  if (!themes[mode] || !fs.existsSync('dist/assets/'+themes[mode])) throw new Error('Missing '+mode+' screenshot for '+image);
+ }
+ return ' data-screenshot-light="/assets/'+esc(themes.light)+'" data-screenshot-dark="/assets/'+esc(themes.dark)+'"';
+};
 const picTag=(p,size,opts='')=>'<img src="'+pic(p,size)+'" alt="'+esc(p.captures?.[size]?.alt||p[size+'Alt']||p.name+' site screenshot')+'" loading="lazy" decoding="async" '+opts+'>';
 const coverTag=(p,eager=false)=>'<img src="/assets/'+esc(p.cover)+'" alt="" width="1280" height="768" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
 function cards(rows,extra=''){
@@ -118,7 +127,7 @@ for(const [i,p] of projects.entries()){
   const title=frame.title || frame.alt;
   const sizeClass=size==='desktop'?' project-shot-lead':size==='mobile'?' project-shot-phone':'';
   const date=frame.captured==='2026-12-16'?'Captured 16 Dec 2026':'Captured '+renderTime;
-  return '<figure class="project-shot'+sizeClass+'"><a class="project-shot-media" href="'+esc(pic(p,size))+'" aria-label="Open full-size screenshot">'+picTag(p,size)+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(frame.description || frame.alt)+'</p><div class="project-shot-meta"><span>'+esc(date)+'</span>'+(frame.source?'<a class="linkline" href="'+esc(frame.source)+'">Source page</a>':'')+'</div></figcaption></figure>';
+  return '<figure class="project-shot'+sizeClass+'"><a class="project-shot-media" href="'+esc(pic(p,size))+'" aria-label="Open full-size screenshot"'+screenshotAttrs(frame.image)+'>'+picTag(p,size)+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(frame.description || frame.alt)+'</p><div class="project-shot-meta"><span>'+esc(date)+'</span>'+(frame.source?'<a class="linkline" href="'+esc(frame.source)+'">Source page</a>':'')+'</div></figcaption></figure>';
  };
  const gallery=['desktop','workspace','detail','insurance','journal','mobile'].filter(size=>p.captures?.[size]&&picExists(p,size)).map(shot).join('');
  const phoneFrames=mobileScreens[p.slug];
@@ -126,7 +135,7 @@ for(const [i,p] of projects.entries()){
  const phoneSlides=phoneFrames.map(({image,title,description,source},index)=>{
   if (!fs.existsSync('dist/assets/'+image)) throw new Error('Missing mobile asset '+image);
   const href='/assets/'+esc(image);
-  return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage" href="'+href+'" aria-label="Open full-size mobile screenshot"><span class="iphone-frame"><img src="'+href+'" alt="'+esc(title)+'" width="440" height="956" loading="lazy" decoding="async"></span></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+phoneFrames.length+'</span><a class="linkline" href="'+esc(source)+'">Source page</a></div></figcaption></figure></li>';
+  return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage" href="'+href+'" aria-label="Open full-size mobile screenshot"'+screenshotAttrs(image)+'><span class="iphone-frame"><img src="'+href+'" alt="'+esc(title)+'" width="440" height="956" loading="lazy" decoding="async"></span></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+phoneFrames.length+'</span><a class="linkline" href="'+esc(source)+'">Source page</a></div></figcaption></figure></li>';
  }).join('');
  const phoneGallery='<section class="phone-gallery" aria-labelledby="project-mobile-gallery" data-phone-gallery><h3 id="project-mobile-gallery">Mobile screens</h3><p class="subtitle">Swipe to explore how the site looks on a phone.</p><div class="phone-controls" hidden><button type="button" data-step="-1" aria-controls="project-phone-track" aria-label="Previous mobile screen"><span aria-hidden="true">‹</span></button><output aria-live="polite" dir="ltr">1 / '+phoneFrames.length+'</output><button type="button" data-step="1" aria-controls="project-phone-track" aria-label="Next mobile screen"><span aria-hidden="true">›</span></button></div><ul id="project-phone-track" class="phone-track" tabindex="0" aria-label="Mobile screens">'+phoneSlides+'</ul></section><script src="/assets/portfolio-phones.js" defer></script>';
  const next=projects[(i+1)%projects.length];

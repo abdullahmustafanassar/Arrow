@@ -37,5 +37,6 @@ const moon='<svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="curr
 export function themeSwitch(ar=false) {
   const light=ar?'التبديل إلى المظهر الفاتح':'Switch to light theme';
   const dark=ar?'التبديل إلى المظهر الداكن':'Switch to dark theme';
-  return '<button class="theme-switch" type="button" hidden data-light-label="'+light+'" data-dark-label="'+dark+'" aria-label="'+light+'" title="'+light+'">'+sun+moon+'</button>';
+  const system=ar?'استخدام مظهر الجهاز':'Use device theme';
+  return '<button class="theme-switch" type="button" hidden data-light-label="'+light+'" data-dark-label="'+dark+'" data-system-label="'+system+'" aria-label="'+light+'" title="'+light+'">'+sun+moon+'</button>';
 }

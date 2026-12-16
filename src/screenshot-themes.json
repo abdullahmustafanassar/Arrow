@@ -1,0 +1,90 @@
+{
+  "arrow-crm-desktop-dec16.webp": {
+    "light": "arrow-crm-desktop-dec16-light.webp",
+    "dark": "arrow-crm-desktop-dec16.webp"
+  },
+  "arrow-crm-detail-dec16.webp": {
+    "light": "arrow-crm-detail-dec16-light.webp",
+    "dark": "arrow-crm-detail-dec16.webp"
+  },
+  "arrow-crm-mobile-dec16.webp": {
+    "light": "arrow-crm-mobile-dec16-light.webp",
+    "dark": "arrow-crm-mobile-dec16.webp"
+  },
+  "arrow-crm-phone-home-dec16.webp": {
+    "light": "arrow-crm-mobile-dec16-light.webp",
+    "dark": "arrow-crm-phone-home-dec16.webp"
+  },
+  "arrow-crm-phone-modules-dec16.webp": {
+    "light": "arrow-crm-phone-modules-dec16-light.webp",
+    "dark": "arrow-crm-phone-modules-dec16.webp"
+  },
+  "arrow-crm-phone-pricing-dec16.webp": {
+    "light": "arrow-crm-phone-pricing-dec16-light.webp",
+    "dark": "arrow-crm-phone-pricing-dec16.webp"
+  },
+  "arrow-crm-workspace-dec16.webp": {
+    "light": "arrow-crm-workspace-dec16-light.webp",
+    "dark": "arrow-crm-workspace-dec16.webp"
+  },
+  "arrow-hr-desktop-dec16.webp": {
+    "light": "arrow-hr-desktop-dec16-light.webp",
+    "dark": "arrow-hr-desktop-dec16.webp"
+  },
+  "arrow-hr-detail-dec16.webp": {
+    "light": "arrow-hr-detail-dec16-light.webp",
+    "dark": "arrow-hr-detail-dec16.webp"
+  },
+  "arrow-hr-mobile-dec16.webp": {
+    "light": "arrow-hr-mobile-dec16-light.webp",
+    "dark": "arrow-hr-mobile-dec16.webp"
+  },
+  "arrow-hr-phone-home-dec16.webp": {
+    "light": "arrow-hr-mobile-dec16-light.webp",
+    "dark": "arrow-hr-phone-home-dec16.webp"
+  },
+  "arrow-hr-phone-modules-dec16.webp": {
+    "light": "arrow-hr-phone-modules-dec16-light.webp",
+    "dark": "arrow-hr-phone-modules-dec16.webp"
+  },
+  "arrow-hr-phone-pricing-dec16.webp": {
+    "light": "arrow-hr-phone-pricing-dec16-light.webp",
+    "dark": "arrow-hr-phone-pricing-dec16.webp"
+  },
+  "arrow-hr-workspace-dec16.webp": {
+    "light": "arrow-hr-workspace-dec16-light.webp",
+    "dark": "arrow-hr-workspace-dec16.webp"
+  },
+  "unicare-desktop-dec16.webp": {
+    "dark": "unicare-desktop-dec16-dark.webp",
+    "light": "unicare-desktop-dec16.webp"
+  },
+  "unicare-detail-dec16.webp": {
+    "dark": "unicare-detail-dec16-dark.webp",
+    "light": "unicare-detail-dec16.webp"
+  },
+  "unicare-insurance-dec16.webp": {
+    "dark": "unicare-insurance-dec16-dark.webp",
+    "light": "unicare-insurance-dec16.webp"
+  },
+  "unicare-journal-dec16.webp": {
+    "dark": "unicare-journal-dec16-dark.webp",
+    "light": "unicare-journal-dec16.webp"
+  },
+  "unicare-mobile-dec16.webp": {
+    "dark": "unicare-mobile-dec16-dark.webp",
+    "light": "unicare-mobile-dec16.webp"
+  },
+  "unicare-phone-directory-dec16.webp": {
+    "dark": "unicare-phone-directory-dec16-dark.webp",
+    "light": "unicare-phone-directory-dec16.webp"
+  },
+  "unicare-phone-home-dec16.webp": {
+    "dark": "unicare-mobile-dec16-dark.webp",
+    "light": "unicare-phone-home-dec16.webp"
+  },
+  "unicare-phone-journal-dec16.webp": {
+    "dark": "unicare-phone-journal-dec16-dark.webp",
+    "light": "unicare-phone-journal-dec16.webp"
+  }
+}
