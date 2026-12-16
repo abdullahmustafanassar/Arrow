@@ -30,7 +30,7 @@ if(form){
 }
 
 
-// Brief decorative intro; after four seconds only direct pointer input moves the dots.
+// Drift continuously while visible, retaining the mouse parallax and reduced-motion setting.
 (() => {
   const host = document.querySelector('.apex-canvas');
   if (!host || typeof window.ResizeObserver !== 'function') return;
@@ -38,19 +38,12 @@ if(form){
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const root = document.documentElement;
-  const INTRO_MS = 4400;
-  const started = performance.now();
-  const deadline = started + INTRO_MS;
-  let finished = motion.matches;
   const canMove = () => !motion.matches;
-  const canDrift = time => !finished && canMove() && time < deadline;
-  const stopIntro = () => {
-    finished = true;
-    root.classList.remove('motion-intro');
-    player?.pauseAnimations?.();
+  const syncCircuits = () => {
+    if (!canMove() || document.hidden) player?.pauseAnimations?.();
+    else player?.unpauseAnimations?.();
   };
-  if (!finished) root.classList.add('motion-intro');
-  else stopIntro();
+  syncCircuits();
 
   const canvas = document.createElement('canvas');
   canvas.className = 'galaxy-particle-field';
@@ -69,11 +62,10 @@ if(form){
   const repaint = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(draw); };
   function draw(time) {
     frame = 0;
-    const moving = canDrift(time);
-    const elapsed = last ? time - last : Infinity;
-    if (moving && elapsed < 30) { repaint(); return; }
-    if (moving) { age = Math.min((time - started) / 1000, INTRO_MS / 1000); last = time; }
-    else if (!finished) stopIntro();
+    const moving = canMove() && !document.hidden;
+    const elapsed = last ? time - last : 0;
+    if (moving && last && elapsed < 30) { repaint(); return; }
+    if (moving) { age += Math.min(elapsed, 100) / 1000; last = time; }
     const panX = canMove() && mouse ? (mouse.x / Math.max(1,width) * 2 - 1) * 27 : 0;
     const panY = canMove() && mouse ? (mouse.y / Math.max(1,height) * 2 - 1) * 19 : 0;
     ctx.clearRect(0, 0, width, height);
@@ -133,18 +125,18 @@ if(form){
   document.addEventListener('visibilitychange', () => {
     clearPointer();
     last = 0;
+    syncCircuits();
     if (document.hidden) {
-      stopIntro();
       if (frame) { cancelAnimationFrame(frame); frame = 0; }
     } else repaint();
   });
   motion.addEventListener('change', () => {
     clearPointer();
-    if (motion.matches) stopIntro();
+    last = 0;
+    syncCircuits();
     repaint();
   });
   fine.addEventListener('change', clearPointer);
-  if (!finished) setTimeout(stopIntro, INTRO_MS);
   new MutationObserver(palette).observe(root, {attributes:true,attributeFilter:['data-theme']});
   new ResizeObserver(resize).observe(host);
   palette();
