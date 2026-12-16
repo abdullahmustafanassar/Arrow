@@ -1,23 +1,34 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-
-test('UniCare leads both homepages without replacing any portfolio case',()=>{
+test('featured products lead both homepages and both portfolio indexes',()=>{
   const cases=JSON.parse(fs.readFileSync('src/cases.json','utf8'));
-  assert.equal(cases.length,8);
+  const order=['arrow-crm','arrow-hr','unicare','toptrade','sarana-diamonds','evergreen','mwslaty','little-ocean','el-halaby-lawyers','tiraz'];
+  assert.deepEqual(cases.map(p=>p.slug),order);
   for(const locale of ['','ar/']){
     const read=(route='')=>fs.readFileSync('dist/'+locale+route+'index.html','utf8');
-    const home=read();
-    assert.match(home,new RegExp('featured-primary[\\s\\S]*?href="/'+locale+'work/unicare/"'));
-    for(const {slug} of cases)
-      assert.ok(read('work/').includes('href="/'+locale+'work/'+slug+'/"'),slug);
-    const entry=read('work/unicare/');
-    assert.match(entry,/https:\/\/www\.unicareegy\.com\//);
-    for(const shot of ['desktop','mobile','detail']){
-      const source='/assets/unicare-'+shot+'.webp';
-      assert.ok(entry.includes(source),source);
-      assert.equal(fs.readFileSync('dist'+source).subarray(8,12).toString(),'WEBP');
+    for(const html of [read(),read('work/')]){
+      const cards=[...html.matchAll(/class="work-card" href="[^"]*\/work\/([^/]+)\//g)].map(m=>m[1]);
+      assert.deepEqual(cards,order);
     }
-    assert.doesNotMatch(home,/class="foot-description"/);
+    for(const p of cases){
+      const entry=read('work/'+p.slug+'/');
+      assert.ok(entry.includes(p.url));
+      assert.ok(entry.includes('id="project-gallery"'));
+      assert.ok(p.cover.endsWith('-portfolio-cover-dec16.webp'));
+      assert.ok(read().includes('/assets/'+p.cover));
+      assert.ok(entry.includes('/assets/'+p.cover));
+      assert.equal(fs.readFileSync('dist/assets/'+p.cover).subarray(8,12).toString(),'WEBP');
+      for(const frame of Object.values(p.captures)){
+        const src='/assets/'+frame.image;
+        assert.ok(entry.includes(src),src);
+        assert.equal(fs.readFileSync('dist'+src).subarray(8,12).toString(),'WEBP');
+      }
+      assert.ok(p.captures.desktop.image.endsWith('-dec16.webp'));
+      assert.ok(entry.includes('hreflang="'+(locale?'en':'ar')+'"'));
+    }
+    const uni=read('work/unicare/');
+    assert.ok(uni.includes('unicare-insurance-dec16.webp'));
+    assert.doesNotMatch(read(),/class="foot-description"/);
   }
 });

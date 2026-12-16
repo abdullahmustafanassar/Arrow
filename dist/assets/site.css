@@ -278,3 +278,30 @@ textarea{min-height:125px;resize:vertical}
 .foot-contact h3{color:var(--paper);font-size:1rem;margin:1rem 0 0}
 .foot-contact p{margin:0}
 .foot-contact a{display:inline-block;max-width:100%;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+
+/* Portfolio: fixed product priority and a responsive, captioned case-study gallery. */
+.grid-work.featured-products {grid-template-columns:repeat(3,minmax(0,1fr))}
+.featured-products .work-card h3 {font-size:clamp(1.6rem,2.4vw,2.5rem)}
+.more-work-title {margin-block:2.35rem 1rem}
+.project-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-block-start:1.6rem}
+.project-shot {display:flex;min-width:0;flex-direction:column;margin:0;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.project-shot-lead {grid-column:1/-1}
+.project-shot-media {display:grid;place-items:center;aspect-ratio:16/10;padding:.65rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+.project-shot-lead .project-shot-media {aspect-ratio:1440/930}
+.project-shot-media:focus-visible {outline-offset:-4px}
+.project-shot-media img {display:block;max-width:100%;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:8px}
+.project-shot-phone .project-shot-media {min-height:245px}
+.project-shot-phone img {width:auto;max-height:365px;height:100%;max-width:100%}
+.project-shot figcaption {display:grid;align-content:start;gap:.45rem;padding:clamp(.9rem,2vw,1.45rem);flex:1}
+.project-shot h3 {font-size:clamp(1.12rem,2vw,1.5rem);margin:0}
+.project-shot figcaption p {margin:0;color:var(--muted)}
+.project-shot-meta {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;padding-top:.45rem;font-size:.85rem;color:var(--muted)}
+@media(max-width:879px) {.grid-work.featured-products {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px) {.grid-work.featured-products,.project-gallery {grid-template-columns:1fr}.project-shot-phone .project-shot-media {min-height:290px}}
+
+/* Portfolio covers are finished artwork, not screenshot crops. */
+.work-card .work-cover {aspect-ratio:5/3;padding:0;overflow:hidden}
+.work-card .work-cover img {display:block;object-fit:contain;border-radius:0;border:0;box-shadow:none}
+.work-card:hover .work-cover img {transform:none}
+.project-cover img {display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:clamp(12px,2vw,22px)}
+.project-cover {max-width:1060px}
