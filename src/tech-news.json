@@ -1507,5 +1507,129 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  {
+    "id": "form-errors-people-can-fix",
+    "date": "2026-12-16",
+    "en": {
+      "title": "Write form errors people can fix",
+      "category": "Web design & accessibility",
+      "summary": "Keep what a visitor entered, show them where the problem is, and explain how to try again.",
+      "imageAlt": "Overhead view of hands typing on a laptop beside a phone and papers",
+      "sections": [
+        [
+          "Name the field and the fix",
+          "An enquiry form that says only “Invalid input” makes the visitor guess. Start with the field name and a specific next step: “Work email: enter an address like name@example.com.” Keep the field label visible and use text as well as color to show the error. Explain unusual requirements before the visitor submits."
+        ],
+        [
+          "Make errors easy to find",
+          "For a short form, place the message next to the field and associate it with that field so a screen reader can read it. For a longer form with several errors, add a summary with links to the affected fields and bring keyboard focus to it after a failed submission. Keep the entries that are already valid so correcting one field doesn’t mean starting over."
+        ],
+        [
+          "Test a rejection and a service outage",
+          "First submit an invalid email, correct it, and check that a screen reader announces the error where expected. Then simulate a service outage separately. Tell the visitor the enquiry wasn’t confirmed, preserve the text where appropriate, and offer a clear retry. Repeat on mobile and in Arabic, especially when a message includes an email address or number."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "اكتب رسائل أخطاء تساعد زوّار موقعك على تصحيح النموذج",
+      "category": "تصميم الويب وإمكانية الوصول",
+      "summary": "احتفظ بما أدخله الزائر، ووضّح موضع المشكلة وما عليه فعله للمحاولة مرة أخرى.",
+      "imageAlt": "لقطة من أعلى ليدين تكتبان على حاسوب محمول بجوار هاتف وأوراق",
+      "sections": [
+        [
+          "اذكر الحقل وطريقة التصحيح",
+          "عندما يكتفي نموذج الاستفسار بعبارة «إدخال غير صالح»، يضطر الزائر إلى تخمين المشكلة. اذكر اسم الحقل والخطوة التالية بوضوح: «البريد الإلكتروني للعمل: أدخل عنوانًا مثل name@example.com». أبقِ اسم الحقل ظاهرًا، ولا تعتمد على اللون وحده لتوضيح الخطأ. اشرح أي شروط غير متوقعة قبل الإرسال."
+        ],
+        [
+          "سهّل الوصول إلى الخطأ",
+          "في النموذج القصير، اعرض الرسالة بجوار الحقل واربطها به ليقرأها قارئ الشاشة. وإذا تعددت الأخطاء في نموذج أطول، أضف ملخصًا بروابط تنقل الزائر إلى الحقول المعنية، ووجّه تركيز لوحة المفاتيح إلى الملخص بعد تعذّر الإرسال. احتفظ بالبيانات الصحيحة بدلًا من إجبار الزائر على إعادة تعبئة النموذج."
+        ],
+        [
+          "اختبر خطأ الإدخال وتعطّل الخدمة",
+          "جرّب إرسال النموذج بعنوان بريد غير صالح ثم صحّحه، وتأكد من أن قارئ الشاشة يقرأ الرسالة في الموضع المناسب. اختبر أيضًا تعطّل الخدمة في حالة منفصلة. أخبر الزائر أن استلام الاستفسار لم يتأكد، واحتفظ بنصه عند الاقتضاء، ووفّر طريقة واضحة لإعادة المحاولة. كرّر الاختبار على الهاتف وبالعربية، خصوصًا عندما تتضمن الرسالة عنوان بريد أو رقمًا."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C WAI: Forms user notifications",
+        "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+      },
+      {
+        "title": "W3C: Understanding error identification",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+      }
+    ],
+    "photo": {
+      "author": "Yan Krukau",
+      "source": "https://www.pexels.com/photo/hands-typing-on-laptop-7793148/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  {
+    "id": "website-design-reduced-motion",
+    "date": "2026-12-16",
+    "en": {
+      "title": "Make your website work with Reduce Motion",
+      "category": "Frontend & accessibility",
+      "summary": "Replace decorative movement while keeping the feedback visitors need to use a website or dashboard.",
+      "imageAlt": "Hands holding a phone with a blank green screen in an office",
+      "sections": [
+        [
+          "Keep the signal, remove the travel",
+          "A menu can open in place without sliding across the screen. An important status can change its text or icon without pulsing. Start with scroll-linked effects, parallax, looping background movement and large animated transitions. Decide what information each effect carries, and keep that information available when the motion goes away."
+        ],
+        [
+          "Respect the system preference from the start",
+          "Use the prefers-reduced-motion media feature to provide a quieter CSS alternative. If animation runs in JavaScript or on canvas, read the same preference before starting it, and stop or replace it when the preference changes. Avoid a blanket rule that turns everything off if any essential feedback depends on it. W3C’s Level AAA criterion specifically addresses nonessential motion triggered by interaction; handling that alone does not cover all motion or establish WCAG conformance."
+        ],
+        [
+          "Run the same task both ways",
+          "With reduced motion on, open the mobile menu, change a dashboard filter and submit a form. Watch for surprise movement, hidden actions or missing confirmation. Repeat with the default preference. For a long-running decorative effect, check separately whether people need a way to pause, stop or hide it. A page can look different in each mode as long as the task works in both."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "اجعل موقعك يحترم إعداد «تقليل الحركة»",
+      "category": "تطوير الواجهات وإمكانية الوصول",
+      "summary": "استبدل الحركة الزخرفية من دون أن تفقد الإشارات التي يحتاجها الزائر لاستخدام الموقع أو لوحة التحكم.",
+      "imageAlt": "يدان تمسكان بهاتف ذي شاشة خضراء فارغة داخل مكتب",
+      "sections": [
+        [
+          "أبقِ الإشارة وأزل الحركة الزائدة",
+          "يمكن فتح القائمة في مكانها بدلًا من انزلاقها عبر الشاشة. ويمكن توضيح تغيّر الحالة بالنص أو الأيقونة بدلًا من الوميض المتكرر. ابدأ بتأثيرات التمرير، والخلفيات المتحركة باستمرار، والانتقالات التي تتحرك عبر مساحة كبيرة. حدّد المعلومة التي ينقلها كل تأثير، وتأكد من بقائها واضحة بعد إزالة الحركة."
+        ],
+        [
+          "احترم إعداد الجهاز من البداية",
+          "استخدم prefers-reduced-motion في CSS لإتاحة بديل أقل حركة. وإذا كان التأثير يعمل باستخدام JavaScript أو على عنصر canvas، فتحقّق من الإعداد نفسه قبل تشغيله وأوقف التأثير أو استبدله إذا تغيّر الإعداد. لا توقف كل التأثيرات بقاعدة واحدة إذا كانت بعض الإشارات الضرورية تعتمد عليها. يتناول معيار W3C من المستوى AAA الحركة غير الضرورية الناتجة عن التفاعل تحديدًا، ولا تكفي معالجتها وحدها لتغطية كل أنواع الحركة أو إثبات التوافق مع WCAG."
+        ],
+        [
+          "اختبر المهمة نفسها في الوضعَين",
+          "فعّل تقليل الحركة وافتح قائمة الهاتف، وغيّر أحد مرشحات لوحة التحكم، ثم أرسل نموذجًا. انتبه لأي حركة مفاجئة أو زر اختفى أو رسالة تأكيد لم تظهر. أعد الاختبار بالإعداد الافتراضي. وإذا استمر تأثير زخرفي لفترة طويلة، فتحقّق بشكل منفصل من الحاجة إلى إمكان إيقافه مؤقتًا أو إيقافه نهائيًا أو إخفائه. يمكن أن يختلف شكل الصفحة ما دامت المهمة تعمل في الوضعين."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C: Animation from interactions",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+      },
+      {
+        "title": "W3C: Using the CSS reduced-motion preference",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html"
+      },
+      {
+        "title": "W3C: Pause, stop, hide",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+      }
+    ],
+    "photo": {
+      "author": "Vitaly Gariev",
+      "source": "https://www.pexels.com/photo/person-holding-smartphone-with-green-screen-in-office-39219770/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 ]
