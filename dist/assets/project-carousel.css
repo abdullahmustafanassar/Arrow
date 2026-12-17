@@ -1,0 +1,45 @@
+.project-carousel { container-type: inline-size; min-inline-size: 0 }
+.project-carousel [data-project-track] { --project-columns:3; --project-gap:1.25rem; --project-card:calc((100% - (var(--project-columns) - 1) * var(--project-gap))/var(--project-columns)) }
+@container (max-width: 760px) {
+  .project-carousel [data-project-track] { --project-columns:2 }
+}
+@container (max-width: 525px) {
+  .project-carousel [data-project-track] { --project-columns:1 }
+}
+.project-carousel[data-project-active] [data-project-track] {
+  display:flex;
+  gap:var(--project-gap);
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  padding-block:.3rem .6rem;
+}
+.project-carousel[data-project-active] [data-project-track]::-webkit-scrollbar { display:none }
+.project-carousel[data-project-active] .work-card,.project-carousel-spacer { flex:0 0 var(--project-card); min-inline-size:0 }
+.project-carousel[data-project-active] .work-card h3 { overflow-wrap:anywhere }
+.project-carousel [data-project-snap] { scroll-snap-align:start; scroll-snap-stop:always }
+.project-carousel .work-card:focus-visible { outline-offset:-4px }
+.project-carousel-controls:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:.8rem; margin-block-start:1rem }
+.project-carousel-controls [data-project-page] { min-inline-size:4rem; text-align:center; color:var(--muted); font-variant-numeric:tabular-nums }
+.project-carousel-controls button {
+  display:grid;
+  place-items:center;
+  inline-size:48px;
+  block-size:48px;
+  padding:0;
+  border:1px solid currentColor;
+  border-radius:50%;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+}
+.project-carousel-controls button:not([aria-disabled="true"]):hover { background:color-mix(in srgb,currentColor 10%,transparent) }
+.project-carousel-controls button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.project-carousel-controls button[aria-disabled="true"] { opacity:.42; cursor:default }
+.project-carousel-controls [data-project-step="1"] svg { transform:scaleX(-1) }
+[dir="rtl"] .project-carousel-controls [data-project-step="-1"] svg { transform:scaleX(-1) }
+[dir="rtl"] .project-carousel-controls [data-project-step="1"] svg { transform:none }
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel .work-card { transition:none; transform:none }
+}
