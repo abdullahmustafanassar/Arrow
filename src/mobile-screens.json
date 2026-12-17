@@ -101,24 +101,82 @@
       "source": "https://evergreen-egp.com/Projects"
     }
   ],
-  "mwslaty": [
-    {
-      "image": "mwslaty-play-welcome.webp",
-      "title": "App welcome screen",
-      "description": "The opening screen offers sign-in and account creation.",
-      "source": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
-      "width": 349,
-      "height": 760
-    },
-    {
-      "image": "mwslaty-play-sign-in.webp",
-      "title": "App sign-in screen",
-      "description": "The blank form prompts for a mobile number and password.",
-      "source": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
-      "width": 352,
-      "height": 762
-    }
-  ],
+  "mwslaty": {
+    "en": [
+      {
+        "image": "mwslaty-screen-en-home.webp",
+        "title": "Home and recent activity",
+        "description": "See the wallet, rewards and shortcuts for top-ups, payments and transfers.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-en-checkout.webp",
+        "title": "Top-up checkout",
+        "description": "See the checkout screen with blank contact and card fields.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-en-transfer.webp",
+        "title": "Transfer balance",
+        "description": "The transfer screen asks for a recipient phone number and an amount in EGP.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-en-pay.webp",
+        "title": "Fare payment options",
+        "description": "Choose between scanning a vehicle QR code and entering payment details manually.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-en-profile.webp",
+        "title": "Profile and settings",
+        "description": "Find account settings, notifications, language options and support.",
+        "width": 760,
+        "height": 1560
+      }
+    ],
+    "ar": [
+      {
+        "image": "mwslaty-screen-ar-home.webp",
+        "title": "Arabic home",
+        "description": "The Arabic home shows wallet actions and recent activity in a right-to-left layout.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-ar-wallet.webp",
+        "title": "Arabic wallet",
+        "description": "See the wallet balance controls and transaction list in Arabic.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-ar-pay.webp",
+        "title": "Arabic payment options",
+        "description": "The Arabic payment screen shows QR and manual payment options.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-ar-rewards.webp",
+        "title": "Arabic rewards",
+        "description": "View reward points, trip milestones and the redemption option.",
+        "width": 760,
+        "height": 1560
+      },
+      {
+        "image": "mwslaty-screen-ar-profile.webp",
+        "title": "Arabic profile",
+        "description": "The Arabic profile groups account settings, language options and support.",
+        "width": 760,
+        "height": 1560
+      }
+    ]
+  },
   "little-ocean": [
     {
       "image": "little-ocean-phone-home-dec16.webp",

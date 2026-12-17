@@ -38,11 +38,11 @@ test('themeable EN and AR galleries use real WebP pairs but fixed-theme cases ar
   const phones=JSON.parse(fs.readFileSync('src/mobile-screens.json'));
   for(const p of cases) for(const locale of ['', 'ar/']){
     const entry=fs.readFileSync('dist/'+locale+'work/'+p.slug+'/index.html','utf8');
-    const all=[...Object.values(p.captures),...phones[p.slug]];
     if(!['arrow-crm','arrow-hr','unicare'].includes(p.slug)){
       assert.doesNotMatch(entry,/data-screenshot-light=/);
       continue;
     }
+    const all=[...Object.values(p.captures),...phones[p.slug]];
     for(const {image} of all){
       const pair=pairs[image];
       assert.ok(pair.light!==pair.dark && Object.values(pair).includes(image),image);

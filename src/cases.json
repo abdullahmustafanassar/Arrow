@@ -258,14 +258,16 @@
     "name": "Mwslaty",
     "url": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
     "sector": "Transit payments",
-    "type": "Android app",
-    "summary": "An Android app for paying transport fares and managing a mobile wallet.",
-    "overview": "The Google Play listing describes a wallet for everyday travel. It lists top-ups, travel fare payments by QR code, balance and transaction history, transfers, loyalty rewards and offers.",
+    "type": "Mobile app for Android and iOS",
+    "summary": "A mobile wallet for paying transport fares, topping up and tracking transactions on Android and iOS.",
+    "overview": "Mwslaty brings fare payments, wallet top-ups, transfers and rewards together in a mobile app. The interface supports English and Arabic.",
     "features": [
       "Wallet balance, top-ups and transaction history",
       "QR fare payments",
       "Transfers between accounts",
-      "Loyalty points, offers and profile management"
+      "Loyalty points, offers and profile management",
+      "English and Arabic with right-to-left layout",
+      "English and Arabic with right-to-left layout"
     ],
     "sources": [
       "https://play.google.com/store/apps/details?id=com.mwslaty.app"
@@ -274,7 +276,7 @@
     "group": "Mobile apps",
     "tint": "#D9CBFF",
     "cover": "mwslaty-portfolio-cover-android.webp",
-    "platform": "android"
+    "platform": "android-ios"
   },
   {
     "slug": "tiraz",

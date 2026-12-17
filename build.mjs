@@ -39,7 +39,7 @@ const whatsappLink=(arabic=false)=>{
  const href='https://wa.me/'+contactPhone.slice(1);
  return '<a class="whatsapp-float" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>';
 };
-function page(p,title,description,main,shareCover){
+function page(p,title,description,main,shareCover,arabicMain=main){
  const selected=p.split('/')[1];
  const indexable=publicLaunch&&p!=='/404/';
  if (indexable) { publicRoutes.add(p); publicRoutes.add(arabicPath(p)); }
@@ -49,9 +49,9 @@ function page(p,title,description,main,shareCover){
  const coverAlt=shareCover?title:'Arrow Solutions Apex logo and Together we can';
  const social=p==='/404/'?'':'<meta property="og:site_name" content="Arrow Solutions"><meta property="og:url" content="'+shareOrigin+p+'"><meta property="og:image" content="'+esc(coverUrl)+'"><meta property="og:image:type" content="'+(shareCover?'image/webp':'image/png')+'"><meta property="og:image:width" content="'+(shareCover?'1280':'1200')+'"><meta property="og:image:height" content="'+(shareCover?'768':'630')+'"><meta property="og:image:alt" content="'+esc(shareCover?coverAlt:coverAlt+' in soft lilac')+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(coverUrl)+'"><meta name="twitter:image:alt" content="'+esc(coverAlt)+'">';
  const schema=indexable&&p==='/'?'<script type="application/ld+json">'+companySchema+'</script>':'';
- const base='<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#100c1b"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><script src="/assets/theme-system.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><script src="/assets/app.js" defer></script>'+((p==='/'||p==='/work/')?'<link rel="stylesheet" href="/assets/project-carousel.css"><script src="/assets/project-carousel.js" defer></script>':'')+'</head><body>'+circuitField+'<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+brandLink('header')+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><div class="header-tools"><!--locale-switch--></div></div></header><main id="content">'+main+'</main>'+footer+'<!--whatsapp-link--></body></html>';
- write(p,base.replace('<!--locale-switch-->',languageSwitch(p)+themeSwitch()).replace('<!--whatsapp-link-->',whatsappLink()));
- write(arabicPath(p),arabicPage(base,p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)+themeSwitch(true)).replace('<!--whatsapp-link-->',whatsappLink(true)));
+ const base=content=>'<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#100c1b"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><script src="/assets/theme-system.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><script src="/assets/app.js" defer></script>'+((p==='/'||p==='/work/')?'<link rel="stylesheet" href="/assets/project-carousel.css"><script src="/assets/project-carousel.js" defer></script>':'')+'</head><body>'+circuitField+'<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+brandLink('header')+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><div class="header-tools"><!--locale-switch--></div></div></header><main id="content">'+content+'</main>'+footer+'<!--whatsapp-link--></body></html>';
+ write(p,base(main).replace('<!--locale-switch-->',languageSwitch(p)+themeSwitch()).replace('<!--whatsapp-link-->',whatsappLink()));
+ write(arabicPath(p),arabicPage(base(arabicMain),p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)+themeSwitch(true)).replace('<!--whatsapp-link-->',whatsappLink(true)));
 }
 const label=s=>'<p class="label">'+esc(s)+'</p>';
 const intro=(ey,title,desc,opt={})=>'<section class="intro"><div class="wrap">'+(opt.back?'<a class="bread" href="'+opt.back[0]+'">'+esc(opt.back[1])+'</a><br>':'')+label(ey)+'<h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></section>';
@@ -137,6 +137,28 @@ for(const [i,p] of projects.entries()){
   continue;
  }
 
+ if(p.platform==='android-ios'){
+  const screens=mobileScreens[p.slug];
+  const appPage=(lang)=>{
+   const frames=screens[lang];
+   if(!frames || frames.length<2)throw new Error('Missing localized app screenshots: '+lang);
+   const slides=frames.map(({image,title,description,width,height},index)=>{
+    if(!fs.existsSync('dist/assets/'+image))throw new Error('Missing app screenshot '+image);
+    const href='/assets/'+esc(image);
+    return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage phone-stage-publisher" href="'+href+'" aria-label="Open full-size app screenshot"><img src="'+href+'" alt="'+esc(title)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+frames.length+'</span></div></figcaption></figure></li>';
+   }).join('');
+   return intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
+    '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
+    '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Format</b><span>'+esc(p.type)+'</span></li><li><b>Google Play listing</b><a class="linkline" href="'+esc(p.url)+'">View on Google Play</a></li></ul></div><div><h2>What the app does</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div></div></section>'+
+    '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap mwslaty-gallery" data-phone-gallery>'+label('App screenshots')+
+    '<h2 id="project-gallery" class="section-title">'+(lang==='ar'?'Arabic app screens':'English app screens')+'</h2><p class="subtitle">Open any screenshot to see it at full size.</p>'+
+    '<div class="phone-controls" hidden><button type="button" data-step="-1" aria-controls="project-phone-track" aria-label="Previous mobile screen"><span aria-hidden="true">‹</span></button><output aria-live="polite" dir="ltr">1 / '+frames.length+'</output><button type="button" data-step="1" aria-controls="project-phone-track" aria-label="Next mobile screen"><span aria-hidden="true">›</span></button></div>'+
+    '<ul id="project-phone-track" class="phone-track" tabindex="0" aria-labelledby="project-gallery">'+slides+'</ul><p>Account details are masked in screenshots.</p></div></section><script src="/assets/portfolio-phones.js" defer></script>'+
+    nextSection;
+  };
+  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,appPage('en'),p.cover,appPage('ar'));
+  continue;
+ }
  const publisherApp=p.platform==='android';
  const shot=size=>{
   const frame=p.captures[size];

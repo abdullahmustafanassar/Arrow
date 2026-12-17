@@ -335,3 +335,15 @@ textarea{min-height:125px;resize:vertical}
   .project-app-previews { display:none }
   .phone-stage-publisher img { display:block; inline-size:min(100%,19rem); block-size:auto; border-radius:.5rem; }
 }
+
+/* Mwslaty: a desktop grid and the existing touch carousel on phones. */
+@media (min-width:641px) {
+  .mwslaty-gallery .phone-controls {display:none}
+  .mwslaty-gallery .phone-track {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;margin:0;padding:0}
+  .mwslaty-gallery .project-shot {height:100%}
+  .mwslaty-gallery .phone-stage {display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+  .mwslaty-gallery .phone-stage img {display:block;inline-size:min(100%,16rem);block-size:auto;border-radius:.5rem}
+}
+@media (min-width:1000px) {
+  .mwslaty-gallery .phone-track {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
