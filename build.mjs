@@ -39,7 +39,7 @@ const whatsappLink=(arabic=false)=>{
  const href='https://wa.me/'+contactPhone.slice(1);
  return '<a class="whatsapp-float" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>';
 };
-function page(p,title,description,main,shareCover,arabicMain=main){
+function page(p,title,description,main,shareCover,arabicMain=main,arabicShareCover=shareCover){
  const selected=p.split('/')[1];
  const indexable=publicLaunch&&p!=='/404/';
  if (indexable) { publicRoutes.add(p); publicRoutes.add(arabicPath(p)); }
@@ -50,8 +50,10 @@ function page(p,title,description,main,shareCover,arabicMain=main){
  const social=p==='/404/'?'':'<meta property="og:site_name" content="Arrow Solutions"><meta property="og:url" content="'+shareOrigin+p+'"><meta property="og:image" content="'+esc(coverUrl)+'"><meta property="og:image:type" content="'+(shareCover?'image/webp':'image/png')+'"><meta property="og:image:width" content="'+(shareCover?'1280':'1200')+'"><meta property="og:image:height" content="'+(shareCover?'768':'630')+'"><meta property="og:image:alt" content="'+esc(shareCover?coverAlt:coverAlt+' in soft lilac')+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(coverUrl)+'"><meta name="twitter:image:alt" content="'+esc(coverAlt)+'">';
  const schema=indexable&&p==='/'?'<script type="application/ld+json">'+companySchema+'</script>':'';
  const base=content=>'<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'">'+discovery+(indexable?alternateLinks(publicOrigin,p):'')+social+schema+'<meta name="theme-color" content="#100c1b"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/arrow.svg"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png"><script src="/assets/theme-system.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><script src="/assets/app.js" defer></script>'+((p==='/'||p==='/work/')?'<link rel="stylesheet" href="/assets/project-carousel.css"><script src="/assets/project-carousel.js" defer></script>':'')+'</head><body>'+circuitField+'<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap">'+brandLink('header')+'<button id="nav-toggle" class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav class="nav" id="primary-nav" aria-label="Primary">'+navs.map(([u,t])=>'<a href="'+u+'"'+(selected===u.split('/')[1]?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav><div class="header-tools"><!--locale-switch--></div></div></header><main id="content">'+content+'</main>'+footer+'<!--whatsapp-link--></body></html>';
- write(p,base(main).replace('<!--locale-switch-->',languageSwitch(p)+themeSwitch()).replace('<!--whatsapp-link-->',whatsappLink()));
- write(arabicPath(p),arabicPage(base(arabicMain),p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)+themeSwitch(true)).replace('<!--whatsapp-link-->',whatsappLink(true)));
+ const localizedMain=(content,lang)=>content.replace('<!--project-carousel-->',()=>projectCarousel(lang));
+ write(p,base(localizedMain(main,'en')).replace('<!--locale-switch-->',languageSwitch(p)+themeSwitch()).replace('<!--whatsapp-link-->',whatsappLink()));
+ const arabicHtml=base(localizedMain(arabicMain,'ar'));
+ write(arabicPath(p),arabicPage(arabicShareCover!==shareCover?arabicHtml.replaceAll(esc(coverUrl),esc(shareOrigin+'/assets/'+arabicShareCover)):arabicHtml,p,shareOrigin).replace('<!--locale-switch-->',languageSwitch(p,true)+themeSwitch(true)).replace('<!--whatsapp-link-->',whatsappLink(true)));
 }
 const label=s=>'<p class="label">'+esc(s)+'</p>';
 const intro=(ey,title,desc,opt={})=>'<section class="intro"><div class="wrap">'+(opt.back?'<a class="bread" href="'+opt.back[0]+'">'+esc(opt.back[1])+'</a><br>':'')+label(ey)+'<h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></section>';
@@ -70,11 +72,11 @@ const screenshotAttrs=image=>{
  return ' data-screenshot-light="/assets/'+esc(themes.light)+'" data-screenshot-dark="/assets/'+esc(themes.dark)+'"';
 };
 const picTag=(p,size,opts='')=>'<img src="'+pic(p,size)+'" alt="'+esc(p.captures?.[size]?.alt||p[size+'Alt']||p.name+' site screenshot')+'" loading="lazy" decoding="async" '+opts+'>';
-const coverTag=(p,eager=false)=>'<img src="/assets/'+esc(p.cover)+'" alt="" width="1280" height="768" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
-const projectCard=p=>'<a class="work-card" href="'+projectPath(p)+'" data-sector="'+esc(p.group)+'"><div class="media work-cover" style="--tint:'+p.tint+'">'+coverTag(p)+'</div><div class="info"><small>'+(p.planned?'<span>In development</span> · <span>'+esc(p.sector)+'</span>':esc(p.type)+' · '+esc(p.sector))+'</small><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(p.summary)+'</p><span class="link-text">View project</span></div></a>';
+const coverTag=(p,eager=false,lang='en')=>'<img src="/assets/'+esc(lang==='ar'&&p.coverAr?p.coverAr:p.cover)+'" alt="" width="1280" height="768" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
+const projectCard=(p,lang)=>'<a class="work-card" href="'+projectPath(p)+'" data-sector="'+esc(p.group)+'"><div class="media work-cover" style="--tint:'+p.tint+'">'+coverTag(p,false,lang)+'</div><div class="info"><small>'+(p.planned?'<span>In development</span> · <span>'+esc(p.sector)+'</span>':esc(p.type)+' · '+esc(p.sector))+'</small><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(p.summary)+'</p><span class="link-text">View project</span></div></a>';
 const projectArrow='<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>';
-function projectCarousel() {
- return '<div class="project-carousel" data-project-carousel role="region" aria-label="Browse projects"><div class="grid-work featured-products" id="project-track" data-project-track>'+projects.map(projectCard).join('')+'</div><div class="project-carousel-controls" data-project-controls hidden><button type="button" data-project-step="-1" aria-label="Previous projects" aria-controls="project-track">'+projectArrow+'</button><span data-project-page role="status" aria-atomic="true"></span><button type="button" data-project-step="1" aria-label="Next projects" aria-controls="project-track">'+projectArrow+'</button></div></div>';
+function projectCarousel(lang) {
+ return '<div class="project-carousel" data-project-carousel role="region" aria-label="Browse projects"><div class="grid-work featured-products" id="project-track" data-project-track>'+projects.map(p=>projectCard(p,lang)).join('')+'</div><div class="project-carousel-controls" data-project-controls hidden><button type="button" data-project-step="-1" aria-label="Previous projects" aria-controls="project-track">'+projectArrow+'</button><span data-project-page role="status" aria-atomic="true"></span><button type="button" data-project-step="1" aria-label="Next projects" aria-controls="project-track">'+projectArrow+'</button></div></div>';
 }
 const icons=[
  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 4-2 2 2 2m6-4 2 2-2 2"/>',
@@ -118,12 +120,12 @@ const postCards=(rows,heading='h2')=>'<div class="journal-grid journal-with-phot
 page('/','Arrow Solutions | Digital Products, Business Systems & Marketing','Arrow Solutions works across web applications, mobile apps, digital marketing, CRM, HR portals and project management systems. Explore our portfolio.',
  '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">'+label('Independent digital & business solutions')+'<h1>Arrow Solutions</h1><p class="hero-tagline">Together we can</p><div class="hero-actions">'+btn('/work/','Explore our work','accent')+btn('/services/','See what we do','ghost')+'</div></div>'+heroEmblem+'</div></section>'+
  aboutBlock(true)+
- '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Selected work')+'<h2>Our Projects</h2><p>Explore our own products, then see what we’ve built across commerce, hospitality, law and architecture.</p></div>'+btn('/work/','View all work','light')+'</div>'+projectCarousel()+'</div></section>'+
+ '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Selected work')+'<h2>Our Projects</h2><p>Explore our own products, then see what we’ve built across commerce, hospitality, law and architecture.</p></div>'+btn('/work/','View all work','light')+'</div><!--project-carousel--></div></section>'+
  '<section class="block svc-band"><div class="wrap"><div class="headrow"><div>'+label('What we do')+'<h2>Built for real work.</h2><p>Start with a website, a mobile app or the workflow that’s taking your team the most time.</p></div>'+btn('/services/','Explore all services','light')+'</div>'+servicesPreview+'</div></section>'+
  '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Arrow Solutions journal')+'<h2>Useful ideas.</h2><p>Guides on building faster websites, choosing the right tools and improving the way your team works.</p></div>'+btn('/blog/','Read the blog','light')+'</div>'+postCards([...newsRows,...posts].slice(0,4),'h3')+'</div></section>'+closer());
 page('/work/','Selected Work | Arrow Solutions','Explore product plans and case studies from Arrow Solutions.',
  intro('Portfolio','See the work.','Browse our products and project case studies across business software, healthcare, commerce, hospitality, law and architecture.')+
- '<section class="block"><div class="wrap"><div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>'+Array.from(new Set(groups)).map(x=>'<button type="button" class="filter" data-filter="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div><p id="filter-status" class="filter-status" role="status">'+esc(projects.length)+' projects shown</p>'+projectCarousel()+'</div></section>'+closer());
+ '<section class="block"><div class="wrap"><div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>'+Array.from(new Set(groups)).map(x=>'<button type="button" class="filter" data-filter="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div><p id="filter-status" class="filter-status" role="status">'+esc(projects.length)+' projects shown</p><!--project-carousel--></div></section>'+closer());
 for(const [i,p] of projects.entries()){
  const next=projects[(i+1)%projects.length];
  const nextSection='<section class="block"><div class="wrap headrow"><div>'+label('Next project')+'<h2>'+esc(next.name)+'</h2></div>'+btn(projectPath(next),'View project')+'</div></section>';
@@ -139,24 +141,34 @@ for(const [i,p] of projects.entries()){
 
  if(p.platform==='android-ios'){
   const screens=mobileScreens[p.slug];
+  const device=(frame,decorative=false,eager=false)=>{
+   const file=frame.image;
+   const tone=file.endsWith('-checkout.webp')?' checkout':file.endsWith('-transfer.webp')?' transfer':file.endsWith('-home.webp')?' home':'';
+   return '<span class="mw-device'+tone+'"><span class="mw-display"><img src="/assets/'+esc(file)+'" alt="'+(decorative?'':esc(frame.title))+'" width="'+frame.width+'" height="'+frame.height+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></span></span>';
+  };
   const appPage=(lang)=>{
    const frames=screens[lang];
    if(!frames || frames.length<2)throw new Error('Missing localized app screenshots: '+lang);
-   const slides=frames.map(({image,title,description,width,height},index)=>{
+   const slides=frames.map((frame,index)=>{
+    const {image,title,description}=frame;
     if(!fs.existsSync('dist/assets/'+image))throw new Error('Missing app screenshot '+image);
     const href='/assets/'+esc(image);
-    return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage phone-stage-publisher" href="'+href+'" aria-label="Open full-size app screenshot"><img src="'+href+'" alt="'+esc(title)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+frames.length+'</span></div></figcaption></figure></li>';
+    return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage mw-stage" href="'+href+'" aria-label="Open full-size app screenshot">'+device(frame)+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+frames.length+'</span></div></figcaption></figure></li>';
    }).join('');
-   return intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
-    '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
+   const panels=[
+    ['01','Your wallet on the go','محفظتك أثناء التنقّل',frames[0]],
+    ['02','Pay for your ride','ادفع أجرة رحلتك',frames.find(frame=>frame.image.endsWith('-pay.webp'))]
+   ];
+   const showcase='<div class="wrap project-cover mw-cover"><section class="mw-showcase" aria-label="'+(lang==='ar'?'لمحة عن تطبيق مواصلاتي':'Mwslaty app at a glance')+'">'+panels.map(([index,en,ar,frame])=>'<article class="mw-panel"><div class="mw-kicker"><bdi>Mwslaty</bdi><bdi>'+index+'</bdi></div><h2>'+esc(lang==='ar'?ar:en)+'</h2>'+device(frame,true,true)+'</article>').join('')+'</section></div>';
+   return intro(p.type,p.name,p.summary,{back:['/work/','All work']})+showcase+
     '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Format</b><span>'+esc(p.type)+'</span></li><li><b>Google Play listing</b><a class="linkline" href="'+esc(p.url)+'">View on Google Play</a></li></ul></div><div><h2>What the app does</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div></div></section>'+
     '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap mwslaty-gallery" data-phone-gallery>'+label('App screenshots')+
-    '<h2 id="project-gallery" class="section-title">'+(lang==='ar'?'Arabic app screens':'English app screens')+'</h2><p class="subtitle">Open any screenshot to see it at full size.</p>'+
+    '<h2 id="project-gallery" class="section-title">'+(lang==='ar'?'Arabic app screens':'English app screens')+'</h2><p class="subtitle">App screenshots shown in iPhone 18 Pro Max mockups. Open any screenshot to see the original image at full size.</p>'+
     '<div class="phone-controls" hidden><button type="button" data-step="-1" aria-controls="project-phone-track" aria-label="Previous mobile screen"><span aria-hidden="true">‹</span></button><output aria-live="polite" dir="ltr">1 / '+frames.length+'</output><button type="button" data-step="1" aria-controls="project-phone-track" aria-label="Next mobile screen"><span aria-hidden="true">›</span></button></div>'+
     '<ul id="project-phone-track" class="phone-track" tabindex="0" aria-labelledby="project-gallery">'+slides+'</ul><p>Account details are masked in screenshots.</p></div></section><script src="/assets/portfolio-phones.js" defer></script>'+
     nextSection;
   };
-  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,appPage('en'),p.cover,appPage('ar'));
+  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,appPage('en'),p.cover,appPage('ar'),p.coverAr);
   continue;
  }
  const publisherApp=p.platform==='android';

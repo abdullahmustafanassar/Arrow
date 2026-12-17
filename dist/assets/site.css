@@ -342,8 +342,53 @@ textarea{min-height:125px;resize:vertical}
   .mwslaty-gallery .phone-track {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;margin:0;padding:0}
   .mwslaty-gallery .project-shot {height:100%}
   .mwslaty-gallery .phone-stage {display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,currentColor 5%,transparent)}
-  .mwslaty-gallery .phone-stage img {display:block;inline-size:min(100%,16rem);block-size:auto;border-radius:.5rem}
 }
 @media (min-width:1000px) {
   .mwslaty-gallery .phone-track {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Mwslaty uses artwork around the real, localized screenshots, not simulated iOS captures.
+   Apple iPhone 18 Pro Max display ratio: 1320 × 2868. */
+.mw-showcase {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.5rem);
+  padding:clamp(.65rem,2.8vw,2rem);border-radius:clamp(14px,2.5vw,28px);border:1px solid #7965a35c;
+  background:radial-gradient(ellipse at 92% 0%,#45295b 0%,transparent 53%),radial-gradient(ellipse at 0% 95%,#244453 0%,transparent 52%),#151122
+}
+[data-theme="light"] .mw-showcase {
+  background:radial-gradient(ellipse at 92% 0%,#ded1fa 0%,transparent 53%),radial-gradient(ellipse at 0% 95%,#c9e5e7 0%,transparent 52%),#f1ebfa
+}
+.mw-panel {
+  --mw-ink:#111d2b;--mw-muted:#344979;--mw-panel:#dbf6f4;--mw-accent:#b0e2db;
+  display:flex;flex-direction:column;align-items:center;min-width:0;position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(.5rem,3.4vw,2.25rem);border:1px solid #ffffff8c;border-radius:clamp(10px,2vw,22px);
+  color:var(--mw-ink);background:radial-gradient(ellipse at 70% 78%,var(--mw-accent),transparent 67%),var(--mw-panel)
+}
+.mw-panel:nth-child(2) {--mw-ink:#24153c;--mw-muted:#583c82;--mw-panel:#f0e8ff;--mw-accent:#d4c3f7}
+.mw-panel::before {content:"";position:absolute;z-index:-1;inline-size:115%;aspect-ratio:1;inset-block-start:35%;inset-inline-start:16%;border-radius:50%;border:1px solid currentColor;opacity:.11;box-shadow:0 0 0 1.3rem color-mix(in srgb,currentColor 30%,transparent),0 0 0 3.1rem color-mix(in srgb,currentColor 24%,transparent)}
+.mw-kicker {display:flex;justify-content:space-between;gap:.35rem;align-self:stretch;color:var(--mw-muted);font-weight:750;font-size:clamp(.67rem,1.5vw,.88rem);letter-spacing:.035em}
+.mw-panel h2 {color:inherit;align-self:stretch;text-align:start;font-size:clamp(.98rem,3.8vw,2.65rem);line-height:1.23;margin:.45em 0 .65em;min-block-size:2.5em;letter-spacing:-.03em}
+[lang="ar"] .mw-panel h2 {letter-spacing:0}
+.mw-device {
+  --mw-screen-top:#f1f1fa;--mw-screen-bottom:#fff;
+  display:block;box-sizing:border-box;position:relative;isolation:isolate;
+  inline-size:min(100%,15rem);padding:clamp(3px,.65vw,7px);border-radius:15% / 7%;
+  background:linear-gradient(145deg,#9d9da6,#37373f 14%,#17171d 52%,#484a52 88%,#90939d);
+  border:1px solid #9696a5;box-shadow:0 .9rem 1.8rem #1612214a
+}
+.mw-device::after {content:"";position:absolute;inset-block-start:25%;inset-inline-end:-2px;inline-size:2px;block-size:12%;border-radius:2px;background:#757581;z-index:-1}
+.mw-device.home {--mw-screen-top:#f5f7f9}
+.mw-device.checkout {--mw-screen-bottom:#0a0a0a}
+.mw-device.transfer {--mw-screen-bottom:#f5f7fb}
+.mw-display {
+  display:flex;box-sizing:border-box;position:relative;inline-size:100%;aspect-ratio:1320 / 2868;
+  align-items:center;overflow:hidden;border-radius:13% / 6%;container-type:inline-size;
+  background:linear-gradient(var(--mw-screen-top) 0 50%,var(--mw-screen-bottom) 50%);border:1px solid #101018
+}
+.mw-display::before {content:"";position:absolute;z-index:1;inset-block-start:1.1%;inset-inline-start:36%;inline-size:28%;block-size:1.55%;border-radius:999px;background:#09090c}
+.mw-cover .mw-display img,.mwslaty-gallery .mw-display img {display:block;flex:none;inline-size:100%;block-size:auto;aspect-ratio:760/1560;object-fit:contain;border:0;border-radius:0}
+.mwslaty-gallery .mw-stage {display:grid;place-items:center;padding:clamp(.8rem,2vw,1.4rem);background:radial-gradient(ellipse at 50% 84%,color-mix(in srgb,#8d65bf 24%,transparent),transparent 72%),color-mix(in srgb,currentColor 5%,transparent)}
+.mwslaty-gallery .mw-device {inline-size:min(74%,14rem)}
+@media (max-width:380px) {
+  .mw-showcase {gap:.4rem;padding:.45rem}
+  .mw-panel {padding:.46rem}
 }

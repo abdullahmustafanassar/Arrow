@@ -275,7 +275,8 @@
     "captures": {},
     "group": "Mobile apps",
     "tint": "#D9CBFF",
-    "cover": "mwslaty-portfolio-cover-android.webp",
+    "cover": "mwslaty-iphone18-cover-en.webp",
+    "coverAr": "mwslaty-iphone18-cover-ar.webp",
     "platform": "android-ios"
   },
   {

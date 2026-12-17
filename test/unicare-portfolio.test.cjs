@@ -15,10 +15,11 @@ test('featured products lead both homepages and both portfolio indexes',()=>{
       const entry=read('work/'+p.slug+'/');
       assert.ok(entry.includes(p.url));
       assert.ok(entry.includes('id="project-gallery"'));
-      assert.ok(p.cover.endsWith(p.platform?.startsWith('android') ? '-portfolio-cover-android.webp' : '-portfolio-cover-iphone18.webp'));
-      assert.ok(read().includes('/assets/'+p.cover));
-      assert.ok(entry.includes('/assets/'+p.cover));
-      assert.equal(fs.readFileSync('dist/assets/'+p.cover).subarray(8,12).toString(),'WEBP');
+      const cover=locale&&p.coverAr?p.coverAr:p.cover;
+      assert.ok(p.platform==='android-ios' ? /-iphone18-cover-(?:en|ar)\.webp$/.test(cover) : cover.endsWith('-portfolio-cover-iphone18.webp'));
+      assert.ok(read().includes('/assets/'+cover));
+      assert.ok(entry.includes('/assets/'+cover));
+      assert.equal(fs.readFileSync('dist/assets/'+cover).subarray(8,12).toString(),'WEBP');
       for(const frame of Object.values(p.captures)){
         const src='/assets/'+frame.image;
         assert.ok(entry.includes(src),src);
