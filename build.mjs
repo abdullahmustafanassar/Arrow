@@ -74,6 +74,8 @@ const screenshotAttrs=image=>{
  return ' data-screenshot-light="/assets/'+esc(themes.light)+'" data-screenshot-dark="/assets/'+esc(themes.dark)+'"';
 };
 const picTag=(p,size,opts='')=>'<img src="'+pic(p,size)+'" alt="'+esc(p.captures?.[size]?.alt||p[size+'Alt']||p.name+' site screenshot')+'" loading="lazy" decoding="async" '+opts+'>';
+// The case and gallery phone mockups use one metric-based front frame.
+const iphone18=(screen,extra='')=>'<span class="iphone18-pm'+(extra?' '+extra:'')+'" data-device="iphone-18-pro-max"><i class="iphone18-buttons" aria-hidden="true"></i><span class="iphone18-display">'+screen+'</span></span>';
 const coverTag=(p,eager=false,lang='en')=>'<img src="/assets/'+esc(lang==='ar'&&p.coverAr?p.coverAr:p.cover)+'" alt="" width="1280" height="768" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
 const projectCard=(p,lang)=>'<a class="work-card" href="'+projectPath(p)+'" data-sector="'+esc(p.group)+'"><div class="media work-cover" style="--tint:'+p.tint+'">'+coverTag(p,false,lang)+'</div><div class="info"><small>'+(p.planned?'<span>In development</span> · <span>'+esc(p.sector)+'</span>':esc(p.type)+' · '+esc(p.sector))+'</small><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(p.summary)+'</p><span class="link-text">View project</span></div></a>';
 const projectArrow='<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>';
@@ -169,7 +171,7 @@ for(const [i,p] of projects.entries()){
   const device=(frame,decorative=false,eager=false)=>{
    const file=frame.image;
    const tone=file.endsWith('-checkout.webp')?' checkout':file.endsWith('-transfer.webp')?' transfer':file.endsWith('-home.webp')?' home':'';
-   return '<span class="mw-device'+tone+'"><span class="mw-display"><img src="/assets/'+esc(file)+'" alt="'+(decorative?'':esc(frame.title))+'" width="'+frame.width+'" height="'+frame.height+'" loading="'+(eager?'eager':'lazy')+'" decoding="async"></span></span>';
+   return iphone18('<img src="/assets/'+esc(file)+'" alt="'+(decorative?'':esc(frame.title))+'" width="'+frame.width+'" height="'+frame.height+'" loading="'+(eager?'eager':'lazy')+'" decoding="async">','mw-device'+tone);
   };
   const appPage=(lang)=>{
    const frames=screens[lang];
@@ -202,7 +204,7 @@ for(const [i,p] of projects.entries()){
   const title=frame.title || frame.alt;
   const sizeClass=size==='desktop'?' project-shot-lead':size==='mobile'?' project-shot-phone':'';
   const date=frame.captured==='2026-12-16'?'Captured 16 Dec 2026':'Captured '+renderTime;
-  return '<figure class="project-shot'+sizeClass+'"><a class="project-shot-media" href="'+esc(pic(p,size))+'" aria-label="Open full-size screenshot"'+screenshotAttrs(frame.image)+'>'+picTag(p,size)+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(frame.description || frame.alt)+'</p><div class="project-shot-meta"><span>'+esc(date)+'</span>'+(frame.source?'<a class="linkline" href="'+esc(frame.source)+'">Source page</a>':'')+'</div></figcaption></figure>';
+  return '<figure class="project-shot'+sizeClass+'"><a class="project-shot-media" href="'+esc(pic(p,size))+'" aria-label="Open full-size screenshot"'+screenshotAttrs(frame.image)+'>'+(size==='mobile'?iphone18(picTag(p,size),'site-phone'):picTag(p,size))+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(frame.description || frame.alt)+'</p><div class="project-shot-meta"><span>'+esc(date)+'</span>'+(frame.source?'<a class="linkline" href="'+esc(frame.source)+'">Source page</a>':'')+'</div></figcaption></figure>';
  };
  const gallery=['desktop','workspace','detail','insurance','journal','mobile'].filter(size=>p.captures?.[size]&&picExists(p,size)).map(shot);
  const phoneFrames=mobileScreens[p.slug];
@@ -212,7 +214,7 @@ for(const [i,p] of projects.entries()){
   if (!fs.existsSync('dist/assets/'+image)) throw new Error('Missing mobile asset '+image);
   const href='/assets/'+esc(image);
   const imageTag='<img src="'+href+'" alt="'+esc(title)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">';
-  return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage'+(publisherApp?' phone-stage-publisher':'')+'" href="'+href+'" aria-label="'+(publisherApp?'Open full-size app preview':'Open full-size mobile screenshot')+'"'+(publisherApp?'':screenshotAttrs(image))+'>'+(publisherApp?imageTag:'<span class="iphone-frame">'+imageTag+'</span>')+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+phoneFrames.length+'</span><a class="linkline" href="'+esc(source)+'">'+(publisherApp?appSource:'Source page')+'</a></div></figcaption></figure></li>';
+  return '<li class="phone-slide"><figure class="project-shot"><a class="phone-stage'+(publisherApp?' phone-stage-publisher':'')+'" href="'+href+'" aria-label="'+(publisherApp?'Open full-size app preview':'Open full-size mobile screenshot')+'"'+(publisherApp?'':screenshotAttrs(image))+'>'+(publisherApp?imageTag:iphone18(imageTag,'site-phone'))+'</a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><span data-keep-language dir="ltr">'+(index+1)+' / '+phoneFrames.length+'</span><a class="linkline" href="'+esc(source)+'">'+(publisherApp?appSource:'Source page')+'</a></div></figcaption></figure></li>';
  }).join('');
  const phoneGallery='<section class="phone-gallery" aria-labelledby="project-mobile-gallery" data-phone-gallery><h3 id="project-mobile-gallery">Mobile screens</h3><p class="subtitle">'+(publisherApp?'Swipe through previews published on Google Play.':'Swipe to explore how the site looks on a phone.')+'</p>'+galleryControls('project-phone-track',phoneFrames.length)+'<ul id="project-phone-track" class="phone-track" tabindex="0" aria-label="Mobile screens">'+phoneSlides+'</ul></section><script src="/assets/portfolio-phones.js" defer></script>';
  const publishedGallery=publisherApp?phoneFrames.map(({image,title,description,source,width,height})=>{

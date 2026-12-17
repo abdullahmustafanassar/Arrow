@@ -21,7 +21,7 @@ test('Mwslaty has separate, accessible five-screen English and Arabic galleries'
     assert.match(html,/data-phone-gallery/);
     assert.ok(html.includes(lang==='ar'?'محفظتك أثناء التنقّل':'Your wallet on the go'));
     assert.ok(html.includes(lang==='ar'?'ادفع أجرة رحلتك':'Pay for your ride'));
-    assert.equal((html.match(/class="mw-device\b/g)||[]).length,7);
+    assert.equal((html.match(/data-device="iphone-18-pro-max"/g)||[]).length,7);
     assert.equal((html.match(/class="mw-panel"/g)||[]).length,2);
     assert.doesNotMatch(html,/mwslaty-portfolio-cover-android/);
     assert.equal((html.match(/class="phone-slide"/g)||[]).length,5);

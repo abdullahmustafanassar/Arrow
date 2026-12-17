@@ -321,9 +321,42 @@ textarea{min-height:125px;resize:vertical}
 .screen-carousel .project-shot-media img {max-block-size:100%}
 .phone-stage {display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,currentColor 5%,transparent)}
 .phone-stage:focus-visible {outline-offset:-4px}
-.iphone-frame {display:block;position:relative;inline-size:min(68%,228px);padding:15px 5px 9px;border:1px solid #787984;border-radius:25px;background:#111217;box-shadow:0 8px 22px #0004}
-.iphone-frame::before {content:"";position:absolute;inset-block-start:4px;inset-inline-start:40%;inline-size:20%;block-size:6px;border-radius:8px;background:#030406;box-shadow:0 0 0 1px #25262c}
-.iphone-frame img {display:block;inline-size:100%;block-size:auto;aspect-ratio:440/956;border-radius:15px;object-fit:cover}
+/* iPhone 18 Pro Max: 78 × 163.4 mm enclosure; 1320 × 2868 screen.
+   https://www.apple.com/eg/iphone-18-pro/specs/ */
+.iphone18-pm {
+  display:block;position:relative;isolation:isolate;box-sizing:border-box;flex:none;
+  inline-size:min(72%,14rem);aspect-ratio:78 / 163.4;border-radius:16.7% / 8%;
+  background:linear-gradient(117deg,#f0f0f3,#81838e 12%,#2d3038 45%,#676b78 72%,#e6e7ec 100%);
+  box-shadow:inset 0 0 0 1px #ffffff70,0 .75rem 1.6rem #090a195c;
+  direction:ltr
+}
+.iphone18-display {
+  position:absolute;inset-inline:3.28%;inset-block-start:1.54%;display:flex;flex-direction:column;
+  justify-content:center;overflow:hidden;aspect-ratio:1320 / 2868;border-radius:14.35% / 6.61%;
+  background:linear-gradient(var(--iphone-bg-top,#f2f2fb) 0 50%,var(--iphone-bg-bottom,#fff) 50%);
+  box-shadow:0 0 0 clamp(1px,.13vw,2px) #101116
+}
+.iphone18-display::before {
+  content:"";position:absolute;z-index:1;inset-block-start:1.46%;inset-inline-start:39.25%;
+  inline-size:21.5%;aspect-ratio:2.59;border-radius:999px;
+  background:radial-gradient(circle at 82% 50%,#354161 0 5%,#191e31 6% 10%,transparent 11%),#08090c
+}
+.iphone18-buttons {
+  position:absolute;inset:-.1% -.65%;pointer-events:none
+}
+.iphone18-buttons::before,.iphone18-buttons::after {
+  content:"";position:absolute;inline-size:1.15%;block-size:3.2%;border-radius:999px;background:#858995
+}
+.iphone18-buttons::before {inset-inline-start:0;inset-block-start:16.8%;box-shadow:0 .145em #c3c5d0}
+.iphone18-buttons::after {inset-inline-end:0;inset-block-start:28.2%;block-size:9%;box-shadow:0 0 0 1px #252934}
+.site-phone {--iphone-bg-top:#252632;--iphone-bg-bottom:#252632}
+.site-phone:has(img[src$="-light.webp"]) {--iphone-bg-top:#f2f2fb;--iphone-bg-bottom:#fff}
+.iphone18-display img, .project-cover .iphone18-display img, .project-shot .iphone18-display img {
+  display:block;inline-size:100%;block-size:100%;max-block-size:none;object-fit:contain;border:0;border-radius:0;box-shadow:none
+}
+.site-phone .iphone18-display img {block-size:96%;margin-block-start:auto;object-fit:cover;object-position:top}
+.screen-carousel .project-shot-phone .iphone18-pm {inline-size:min(38%,10rem,40cqh)}
+.screen-carousel .project-shot-phone .project-shot-media {container-type:size;display:grid;place-items:center}
 .project-app-previews .project-shot-media img,.phone-stage-publisher img {display:block;inline-size:min(100%,19rem);block-size:auto;object-fit:contain;border-radius:.5rem}
 @media (min-width:641px) {
   [data-phone-gallery] .phone-track:has(> li:nth-child(3)) {--gallery-columns:2;--gallery-basis:calc((100% - var(--gallery-gap)) / 2)}
@@ -350,24 +383,11 @@ textarea{min-height:125px;resize:vertical}
 .mw-kicker {display:flex;justify-content:space-between;gap:.35rem;align-self:stretch;color:var(--mw-muted);font-weight:750;font-size:clamp(.67rem,1.5vw,.88rem);letter-spacing:.035em}
 .mw-panel h2 {color:inherit;align-self:stretch;text-align:start;font-size:clamp(.98rem,3.8vw,2.65rem);line-height:1.23;margin:.45em 0 .65em;min-block-size:2.5em;letter-spacing:-.03em}
 [lang="ar"] .mw-panel h2 {letter-spacing:0}
-.mw-device {
-  --mw-screen-top:#f1f1fa;--mw-screen-bottom:#fff;
-  display:block;box-sizing:border-box;position:relative;isolation:isolate;
-  inline-size:min(100%,15rem);padding:clamp(3px,.65vw,7px);border-radius:15% / 7%;
-  background:linear-gradient(145deg,#9d9da6,#37373f 14%,#17171d 52%,#484a52 88%,#90939d);
-  border:1px solid #9696a5;box-shadow:0 .9rem 1.8rem #1612214a
-}
-.mw-device::after {content:"";position:absolute;inset-block-start:25%;inset-inline-end:-2px;inline-size:2px;block-size:12%;border-radius:2px;background:#757581;z-index:-1}
-.mw-device.home {--mw-screen-top:#f5f7f9}
-.mw-device.checkout {--mw-screen-bottom:#0a0a0a}
-.mw-device.transfer {--mw-screen-bottom:#f5f7fb}
-.mw-display {
-  display:flex;box-sizing:border-box;position:relative;inline-size:100%;aspect-ratio:1320 / 2868;
-  align-items:center;overflow:hidden;border-radius:13% / 6%;container-type:inline-size;
-  background:linear-gradient(var(--mw-screen-top) 0 50%,var(--mw-screen-bottom) 50%);border:1px solid #101018
-}
-.mw-display::before {content:"";position:absolute;z-index:1;inset-block-start:1.1%;inset-inline-start:36%;inline-size:28%;block-size:1.55%;border-radius:999px;background:#09090c}
-.mw-cover .mw-display img,.mwslaty-gallery .mw-display img {display:block;flex:none;inline-size:100%;block-size:auto;aspect-ratio:760/1560;object-fit:contain;border:0;border-radius:0}
+.mw-device {inline-size:min(100%,15rem)}
+.mw-device.home {--iphone-bg-top:#f5f7f9}
+.mw-device.checkout {--iphone-bg-bottom:#0a0a0a}
+.mw-device.transfer {--iphone-bg-bottom:#f5f7fb}
+.mw-device .iphone18-display img {object-fit:contain}
 .mwslaty-gallery .mw-stage {display:grid;place-items:center;padding:clamp(.8rem,2vw,1.4rem);background:radial-gradient(ellipse at 50% 84%,color-mix(in srgb,#8d65bf 24%,transparent),transparent 72%),color-mix(in srgb,currentColor 5%,transparent)}
 .mwslaty-gallery .mw-device {inline-size:min(74%,14rem)}
 @media (max-width:380px) {
