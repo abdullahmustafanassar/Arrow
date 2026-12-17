@@ -1631,5 +1631,125 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  {
+    "id": "cache-website-assets-after-release",
+    "date": "2026-12-17",
+    "en": {
+      "title": "Keep your website fast without trapping visitors on an old release",
+      "category": "Web performance",
+      "summary": "Give changed files new URLs, keep public pages revalidatable, and test a real upgrade rather than only a fresh visit.",
+      "imageAlt": "Laptop showing code above a red backlit keyboard",
+      "sections": [
+        [
+          "Give changed files new names",
+          "If a deployment replaces the contents of app.js while keeping its URL, returning visitors can keep loading the old script. A file name built from the content, such as app.a1b2.js, gives the new version its own URL. When a public asset really will not change at its URL, a long freshness lifetime with immutable lets caches reuse it without unnecessary validation while it is fresh."
+        ],
+        [
+          "Treat the page differently from its assets",
+          "Public HTML is how visitors discover the new file names. If updates must appear promptly, have the browser revalidate that HTML before reusing it. The no-cache directive permits storage but requires successful validation before reuse; it is not the same as no-store. Do not copy a public asset policy onto signed-in pages, personalized responses, or private data. Review those separately."
+        ],
+        [
+          "Run an upgrade test before release",
+          "Open the previous version in an ordinary browser and leave it open. Deploy the new version to a test environment, then reload normally without clearing the cache. Confirm the HTML links to the new asset names and finish one important task. Keep old fingerprinted assets reachable during rollout and rollback so already-open tabs can still fetch what they reference."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "حافظ على سرعة موقعك دون أن يعلق الزوار على نسخة قديمة",
+      "category": "أداء المواقع",
+      "summary": "امنح الملفات التي تغيّرت عناوين جديدة، وأعد التحقق من حداثة الصفحات العامة، واختبر التحديث كما يراه الزائر العائد.",
+      "imageAlt": "حاسوب محمول يعرض شيفرة فوق لوحة مفاتيح بإضاءة حمراء",
+      "sections": [
+        [
+          "امنح الملفات التي تغيّرت أسماء جديدة",
+          "إذا استبدلت محتوى ملف app.js عند النشر وأبقيت عنوانه كما هو، فقد يواصل الزائر العائد تحميل النسخة السابقة. اسم مشتق من محتوى الملف، مثل app.a1b2.js، يمنح النسخة الجديدة عنوانًا مستقلًا. وعندما تضمن ثبات محتوى ملف عام على عنوانه، تسمح مدة صلاحية طويلة مع توجيه immutable بإعادة استخدامه دون إعادة تحقق غير ضرورية ما دام صالحًا."
+        ],
+        [
+          "عامل الصفحة بشكل مختلف عن ملفاتها",
+          "من خلال HTML يتعرّف المتصفح على أسماء الملفات الجديدة. إذا كان من المهم ظهور التحديث سريعًا، فاضبط المتصفح على إعادة التحقق من حداثة الصفحة العامة قبل استخدام نسختها المخزنة. يسمح توجيه no-cache بالتخزين لكنه يشترط نجاح التحقق قبل إعادة الاستخدام؛ وهذا يختلف عن no-store. لا تطبّق سياسة الملفات العامة على صفحات تسجيل الدخول أو الردود المخصصة أو البيانات الخاصة؛ راجعها كلًّا على حدة."
+        ],
+        [
+          "اختبر الانتقال قبل الإطلاق",
+          "افتح النسخة السابقة في متصفح عادي واتركها مفتوحة. انشر النسخة الجديدة في بيئة اختبار ثم أعد تحميل الصفحة بالطريقة المعتادة دون مسح ذاكرة التخزين المؤقت. تأكد من أن HTML يشير إلى أسماء الملفات الجديدة، وأتمّ إحدى المهام الأساسية للمستخدم. أبقِ الملفات القديمة ذات الأسماء المميّزة متاحة أثناء الإطلاق والتراجع حتى تتمكن علامات التبويب المفتوحة من تحميل الملفات التي ما زالت تشير إليها."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "IETF: HTTP Caching (RFC 9111)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+      },
+      {
+        "title": "IETF: HTTP Immutable Responses (RFC 8246)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8246.html"
+      }
+    ],
+    "photo": {
+      "author": "Danny Meneses",
+      "source": "https://www.pexels.com/photo/photo-of-turned-on-laptop-computer-943096/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  {
+    "id": "mobile-tap-target-audit",
+    "date": "2026-12-17",
+    "en": {
+      "title": "Can customers hit the right button on mobile?",
+      "category": "Mobile & accessibility",
+      "summary": "Audit the tappable area, not just the icon. Start where an accidental tap can lose work or send customers down the wrong path.",
+      "imageAlt": "Hands using a smartphone beside a laptop in a café",
+      "sections": [
+        [
+          "Measure the whole tappable area",
+          "A small icon can sit inside a larger button. Inspect the element that actually receives the tap, not the artwork inside it. WCAG 2.2’s Level AA target-size criterion generally calls for at least 24 by 24 CSS pixels, with exceptions including sufficient spacing and links embedded in running text. Treat that as a minimum, not the ideal size for a primary mobile action."
+        ],
+        [
+          "Start where a mistake costs something",
+          "Open the checkout, booking flow or mobile dashboard on a real phone. Try a crowded quantity control, a close button next to Save or a menu near an edge. Increase the hit area with padding on the actual control, leave room between neighboring targets, and check that their hit areas do not overlap. Keep a visible text label when an icon alone is ambiguous."
+        ],
+        [
+          "Repeat one task with each layout",
+          "Try the same task in both language directions, with text enlarged and on a narrow viewport. Ask a tester to complete the task one-handed without explaining where to tap. Watch for repeated taps, accidental activation and controls that become crowded when labels wrap. Fix the interaction and repeat the task; measuring target size alone does not validate the entire journey."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "هل يستطيع عملاؤك الضغط على الزر الصحيح على الهاتف؟",
+      "category": "الهاتف وإمكانية الوصول",
+      "summary": "افحص مساحة اللمس كاملة لا الأيقونة وحدها. ابدأ بالأماكن التي قد تؤدي فيها لمسة خاطئة إلى ضياع العمل أو الانتقال إلى خطوة غير مقصودة.",
+      "imageAlt": "يدان تستخدمان هاتفًا ذكيًا بجوار حاسوب محمول في مقهى",
+      "sections": [
+        [
+          "قِس مساحة اللمس كاملة",
+          "قد تُعرض أيقونة صغيرة داخل زر أكبر. افحص العنصر الذي يستقبل اللمسة فعليًا، لا الرسم الموجود بداخله. يتطلب معيار الحد الأدنى لمساحة الهدف في WCAG 2.2، من المستوى AA، عادةً مساحة لا تقل عن 24 × 24 بكسل CSS، مع استثناءات منها التباعد الكافي والروابط الواردة داخل النص. تعامل مع هذا الرقم كحد أدنى، لا كحجم مثالي لزر أساسي على الهاتف."
+        ],
+        [
+          "ابدأ بالأماكن التي تكلّف فيها اللمسة الخاطئة",
+          "افتح صفحة الدفع أو الحجز أو لوحة التحكم على هاتف حقيقي. جرّب أزرار تغيير الكمية المتقاربة، أو زر إغلاق بجوار «حفظ»، أو قائمة عند حافة الشاشة. وسّع مساحة اللمس بإضافة حشوة داخل الزر نفسه، واترك فراغًا بين الأزرار المتجاورة، وتأكد من عدم تداخل المساحات التي تستقبل اللمس. أضف تسمية مرئية إذا لم تكن الأيقونة واضحة بمفردها."
+        ],
+        [
+          "أعد تنفيذ المهمة في كل تخطيط",
+          "جرّب المهمة نفسها في الواجهات من اليمين إلى اليسار ومن اليسار إلى اليمين، ثم مع تكبير النص وعلى شاشة ضيقة. اطلب من شخص إتمام المهمة بيد واحدة دون أن تشرح أين يضغط. لاحظ اللمسات المتكررة والإجراءات غير المقصودة وتقارب الأزرار عند التفاف تسمياتها. أصلح التفاعل وأعد الاختبار؛ قياس مساحة اللمس وحده لا يكفي للتحقق من المسار كله."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "W3C: Understanding target size (minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+      },
+      {
+        "title": "W3C: Web Content Accessibility Guidelines 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum"
+      }
+    ],
+    "photo": {
+      "author": "Airam Dato-on",
+      "source": "https://www.pexels.com/photo/hands-holding-and-using-smartphone-20044369/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 ]
