@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {workflowKinds} from './src/gallery-workflows.mjs';
 import {news, newsRows, newsById, dateLabel} from './src/tech-news.mjs';
 import {alternateLinks, arabicPage, arabicPath, languageSwitch} from './src/localize.mjs';
 import {circuitField, heroEmblem, symbol, themeSwitch} from './src/appearance.mjs';
@@ -7,6 +8,7 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const {services,posts}=read('src/content.json'), projects=read('src/cases.json');
 const mobileScreens=read('src/mobile-screens.json');
 const screenshotThemes=read('src/screenshot-themes.json');
+const workflowScreens=read('src/gallery-workflows.json');
 const renderTime='December 2026';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const publicOrigin='https://arrowsolutions-eg.com';
@@ -126,21 +128,39 @@ page('/','Arrow Solutions | Digital Products, Business Systems & Marketing','Arr
 page('/work/','Selected Work | Arrow Solutions','Explore product plans and case studies from Arrow Solutions.',
  intro('Portfolio','See the work.','Browse our products and project case studies across business software, healthcare, commerce, hospitality, law and architecture.')+
  '<section class="block"><div class="wrap"><div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>'+Array.from(new Set(groups)).map(x=>'<button type="button" class="filter" data-filter="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div><p id="filter-status" class="filter-status" role="status">'+esc(projects.length)+' projects shown</p><!--project-carousel--></div></section>'+closer());
-const galleryControls=(id,count,mobile=true)=>{
- const previous=mobile?'Previous mobile screen':'Previous gallery screen';
- const next=mobile?'Next mobile screen':'Next gallery screen';
+const galleryControls=(id,count,mobile=true,feature=false)=>{
+ const previous=feature?'Previous feature screen':mobile?'Previous mobile screen':'Previous gallery screen';
+ const next=feature?'Next feature screen':mobile?'Next mobile screen':'Next gallery screen';
  return '<div class="phone-controls" hidden><button type="button" data-step="-1" aria-controls="'+id+'" aria-label="'+previous+'"><span aria-hidden="true">‹</span></button><output aria-live="polite" aria-atomic="true" dir="ltr">1 / '+count+'</output><button type="button" data-step="1" aria-controls="'+id+'" aria-label="'+next+'"><span aria-hidden="true">›</span></button></div>';
+};
+const workflowScript='<script src="/assets/portfolio-phones.js" defer></script>';
+const featureGallery=(project,lang='en')=>{
+ const ar=lang==='ar';
+ const rows=workflowScreens[project.slug];
+ if(!Array.isArray(rows)||rows.length<2)throw new Error('Missing feature screens: '+project.slug);
+ const text=ar
+  ? {heading:project.planned?'شاشات الوحدات المخطط لها':'جولة في الوظائف الأساسية',badge:project.planned?'تصوّر مستقبلي':'رسم توضيحي',caption:project.planned?'تصاميم توضيحية للوحدات المخطط لها، وليست لقطات من منتج متاح للاستخدام.':'توضح هذه التصاميم الوظائف الأساسية والسيناريوهات النموذجية، وليست لقطات فعلية أو إثباتًا لتوفر الوظائف.'}
+  : {heading:project.planned?'Planned module screens':'Core feature walkthrough',badge:project.planned?'Planned concept':'Illustrated example',caption:project.planned?'Concept designs for the planned modules, not screenshots from an available product.':'Illustrations of the main features and example workflows, not live screenshots or proof of availability.'};
+ const slides=rows.map(([kind,titleEn,titleAr,bodyEn,bodyAr,labelsEn,labelsAr],index)=>{
+  if(!Object.hasOwn(workflowKinds,kind))throw new Error('Invalid feature kind: '+project.slug+'/'+kind);
+  const title=ar?titleAr:titleEn, body=ar?bodyAr:bodyEn, labels=ar?labelsAr:labelsEn;
+  if(!title||!body||!Array.isArray(labels)||labels.length!==3)throw new Error('Invalid feature screen: '+project.slug+'/'+index);
+  const marker=index=>'<span class="feature-ui-marker" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span>';
+  const content='<ul class="feature-ui-content">'+labels.map((item,j)=>'<li>'+marker(j)+'<span>'+esc(item)+'</span><i aria-hidden="true"></i></li>').join('')+'</ul>';
+  return '<li class="feature-slide"><article class="feature-tile"><div class="feature-ui feature-ui-'+kind+'"><div class="feature-ui-bar"><span><i aria-hidden="true"></i><bdi>'+esc(project.name)+'</bdi></span><span class="feature-ui-badge">'+esc(text.badge)+'</span></div><div class="feature-ui-body"><p class="feature-ui-tab">'+esc(workflowKinds[kind][ar?1:0])+'</p><h3>'+esc(title)+'</h3>'+content+'</div></div><div class="feature-caption"><span aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span><p>'+esc(body)+'</p></div></article></li>';
+ }).join('');
+ return '<section class="block feature-walkthrough" aria-labelledby="project-features"><div class="wrap" data-feature-gallery><h2 class="section-title" id="project-features">'+esc(text.heading)+'</h2><p class="subtitle">'+esc(text.caption)+'</p>'+galleryControls('project-feature-track',rows.length,false,true)+'<ol id="project-feature-track" class="phone-track" tabindex="0" aria-labelledby="project-features">'+slides+'</ol></div></section>';
 };
 for(const [i,p] of projects.entries()){
  const next=projects[(i+1)%projects.length];
  const nextSection='<section class="block"><div class="wrap headrow"><div>'+label('Next project')+'<h2>'+esc(next.name)+'</h2></div>'+btn(projectPath(next),'View project')+'</div></section>';
+ const featureEnd=(lang,needsScript=false)=>featureGallery(p,lang)+nextSection+(needsScript?workflowScript:'');
  if(p.planned){
   if(!fs.existsSync('dist/assets/'+p.cover))throw new Error('Missing concept cover for '+p.slug);
-  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,
-   intro('In development',p.name,p.summary,{back:['/work/','All work']})+
+  const conceptBase=intro('In development',p.name,p.summary,{back:['/work/','All work']})+
    '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
-   '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Status</b><span>In development</span></li></ul></div><div><h2>Planned workflows</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">These workflows are planned and are not yet available to customers.</div></div></div></section>'+
-   nextSection);
+   '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Status</b><span>In development</span></li></ul></div><div><h2>Planned workflows</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">These workflows are planned and are not yet available to customers.</div></div></div></section>';
+  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,conceptBase+featureEnd('en',true),p.cover,conceptBase+featureEnd('ar',true));
   continue;
  }
 
@@ -171,7 +191,7 @@ for(const [i,p] of projects.entries()){
     '<h2 id="project-gallery" class="section-title">'+(lang==='ar'?'Arabic app screens':'English app screens')+'</h2><p class="subtitle">App screenshots shown in iPhone 18 Pro Max mockups. Open any screenshot to see the original image at full size.</p>'+
     galleryControls('project-phone-track',frames.length)+
     '<ul id="project-phone-track" class="phone-track" tabindex="0" aria-labelledby="project-gallery">'+slides+'</ul><p>Account details are masked in screenshots.</p></div></section><script src="/assets/portfolio-phones.js" defer></script>'+
-    nextSection;
+    featureEnd(lang);
   };
   page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,appPage('en'),p.cover,appPage('ar'),p.coverAr);
   continue;
@@ -201,12 +221,11 @@ for(const [i,p] of projects.entries()){
  }):gallery;
  const screenCarousel='<div class="screen-carousel" data-screen-gallery>'+galleryControls('project-screen-track',publishedGallery.length,false)+'<ul id="project-screen-track" class="phone-track project-gallery'+(publisherApp?' project-app-previews':'')+'" tabindex="0" aria-labelledby="project-gallery">'+publishedGallery.map(screen=>'<li class="gallery-slide">'+screen+'</li>').join('')+'</ul></div>';
  const credit=p.slug==='unicare'?'This portfolio entry shows the public UniCare prototype and its sample workflows.':p.slug.startsWith('arrow-')?'Public product site and interface previews.':['toptrade','sarana-diamonds','evergreen','little-ocean','el-halaby-lawyers'].includes(p.slug)?'The live site credits Arrow Solutions.':'This case study describes the public site as supplied; delivery scope is not independently verified.';
- page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,
- intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
+ const detailBase=intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
  '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
  '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>'+(publisherApp?'Google Play listing':'Website')+'</b><a class="linkline" href="'+esc(p.url)+'">'+(publisherApp?'View on Google Play':esc(new URL(p.url).hostname))+'</a></li><li><b>Format</b><span>'+esc(p.type)+'</span></li></ul></div><div><h2>'+(publisherApp?'What the app does':'What the site does')+'</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">'+(publisherApp?'Features are listed by the publisher. The images are publisher-provided Google Play previews.':esc(credit)+' Screenshots document the public interface, not back-office features or project results.')+'</div></div></div></section>'+
- '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap">'+label('Project gallery')+'<h2 id="project-gallery" class="section-title">'+(publisherApp?'Android app screens':'See how each interface works.')+'</h2><p class="subtitle">'+(publisherApp?esc('Open a publisher preview at full size, or visit the app’s Google Play listing.'):'Open an image to view it at full size, or follow the source link to see the live page.')+'</p>'+screenCarousel+(publisherApp?'<script src="/assets/portfolio-phones.js" defer></script>':phoneGallery)+'</div></section>'+
- nextSection,p.cover);
+ '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap">'+label('Project gallery')+'<h2 id="project-gallery" class="section-title">'+(publisherApp?'Android app screens':'See how each interface works.')+'</h2><p class="subtitle">'+(publisherApp?esc('Open a publisher preview at full size, or visit the app’s Google Play listing.'):'Open an image to view it at full size, or follow the source link to see the live page.')+'</p>'+screenCarousel+(publisherApp?'<script src="/assets/portfolio-phones.js" defer></script>':phoneGallery)+'</div></section>';
+ page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,detailBase+featureEnd('en'),p.cover,detailBase+featureEnd('ar'));
 }
 page('/services/','Services | Arrow Solutions','Web and mobile development, digital marketing, CRM systems, HR portals and project management.',
  intro('Capabilities','What we do.','Six ways to improve the experience your customers see and the systems your teams rely on.')+

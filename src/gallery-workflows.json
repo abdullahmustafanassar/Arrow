@@ -1,0 +1,2123 @@
+{
+  "mwslaty": [
+    [
+      "cards",
+      "Wallet overview",
+      "نظرة على المحفظة",
+      "See the balance, wallet shortcuts and recent activity in one view.",
+      "عرض الرصيد واختصارات المحفظة وآخر النشاط في شاشة واحدة.",
+      [
+        "Wallet balance",
+        "Quick actions",
+        "Recent activity"
+      ],
+      [
+        "الرصيد",
+        "الاختصارات",
+        "النشاط الأخير"
+      ]
+    ],
+    [
+      "form",
+      "Wallet top-up",
+      "شحن المحفظة",
+      "Review the amount and payment method before submitting a top-up.",
+      "مراجعة المبلغ وطريقة الدفع قبل إرسال طلب الشحن.",
+      [
+        "Top-up amount",
+        "Payment method",
+        "Order total"
+      ],
+      [
+        "مبلغ الشحن",
+        "طريقة الدفع",
+        "إجمالي الطلب"
+      ]
+    ],
+    [
+      "table",
+      "Transaction history",
+      "سجل المعاملات",
+      "Distinguish the wallet’s top-ups and transfers in chronological order.",
+      "تمييز عمليات الشحن والتحويل في سجل المحفظة بحسب التاريخ.",
+      [
+        "Top-ups",
+        "Transfers",
+        "Transaction date"
+      ],
+      [
+        "الشحن",
+        "التحويلات",
+        "تاريخ المعاملة"
+      ]
+    ],
+    [
+      "flow",
+      "QR fare payment",
+      "دفع الأجرة برمز QR",
+      "See where riders can choose to scan the vehicle’s QR code.",
+      "عرض خيار مسح رمز QR الخاص بالمركبة لدفع الأجرة.",
+      [
+        "Pay",
+        "Scan QR code",
+        "Vehicle code"
+      ],
+      [
+        "الدفع",
+        "مسح رمز QR",
+        "رمز المركبة"
+      ]
+    ],
+    [
+      "form",
+      "Manual fare payment",
+      "دفع الأجرة يدويًا",
+      "Enter a phone number and amount instead of scanning a code.",
+      "إدخال رقم هاتف ومبلغ بدلًا من مسح الرمز.",
+      [
+        "Manual payment",
+        "Phone number",
+        "Amount"
+      ],
+      [
+        "الدفع اليدوي",
+        "رقم الهاتف",
+        "المبلغ"
+      ]
+    ],
+    [
+      "form",
+      "Balance transfers",
+      "تحويل الرصيد",
+      "The transfer screen takes a recipient’s phone number and a value in EGP.",
+      "تعرض شاشة التحويل حقلي رقم هاتف المستلم والمبلغ بالجنيه المصري.",
+      [
+        "Recipient number",
+        "Amount in EGP",
+        "Transfer"
+      ],
+      [
+        "رقم المستلم",
+        "المبلغ بالجنيه",
+        "تحويل"
+      ]
+    ],
+    [
+      "cards",
+      "Rewards & redemption",
+      "المكافآت والاستبدال",
+      "See earned points, trip milestones and the option to redeem a balance.",
+      "عرض النقاط المكتسبة ومراحل الرحلات وخيار استبدال الرصيد.",
+      [
+        "Points",
+        "Trip milestone",
+        "Redeem"
+      ],
+      [
+        "النقاط",
+        "عدد الرحلات",
+        "استبدال"
+      ]
+    ],
+    [
+      "cards",
+      "Profile, alerts & language",
+      "الملف والإشعارات واللغة",
+      "Find account and support settings, including Arabic’s right-to-left layout.",
+      "عرض إعدادات الحساب والدعم واللغة العربية بتخطيط من اليمين إلى اليسار.",
+      [
+        "Profile",
+        "Notifications",
+        "Language & help"
+      ],
+      [
+        "الملف الشخصي",
+        "الإشعارات",
+        "اللغة والمساعدة"
+      ]
+    ]
+  ],
+  "tiraz": [
+    [
+      "cards",
+      "Image-led studio introduction",
+      "واجهة الاستوديو بالصور",
+      "The opening puts architectural work and the studio identity first.",
+      "تقدم الواجهة أعمال العمارة وهوية الاستوديو من خلال الصور.",
+      [
+        "Studio",
+        "Featured work",
+        "Portfolio"
+      ],
+      [
+        "الاستوديو",
+        "أعمال مختارة",
+        "معرض الأعمال"
+      ]
+    ],
+    [
+      "board",
+      "Project portfolio",
+      "معرض المشاريع",
+      "Browse featured work and the dedicated portfolio from the main navigation.",
+      "استعراض الأعمال المختارة وصفحة المعرض من قائمة التنقل.",
+      [
+        "Featured work",
+        "Projects",
+        "Portfolio navigation"
+      ],
+      [
+        "أعمال مختارة",
+        "المشاريع",
+        "تنقل المعرض"
+      ]
+    ],
+    [
+      "cards",
+      "English and Arabic navigation",
+      "التنقل بالإنجليزية والعربية",
+      "The language links provide entry points for English and Arabic readers.",
+      "تتيح روابط اللغة الوصول إلى الصفحات بالإنجليزية والعربية.",
+      [
+        "English",
+        "Arabic",
+        "Main menu"
+      ],
+      [
+        "الإنجليزية",
+        "العربية",
+        "القائمة الرئيسية"
+      ]
+    ],
+    [
+      "flow",
+      "Studio contact",
+      "التواصل مع الاستوديو",
+      "The studio’s contact and social links help visitors find the right channel.",
+      "تساعد صفحة التواصل وروابط التواصل الاجتماعي في الوصول إلى القناة المناسبة.",
+      [
+        "Studio contact",
+        "Social profiles",
+        "Enquiries"
+      ],
+      [
+        "التواصل مع الاستوديو",
+        "الشبكات الاجتماعية",
+        "الاستفسارات"
+      ]
+    ]
+  ],
+  "sarana-diamonds": [
+    [
+      "board",
+      "Collections & categories",
+      "المجموعات والفئات",
+      "Shoppers can start from a collection or browse by jewellery category.",
+      "يمكن للزائر بدء التصفح من مجموعة أو من إحدى فئات المجوهرات.",
+      [
+        "Collections",
+        "Jewellery categories",
+        "Catalogue"
+      ],
+      [
+        "المجموعات",
+        "فئات المجوهرات",
+        "الكتالوج"
+      ]
+    ],
+    [
+      "cards",
+      "Product photography & details",
+      "صور المنتجات وتفاصيلها",
+      "Photography and product links take visitors from the catalogue to individual pieces.",
+      "تنقل الصور وروابط المنتجات الزائر من الكتالوج إلى صفحات القطع الفردية.",
+      [
+        "Product image",
+        "Product page",
+        "Catalogue"
+      ],
+      [
+        "صورة المنتج",
+        "صفحة المنتج",
+        "الكتالوج"
+      ]
+    ],
+    [
+      "flow",
+      "Wishlist & cart",
+      "المفضلة وسلة التسوق",
+      "The storefront displays wishlist and cart controls for selected pieces.",
+      "يعرض المتجر أدوات المفضلة والسلة للقطع المختارة.",
+      [
+        "Selected pieces",
+        "Wishlist",
+        "Cart"
+      ],
+      [
+        "القطع المختارة",
+        "المفضلة",
+        "السلة"
+      ]
+    ],
+    [
+      "cards",
+      "Account, support & policies",
+      "الحساب والدعم والسياسات",
+      "Find customer account access, help and policy pages from the storefront.",
+      "العثور على الحساب ومركز المساعدة وصفحات السياسات من المتجر.",
+      [
+        "Customer account",
+        "Help centre",
+        "Policies"
+      ],
+      [
+        "حساب العميل",
+        "مركز المساعدة",
+        "السياسات"
+      ]
+    ]
+  ],
+  "evergreen": [
+    [
+      "board",
+      "Portfolio categories",
+      "فئات الأعمال",
+      "The portfolio distinguishes sports facilities from general contracting work.",
+      "يميز المعرض بين مشروعات المنشآت الرياضية وأعمال المقاولات العامة.",
+      [
+        "Sports facilities",
+        "Contracting",
+        "Projects"
+      ],
+      [
+        "المنشآت الرياضية",
+        "المقاولات",
+        "المشاريع"
+      ]
+    ],
+    [
+      "cards",
+      "Featured projects",
+      "المشاريع المميزة",
+      "Dedicated project links lead from featured entries to their details.",
+      "تقود روابط المشاريع المميزة إلى صفحات تفاصيلها.",
+      [
+        "Featured projects",
+        "Project listing",
+        "Details"
+      ],
+      [
+        "المشاريع المميزة",
+        "قائمة المشاريع",
+        "التفاصيل"
+      ]
+    ],
+    [
+      "cards",
+      "Bilingual navigation",
+      "التنقل بلغتين",
+      "English and Arabic navigation links give visitors a choice of language.",
+      "تتيح روابط التنقل بالإنجليزية والعربية اختيار اللغة المناسبة.",
+      [
+        "English",
+        "Arabic",
+        "Navigation"
+      ],
+      [
+        "الإنجليزية",
+        "العربية",
+        "التنقل"
+      ]
+    ],
+    [
+      "flow",
+      "Company guide & enquiries",
+      "دليل الشركة والاستفسارات",
+      "Visitors can find company news, the guide and the enquiry route.",
+      "يمكن للزائر العثور على أخبار الشركة والدليل وطريقة إرسال استفسار.",
+      [
+        "News",
+        "Company guide",
+        "Enquiries"
+      ],
+      [
+        "الأخبار",
+        "دليل الشركة",
+        "الاستفسارات"
+      ]
+    ]
+  ],
+  "toptrade": [
+    [
+      "board",
+      "Equipment catalogue",
+      "كتالوج المعدات",
+      "Customers can browse products by category before opening a listing.",
+      "يمكن للعملاء تصفح فئات المنتجات قبل فتح صفحة المنتج.",
+      [
+        "Categories",
+        "Equipment",
+        "Product listing"
+      ],
+      [
+        "الفئات",
+        "المعدات",
+        "صفحة المنتج"
+      ]
+    ],
+    [
+      "cards",
+      "Featured equipment",
+      "المعدات المميزة",
+      "The home page showcases a featured selection from the catalogue.",
+      "تعرض الصفحة الرئيسية مجموعة مختارة من الكتالوج.",
+      [
+        "Featured products",
+        "Catalogue",
+        "Product details"
+      ],
+      [
+        "المنتجات المميزة",
+        "الكتالوج",
+        "تفاصيل المنتج"
+      ]
+    ],
+    [
+      "cards",
+      "Supplier & after-sales",
+      "المورّد وخدمات ما بعد البيع",
+      "Company and after-sales information is available alongside the catalogue.",
+      "تتوفر معلومات الشركة وخدمات ما بعد البيع إلى جانب الكتالوج.",
+      [
+        "Supplier profile",
+        "After-sales",
+        "Equipment guide"
+      ],
+      [
+        "نبذة عن المورّد",
+        "ما بعد البيع",
+        "دليل المعدات"
+      ]
+    ],
+    [
+      "flow",
+      "Direct contact",
+      "التواصل المباشر",
+      "Phone, email and contact routes help customers make an enquiry.",
+      "تساعد قنوات الهاتف والبريد وصفحة التواصل على إرسال استفسار.",
+      [
+        "Phone",
+        "Email",
+        "Contact"
+      ],
+      [
+        "الهاتف",
+        "البريد الإلكتروني",
+        "التواصل"
+      ]
+    ]
+  ],
+  "little-ocean": [
+    [
+      "table",
+      "Food & drink menu",
+      "قائمة الأطعمة والمشروبات",
+      "Diners can browse menu categories and see listed prices.",
+      "يمكن للزائر تصفح فئات القائمة والاطلاع على الأسعار المعروضة.",
+      [
+        "Food",
+        "Drinks",
+        "Listed prices"
+      ],
+      [
+        "الأطعمة",
+        "المشروبات",
+        "الأسعار المعروضة"
+      ]
+    ],
+    [
+      "cards",
+      "Photography gallery",
+      "معرض الصور",
+      "The gallery gives diners a visual preview of the restaurant.",
+      "يقدّم معرض الصور للزائر لمحة بصرية عن المطعم.",
+      [
+        "Photography",
+        "Gallery",
+        "Restaurant"
+      ],
+      [
+        "الصور",
+        "المعرض",
+        "المطعم"
+      ]
+    ],
+    [
+      "form",
+      "Reservation enquiries",
+      "استفسارات الحجز",
+      "Reservation links direct diners to enquiry and contact options, not a confirmed booking.",
+      "تقود روابط الحجز إلى خيارات الاستفسار والتواصل، ولا تعني تأكيد الحجز.",
+      [
+        "Reservation enquiry",
+        "Contact",
+        "Send inquiry"
+      ],
+      [
+        "استفسار الحجز",
+        "التواصل",
+        "إرسال استفسار"
+      ]
+    ],
+    [
+      "cards",
+      "Location & map",
+      "الموقع والخريطة",
+      "The location details and embedded map help diners find the restaurant.",
+      "تساعد بيانات الموقع والخريطة المضمنة في الوصول إلى المطعم.",
+      [
+        "Location",
+        "Map",
+        "Phone"
+      ],
+      [
+        "الموقع",
+        "الخريطة",
+        "الهاتف"
+      ]
+    ]
+  ],
+  "el-halaby-lawyers": [
+    [
+      "cards",
+      "Practice areas",
+      "مجالات الممارسة",
+      "Practice-area navigation introduces the firm’s public service summaries.",
+      "يعرض التنقل بين مجالات الممارسة ملخصات الخدمات العامة للمكتب.",
+      [
+        "Practice areas",
+        "Service summaries",
+        "Navigation"
+      ],
+      [
+        "مجالات الممارسة",
+        "ملخصات الخدمات",
+        "التنقل"
+      ]
+    ],
+    [
+      "board",
+      "Attorney directory",
+      "دليل المحامين",
+      "The directory brings the public attorney profiles together in one place.",
+      "يجمع الدليل الصفحات التعريفية العامة للمحامين في مكان واحد.",
+      [
+        "Attorneys",
+        "Team directory",
+        "Public profiles"
+      ],
+      [
+        "المحامون",
+        "دليل الفريق",
+        "الملفات العامة"
+      ]
+    ],
+    [
+      "cards",
+      "Firm profile & careers",
+      "نبذة عن المكتب والوظائف",
+      "Find the firm’s introduction and careers entry point.",
+      "عرض نبذة المكتب ورابط الوصول إلى قسم الوظائف.",
+      [
+        "Firm background",
+        "Careers",
+        "About"
+      ],
+      [
+        "نبذة المكتب",
+        "الوظائف",
+        "من نحن"
+      ]
+    ],
+    [
+      "form",
+      "Enquiry & location",
+      "الاستفسار والموقع",
+      "The public enquiry form, phone, email and location offer several ways to make contact.",
+      "يتيح نموذج الاستفسار والهاتف والبريد وبيانات الموقع عدة طرق للتواصل.",
+      [
+        "Enquiry form",
+        "Phone & email",
+        "Location"
+      ],
+      [
+        "نموذج الاستفسار",
+        "الهاتف والبريد",
+        "الموقع"
+      ]
+    ]
+  ],
+  "arrow-erp": [
+    [
+      "table",
+      "Finance & accounting",
+      "المالية والمحاسبة",
+      "Review a journal, trial balance and period close.",
+      "مراجعة القيود وميزان المراجعة والإقفال الدوري.",
+      [
+        "Journal entries",
+        "Trial balance",
+        "Period close"
+      ],
+      [
+        "القيود اليومية",
+        "ميزان المراجعة",
+        "إقفال الفترة"
+      ]
+    ],
+    [
+      "cards",
+      "Human capital management",
+      "إدارة رأس المال البشري",
+      "Connect employee records, attendance, payroll and staffing workflows.",
+      "ربط سجلات الموظفين والحضور والرواتب وطلبات التوظيف.",
+      [
+        "Employees",
+        "Attendance & leave",
+        "Payroll inputs"
+      ],
+      [
+        "الموظفون",
+        "الحضور والإجازات",
+        "مدخلات الرواتب"
+      ]
+    ],
+    [
+      "flow",
+      "Procurement & sourcing",
+      "المشتريات والتوريد",
+      "Follow a requisition through quotations, approved orders and three-way matching.",
+      "متابعة الطلب من عروض الموردين إلى الموافقة والمطابقة الثلاثية.",
+      [
+        "Supplier quotes",
+        "Purchase order",
+        "Three-way match"
+      ],
+      [
+        "عروض الموردين",
+        "أمر الشراء",
+        "المطابقة الثلاثية"
+      ]
+    ],
+    [
+      "table",
+      "Supply chain & warehouse",
+      "سلسلة الإمداد والمستودعات",
+      "Review stock by location, transfers, valuation and replenishment.",
+      "مراجعة المخزون حسب الموقع والتحويلات والتقييم وإعادة التوريد.",
+      [
+        "Warehouse stock",
+        "Transfers",
+        "Reorder rules"
+      ],
+      [
+        "مخزون المستودعات",
+        "التحويلات",
+        "قواعد إعادة الطلب"
+      ]
+    ],
+    [
+      "board",
+      "Manufacturing & quality",
+      "التصنيع والجودة",
+      "Connect material planning and bills of materials to work orders and quality checks.",
+      "ربط تخطيط المواد وقوائم المكونات بأوامر الإنتاج وفحوصات الجودة.",
+      [
+        "Materials & BOM",
+        "Work orders",
+        "Quality checks"
+      ],
+      [
+        "المواد والمكونات",
+        "أوامر الإنتاج",
+        "فحوصات الجودة"
+      ]
+    ],
+    [
+      "flow",
+      "Sales & distribution",
+      "المبيعات والتوزيع",
+      "Follow an order through pricing, credit review, allocation, dispatch and billing.",
+      "متابعة الطلب عبر التسعير ومراجعة الائتمان وتخصيص المخزون والشحن والفوترة.",
+      [
+        "Sales order",
+        "Credit check",
+        "Delivery & invoice"
+      ],
+      [
+        "أمر البيع",
+        "مراجعة الائتمان",
+        "التسليم والفاتورة"
+      ]
+    ],
+    [
+      "board",
+      "Customer relationships",
+      "إدارة علاقات العملاء",
+      "See how customer records, sales opportunities and support link to orders.",
+      "توضيح ارتباط سجلات العملاء والفرص وطلبات الدعم بالأوامر.",
+      [
+        "Accounts",
+        "Opportunities",
+        "Linked cases"
+      ],
+      [
+        "حسابات العملاء",
+        "فرص البيع",
+        "طلبات الدعم المرتبطة"
+      ]
+    ],
+    [
+      "chart",
+      "Projects & analytics",
+      "المشاريع والتحليلات",
+      "Compare milestones, time and expenses, margins and operating performance.",
+      "مقارنة مراحل المشاريع والوقت والمصروفات وهوامش الربح والأداء التشغيلي.",
+      [
+        "Milestones",
+        "Time & cost",
+        "Operating KPIs"
+      ],
+      [
+        "المراحل الرئيسية",
+        "الوقت والتكلفة",
+        "مؤشرات التشغيل"
+      ]
+    ]
+  ],
+  "arrow-finance": [
+    [
+      "table",
+      "General ledger",
+      "دفتر الأستاذ العام",
+      "Review double-entry journals against a chart of accounts and open periods.",
+      "مراجعة قيود القيد المزدوج وفق دليل الحسابات والفترات المفتوحة.",
+      [
+        "Chart of accounts",
+        "Debit and credit",
+        "Fiscal periods"
+      ],
+      [
+        "دليل الحسابات",
+        "المدين والدائن",
+        "الفترات المالية"
+      ]
+    ],
+    [
+      "flow",
+      "Accounts payable",
+      "الحسابات الدائنة",
+      "Follow vendor bills from approval through payment runs and credits.",
+      "متابعة فواتير الموردين من الاعتماد إلى دفعات السداد والإشعارات الدائنة.",
+      [
+        "Supplier bills",
+        "Approvals",
+        "Payment runs"
+      ],
+      [
+        "فواتير الموردين",
+        "الاعتمادات",
+        "دفعات السداد"
+      ]
+    ],
+    [
+      "table",
+      "Accounts receivable",
+      "الحسابات المدينة",
+      "Review customer invoices, collections, credit limits and receipt matching.",
+      "مراجعة فواتير العملاء والتحصيل وحدود الائتمان ومطابقة المقبوضات.",
+      [
+        "Customer invoices",
+        "Cash application",
+        "Aging report"
+      ],
+      [
+        "فواتير العملاء",
+        "تسوية المقبوضات",
+        "أعمار الديون"
+      ]
+    ],
+    [
+      "table",
+      "Cash & bank",
+      "النقدية والبنوك",
+      "Compare bank statements, book entries and unreconciled items.",
+      "مقارنة كشوف البنوك بقيود الدفتر والبنود غير المسوّاة.",
+      [
+        "Bank statement",
+        "Ledger entries",
+        "Reconciliation"
+      ],
+      [
+        "كشف البنك",
+        "قيود الدفتر",
+        "التسوية البنكية"
+      ]
+    ],
+    [
+      "table",
+      "Fixed assets",
+      "الأصول الثابتة",
+      "Track acquisition, depreciation, revaluation and disposal.",
+      "متابعة اقتناء الأصول وإهلاكها وإعادة تقييمها واستبعادها.",
+      [
+        "Asset register",
+        "Depreciation",
+        "Disposals"
+      ],
+      [
+        "سجل الأصول",
+        "الإهلاك",
+        "الاستبعادات"
+      ]
+    ],
+    [
+      "chart",
+      "Cost controlling",
+      "الرقابة على التكاليف",
+      "Review cost centers, product costing and internal allocations.",
+      "مراجعة مراكز التكلفة وتكلفة المنتجات والتوزيعات الداخلية.",
+      [
+        "Cost centers",
+        "Product costing",
+        "Allocations"
+      ],
+      [
+        "مراكز التكلفة",
+        "تكلفة المنتجات",
+        "التوزيعات"
+      ]
+    ],
+    [
+      "chart",
+      "Budgeting & FP&A",
+      "الموازنات والتخطيط المالي",
+      "Compare budget versus actuals and model forecasts and spending controls.",
+      "مقارنة الموازنة بالنتائج الفعلية وإعداد التوقعات وضوابط الإنفاق.",
+      [
+        "Budget",
+        "Actuals",
+        "Forecasts"
+      ],
+      [
+        "الموازنة",
+        "الفعلي",
+        "التوقعات"
+      ]
+    ],
+    [
+      "table",
+      "Tax & compliance review",
+      "مراجعة الضرائب والامتثال",
+      "Organize sample VAT codes, filing checklists and audit records.",
+      "تنظيم رموز ضريبة القيمة المضافة وقوائم الإقرارات وسجلات التدقيق على سبيل المثال.",
+      [
+        "Tax codes",
+        "Filing review",
+        "Audit trail"
+      ],
+      [
+        "الرموز الضريبية",
+        "مراجعة الإقرارات",
+        "سجل التدقيق"
+      ]
+    ],
+    [
+      "flow",
+      "Expense management",
+      "إدارة المصروفات",
+      "Follow an expense claim through receipts, approval and reimbursement review.",
+      "متابعة طلب المصروف من الإيصال إلى الموافقة ومراجعة التعويض.",
+      [
+        "Expense claim",
+        "Receipt",
+        "Approval"
+      ],
+      [
+        "طلب المصروف",
+        "الإيصال",
+        "الموافقة"
+      ]
+    ],
+    [
+      "chart",
+      "Treasury & consolidation",
+      "الخزانة والتوحيد المالي",
+      "Review liquidity, FX exposure, intercompany eliminations and group reporting.",
+      "مراجعة السيولة والعملات والتسويات بين الشركات وتقارير المجموعة.",
+      [
+        "Cash position",
+        "FX exposure",
+        "Consolidation"
+      ],
+      [
+        "المركز النقدي",
+        "التعرض للعملات",
+        "التوحيد المالي"
+      ]
+    ],
+    [
+      "flow",
+      "Operational posting integrations",
+      "تكاملات الترحيل المحاسبي",
+      "Trace procurement, sales, stock, payroll or project transactions to a posting review.",
+      "تتبّع معاملات المشتريات والمبيعات والمخزون والرواتب والمشاريع إلى مراجعة الترحيل.",
+      [
+        "Source transaction",
+        "Account mapping",
+        "Posting review"
+      ],
+      [
+        "معاملة المصدر",
+        "ربط الحسابات",
+        "مراجعة الترحيل"
+      ]
+    ],
+    [
+      "chart",
+      "Financial statements",
+      "القوائم المالية",
+      "Review how the close feeds the balance sheet, income statement and cash flow.",
+      "توضيح أثر الإقفال على الميزانية وقائمة الدخل والتدفقات النقدية.",
+      [
+        "Balance sheet",
+        "Income statement",
+        "Cash flow"
+      ],
+      [
+        "الميزانية العمومية",
+        "قائمة الدخل",
+        "التدفقات النقدية"
+      ]
+    ]
+  ],
+  "arrow-ems": [
+    [
+      "calendar",
+      "Event & program",
+      "الفعالية والبرنامج",
+      "Plan sessions, speakers, tracks, rooms and approvals.",
+      "تخطيط الجلسات والمتحدثين والمسارات والقاعات والاعتمادات.",
+      [
+        "Program",
+        "Speakers",
+        "Rooms"
+      ],
+      [
+        "البرنامج",
+        "المتحدثون",
+        "القاعات"
+      ]
+    ],
+    [
+      "form",
+      "Registration & ticketing",
+      "التسجيل والتذاكر",
+      "Preview forms, reservations, paid and free tickets, discounts, waitlists and refunds.",
+      "استعراض النماذج والحجوزات والتذاكر المدفوعة والمجانية والخصومات وقوائم الانتظار والاسترداد.",
+      [
+        "Registration form",
+        "Ticket types",
+        "Waitlist"
+      ],
+      [
+        "نموذج التسجيل",
+        "أنواع التذاكر",
+        "قائمة الانتظار"
+      ]
+    ],
+    [
+      "table",
+      "Identity & roles",
+      "الهوية والصلاحيات",
+      "Review attendee, organizer and staff permissions and planned sign-on options.",
+      "مراجعة صلاحيات الحضور والمنظمين وفريق العمل وخيارات تسجيل الدخول المخطط لها.",
+      [
+        "Organizers",
+        "Staff",
+        "Attendees"
+      ],
+      [
+        "المنظمون",
+        "فريق العمل",
+        "الحضور"
+      ]
+    ],
+    [
+      "flow",
+      "On-site check-in",
+      "تسجيل الحضور في الموقع",
+      "Preview QR check-in, offline processing, kiosks, badges and access checks.",
+      "استعراض تسجيل الحضور برمز QR والعمل دون اتصال والأكشاك والبطاقات والتحقق من الدخول.",
+      [
+        "Scan QR",
+        "Offline queue",
+        "Print badge"
+      ],
+      [
+        "مسح رمز QR",
+        "قائمة دون اتصال",
+        "طباعة البطاقة"
+      ]
+    ],
+    [
+      "table",
+      "Venues & logistics",
+      "المواقع والخدمات اللوجستية",
+      "Coordinate venue reservations, seating, suppliers, catering, equipment and staff.",
+      "تنسيق حجز المواقع والمقاعد والموردين والضيافة والمعدات وفريق العمل.",
+      [
+        "Floor plans",
+        "Suppliers",
+        "Equipment & staff"
+      ],
+      [
+        "مخططات القاعات",
+        "الموردون",
+        "المعدات والموظفون"
+      ]
+    ],
+    [
+      "board",
+      "Sponsors & exhibitors",
+      "الرعاة والعارضون",
+      "Track sponsor packages, booth sales, exhibitor profiles and lead capture.",
+      "متابعة باقات الرعاية وبيع الأجنحة وملفات العارضين وتسجيل العملاء المحتملين.",
+      [
+        "Sponsor packages",
+        "Booths",
+        "Lead capture"
+      ],
+      [
+        "باقات الرعاية",
+        "الأجنحة",
+        "تسجيل العملاء المحتملين"
+      ]
+    ],
+    [
+      "table",
+      "Payments & finance",
+      "المدفوعات والمالية",
+      "Review checkout, invoices, expenses, refunds and reconciliation.",
+      "مراجعة الدفع والفواتير والمصروفات والاسترداد والتسويات.",
+      [
+        "Invoices",
+        "Payments & refunds",
+        "Reconciliation"
+      ],
+      [
+        "الفواتير",
+        "المدفوعات والاسترداد",
+        "التسويات"
+      ]
+    ],
+    [
+      "flow",
+      "Communications & engagement",
+      "التواصل والتفاعل",
+      "Plan attendee alerts, agendas, polls, streaming and follow-up surveys.",
+      "تخطيط التنبيهات وجداول الحضور والاستطلاعات والبث واستبيانات المتابعة.",
+      [
+        "Reminders",
+        "Live participation",
+        "Surveys"
+      ],
+      [
+        "التذكيرات",
+        "المشاركة المباشرة",
+        "الاستبيانات"
+      ]
+    ],
+    [
+      "chart",
+      "Reports & integrations",
+      "التقارير والتكاملات",
+      "Review attendance and revenue and preview exports, calendar sync and CRM connectors.",
+      "مراجعة الحضور والإيرادات واستعراض التصدير ومزامنة التقويم والربط بإدارة علاقات العملاء.",
+      [
+        "Attendance",
+        "Revenue",
+        "Integrations"
+      ],
+      [
+        "الحضور",
+        "الإيرادات",
+        "التكاملات"
+      ]
+    ]
+  ],
+  "arrow-sms": [
+    [
+      "flow",
+      "Student records & admissions",
+      "سجلات الطلاب والقبول",
+      "Review applicant and guardian details, documents and class placement.",
+      "مراجعة بيانات الطالب وولي الأمر والمستندات وتوزيع الطلاب على الفصول.",
+      [
+        "Applicant & guardian",
+        "Documents",
+        "Placement approval"
+      ],
+      [
+        "الطالب وولي الأمر",
+        "المستندات",
+        "اعتماد التوزيع"
+      ]
+    ],
+    [
+      "table",
+      "Attendance, leave & alerts",
+      "الحضور والإجازات والتنبيهات",
+      "Record attendance, review leave and flag absences for guardian alerts.",
+      "تسجيل الحضور ومراجعة الإجازات وتحديد الغياب لإشعار ولي الأمر.",
+      [
+        "Class register",
+        "Leave requests",
+        "Absence alerts"
+      ],
+      [
+        "سجل الفصل",
+        "طلبات الإجازة",
+        "تنبيهات الغياب"
+      ]
+    ],
+    [
+      "calendar",
+      "Academics & timetable",
+      "الشؤون الأكاديمية والجدول الدراسي",
+      "Plan classes, subjects, rooms and teachers with optional online coursework.",
+      "تخطيط الفصول والمواد والقاعات والمعلمين مع واجبات إلكترونية اختيارية.",
+      [
+        "Subjects",
+        "Class periods",
+        "Optional coursework"
+      ],
+      [
+        "المواد الدراسية",
+        "الحصص الدراسية",
+        "واجبات اختيارية"
+      ]
+    ],
+    [
+      "table",
+      "Exams, grades & transcripts",
+      "الامتحانات والدرجات وكشوف الدرجات",
+      "Schedule exams, check grades and prepare report cards and transcripts.",
+      "جدولة الامتحانات ومراجعة الدرجات وإعداد التقارير وكشوف الدرجات.",
+      [
+        "Exam schedule",
+        "Gradebook",
+        "Transcripts"
+      ],
+      [
+        "جدول الامتحانات",
+        "دفتر الدرجات",
+        "كشوف الدرجات"
+      ]
+    ],
+    [
+      "table",
+      "Fees, payments & reconciliation",
+      "الرسوم والمدفوعات والتسوية",
+      "Track fee balances, concessions, receipts and payment reconciliation.",
+      "متابعة أرصدة الرسوم والتخفيضات والإيصالات ومطابقة المدفوعات.",
+      [
+        "Fee balances",
+        "Concessions",
+        "Payment reconciliation"
+      ],
+      [
+        "أرصدة الرسوم",
+        "التخفيضات",
+        "مطابقة المدفوعات"
+      ]
+    ],
+    [
+      "table",
+      "Staff & school HR",
+      "شؤون الموظفين والموارد البشرية",
+      "Maintain staff records and assignments, with role-restricted payroll access.",
+      "إدارة سجلات الموظفين وتوزيع المهام مع قصر الوصول إلى الرواتب على أصحاب الصلاحية.",
+      [
+        "Staff records",
+        "Assignments",
+        "Payroll permissions"
+      ],
+      [
+        "سجلات الموظفين",
+        "توزيع المهام",
+        "صلاحيات الرواتب"
+      ]
+    ],
+    [
+      "form",
+      "Communications & notifications",
+      "التواصل والإشعارات",
+      "Prepare announcements, emergency alerts and parent-teacher messages.",
+      "إعداد الإعلانات والتنبيهات ومراسلات أولياء الأمور والمعلمين.",
+      [
+        "Audience",
+        "Announcement",
+        "Delivery status"
+      ],
+      [
+        "المستلمون",
+        "الإعلان",
+        "حالة الإرسال"
+      ]
+    ],
+    [
+      "cards",
+      "Portals & permissions",
+      "البوابات والصلاحيات",
+      "Separate admin, teacher, parent and student views by role.",
+      "فصل واجهات الإدارة والمعلمين وأولياء الأمور والطلاب حسب الدور.",
+      [
+        "Parent portal",
+        "Student portal",
+        "Staff access"
+      ],
+      [
+        "بوابة أولياء الأمور",
+        "بوابة الطلاب",
+        "وصول الموظفين"
+      ]
+    ],
+    [
+      "chart",
+      "School reports & analytics",
+      "تقارير المدرسة وتحليلاتها",
+      "Review enrollment, attendance, fee balances and academic risk.",
+      "مراجعة التسجيل والحضور وأرصدة الرسوم ومؤشرات التعثر الدراسي.",
+      [
+        "Enrollment",
+        "Attendance",
+        "Academic risk"
+      ],
+      [
+        "التسجيل",
+        "الحضور",
+        "التعثر الدراسي"
+      ]
+    ],
+    [
+      "table",
+      "Library · Optional",
+      "المكتبة · اختيارية",
+      "Track catalog entries, loans and overdue returns.",
+      "متابعة الفهرس والإعارات والكتب المتأخرة عن موعد الإرجاع.",
+      [
+        "Catalogue",
+        "Loans",
+        "Overdue returns"
+      ],
+      [
+        "الفهرس",
+        "الإعارات",
+        "الإرجاع المتأخر"
+      ]
+    ],
+    [
+      "table",
+      "Transport · Optional",
+      "النقل المدرسي · اختياري",
+      "Review routes, bus assignments, location and transport fees.",
+      "مراجعة المسارات وتوزيع الحافلات والموقع ورسوم النقل.",
+      [
+        "Routes",
+        "Vehicles",
+        "Transport fees"
+      ],
+      [
+        "المسارات",
+        "المركبات",
+        "رسوم النقل"
+      ]
+    ],
+    [
+      "table",
+      "Hostel & inventory · Optional",
+      "السكن والمخزون · اختياريان",
+      "Review room capacity, assignments and school asset records.",
+      "مراجعة سعة الغرف والتسكين وسجلات الأصول المدرسية.",
+      [
+        "Rooms",
+        "Bed assignments",
+        "Stock movements"
+      ],
+      [
+        "الغرف",
+        "تخصيص الأسرّة",
+        "حركات المخزون"
+      ]
+    ]
+  ],
+  "arrow-help": [
+    [
+      "board",
+      "Ticket management & queue",
+      "إدارة التذاكر وقائمة الانتظار",
+      "Classify and assign support requests and track them through resolution.",
+      "تصنيف طلبات الدعم وتعيين المسؤولين ومتابعتها حتى الحل.",
+      [
+        "Unassigned",
+        "In progress",
+        "Resolved"
+      ],
+      [
+        "غير معيّنة",
+        "قيد المعالجة",
+        "تم الحل"
+      ]
+    ],
+    [
+      "table",
+      "Omnichannel intake",
+      "استقبال الطلبات عبر القنوات",
+      "Bring email, web, chat and API requests into a shared queue.",
+      "جمع طلبات البريد والنماذج والدردشة والواجهات البرمجية في قائمة مشتركة.",
+      [
+        "Email",
+        "Chat & web",
+        "API requests"
+      ],
+      [
+        "البريد",
+        "الدردشة والويب",
+        "طلبات الواجهة البرمجية"
+      ]
+    ],
+    [
+      "form",
+      "Self-service portal",
+      "بوابة الخدمة الذاتية",
+      "Give requesters a place to submit tickets, add attachments and check status.",
+      "إتاحة فتح التذاكر وإرفاق التفاصيل ومتابعة الحالة لمقدّمي الطلبات.",
+      [
+        "New request",
+        "Attachments",
+        "My tickets"
+      ],
+      [
+        "طلب جديد",
+        "المرفقات",
+        "تذاكري"
+      ]
+    ],
+    [
+      "flow",
+      "Routing & workflow automation",
+      "التوجيه وأتمتة سير العمل",
+      "Define triggers, team assignment and approval or closure rules.",
+      "تحديد المشغلات وتعيين الفرق وقواعد الاعتماد والإغلاق.",
+      [
+        "Trigger",
+        "Assign team",
+        "Approval or closure"
+      ],
+      [
+        "المشغّل",
+        "تعيين الفريق",
+        "الاعتماد أو الإغلاق"
+      ]
+    ],
+    [
+      "flow",
+      "SLA & escalation",
+      "اتفاقيات مستوى الخدمة والتصعيد",
+      "Set response and resolution targets with business hours and escalation rules.",
+      "تحديد أهداف الرد والحل وساعات العمل وقواعد التصعيد.",
+      [
+        "Response target",
+        "Resolution target",
+        "Escalation"
+      ],
+      [
+        "مهلة الرد",
+        "مهلة الحل",
+        "التصعيد"
+      ]
+    ],
+    [
+      "cards",
+      "Collaboration & messaging",
+      "التعاون والمراسلات",
+      "Keep internal notes separate from public replies and team handoffs.",
+      "فصل الملاحظات الداخلية عن الردود العامة وتسليم العمل بين الفرق.",
+      [
+        "Internal note",
+        "Team handoff",
+        "Public reply"
+      ],
+      [
+        "ملاحظة داخلية",
+        "تسليم للفريق",
+        "رد عام"
+      ]
+    ],
+    [
+      "table",
+      "Knowledge base",
+      "قاعدة المعرفة",
+      "Organize, review, publish and search help articles.",
+      "تنظيم مقالات المساعدة ومراجعتها ونشرها والبحث فيها.",
+      [
+        "Categories",
+        "Article drafts",
+        "Published articles"
+      ],
+      [
+        "التصنيفات",
+        "مسوّدات المقالات",
+        "المقالات المنشورة"
+      ]
+    ],
+    [
+      "table",
+      "Users, roles & permissions",
+      "المستخدمون والأدوار والصلاحيات",
+      "Control which departments, agents and requesters can access queues and actions.",
+      "تحديد وصول الأقسام والموظفين ومقدّمي الطلبات إلى القوائم والإجراءات.",
+      [
+        "Users",
+        "Support roles",
+        "Queue permissions"
+      ],
+      [
+        "المستخدمون",
+        "أدوار الدعم",
+        "صلاحيات القوائم"
+      ]
+    ],
+    [
+      "chart",
+      "Reporting & analytics",
+      "التقارير والتحليلات",
+      "Review workload, first response, backlog and SLA performance.",
+      "مراجعة ضغط العمل ووقت أول رد والتراكم والالتزام بمستوى الخدمة.",
+      [
+        "Backlog",
+        "First response",
+        "SLA attainment"
+      ],
+      [
+        "الطلبات المتراكمة",
+        "وقت أول رد",
+        "الالتزام بمستوى الخدمة"
+      ]
+    ],
+    [
+      "table",
+      "Administration & audit logs",
+      "الإدارة وسجلات التدقيق",
+      "Review mailbox settings, retention policies and who changed key records.",
+      "مراجعة إعدادات البريد وسياسات الاحتفاظ ومن غيّر السجلات الرئيسية.",
+      [
+        "Mailbox settings",
+        "Retention",
+        "Audit events"
+      ],
+      [
+        "إعدادات البريد",
+        "الاحتفاظ",
+        "أحداث التدقيق"
+      ]
+    ],
+    [
+      "cards",
+      "Service catalogue · Optional",
+      "دليل الخدمات · اختياري",
+      "List common services with standard request forms and approval steps.",
+      "عرض الخدمات الشائعة بنماذج موحّدة وخطوات اعتماد.",
+      [
+        "Service items",
+        "Request forms",
+        "Approvals"
+      ],
+      [
+        "الخدمات",
+        "نماذج الطلب",
+        "الاعتمادات"
+      ]
+    ],
+    [
+      "table",
+      "Assets & CMDB · Optional",
+      "الأصول وقاعدة التهيئة · اختيارية",
+      "Register assets and configuration relationships and link them to tickets.",
+      "تسجيل الأصول وعلاقات التهيئة وربطها بالتذاكر.",
+      [
+        "Asset register",
+        "Configuration items",
+        "Linked tickets"
+      ],
+      [
+        "سجل الأصول",
+        "عناصر التهيئة",
+        "التذاكر المرتبطة"
+      ]
+    ],
+    [
+      "flow",
+      "Problem, change & release · Optional",
+      "المشكلات والتغييرات والإصدارات · اختيارية",
+      "Group recurring problems, approve changes and plan releases.",
+      "تجميع المشكلات المتكررة واعتماد التغييرات وتخطيط الإصدارات.",
+      [
+        "Problem review",
+        "Change approval",
+        "Release plan"
+      ],
+      [
+        "مراجعة المشكلة",
+        "اعتماد التغيير",
+        "خطة الإصدار"
+      ]
+    ]
+  ],
+  "arrow-hr": [
+    [
+      "table",
+      "Employee records",
+      "سجلات الموظفين",
+      "Find employee profiles, employment details and documents in one workspace.",
+      "الوصول إلى ملفات الموظفين وبيانات التوظيف والمستندات من مساحة واحدة.",
+      [
+        "Employee directory",
+        "Employment details",
+        "Profile documents"
+      ],
+      [
+        "دليل الموظفين",
+        "بيانات التوظيف",
+        "مستندات الملف"
+      ]
+    ],
+    [
+      "table",
+      "Payroll & compensation",
+      "الرواتب والتعويضات",
+      "Review approved inputs and a sample EGP payroll draft before any payout.",
+      "مراجعة المدخلات المعتمدة ومسودة رواتب بالجنيه المصري قبل أي صرف.",
+      [
+        "Approved inputs",
+        "Draft gross-to-net",
+        "Review status"
+      ],
+      [
+        "المدخلات المعتمدة",
+        "مسودة صافي الراتب",
+        "حالة المراجعة"
+      ]
+    ],
+    [
+      "calendar",
+      "Time & attendance",
+      "الوقت والحضور",
+      "See how shifts, approved devices and location checks fit into attendance review.",
+      "معرفة كيفية ربط الورديات والأجهزة المعتمدة والتحقق من الموقع بمراجعة الحضور.",
+      [
+        "Shift schedule",
+        "Check-in records",
+        "Attendance exceptions"
+      ],
+      [
+        "جدول الورديات",
+        "سجلات تسجيل الحضور",
+        "استثناءات الحضور"
+      ]
+    ],
+    [
+      "flow",
+      "Leave & absence",
+      "الإجازات والغياب",
+      "Follow a leave request from policy and balance checks to the manager decision.",
+      "متابعة طلب الإجازة من التحقق من السياسة والرصيد إلى قرار المدير.",
+      [
+        "Available balance",
+        "Country policy",
+        "Manager approval"
+      ],
+      [
+        "الرصيد المتاح",
+        "سياسة الدولة",
+        "موافقة المدير"
+      ]
+    ],
+    [
+      "board",
+      "Performance, goals & talent",
+      "الأداء والأهداف والمواهب",
+      "Set goals, track progress and link review outcomes to development and succession planning.",
+      "تحديد الأهداف ومتابعة التقدم وربط نتائج التقييم بالتطوير وتخطيط التعاقب.",
+      [
+        "Goals and progress",
+        "Performance reviews",
+        "Succession planning"
+      ],
+      [
+        "الأهداف والتقدم",
+        "تقييمات الأداء",
+        "تخطيط التعاقب"
+      ]
+    ],
+    [
+      "board",
+      "Recruitment & hiring",
+      "الاستقطاب والتوظيف",
+      "Follow a candidate from application through interviews and an offer decision.",
+      "متابعة المرشح من التقديم إلى المقابلات وقرار العرض الوظيفي.",
+      [
+        "Applications",
+        "Interview scorecards",
+        "Offer decision"
+      ],
+      [
+        "طلبات التوظيف",
+        "تقييمات المقابلات",
+        "قرار العرض"
+      ]
+    ],
+    [
+      "flow",
+      "Onboarding & offboarding",
+      "تهيئة الموظفين وإنهاء الخدمة",
+      "Assign lifecycle tasks and record handoffs for new hires and departing employees.",
+      "إسناد مهام دورة التوظيف وتوثيق التسليم عند الانضمام أو المغادرة.",
+      [
+        "New-hire checklist",
+        "Equipment handoff",
+        "Access review"
+      ],
+      [
+        "قائمة مهام المنضمين الجدد",
+        "تسليم المعدات",
+        "مراجعة الصلاحيات"
+      ]
+    ],
+    [
+      "cards",
+      "Learning & development",
+      "التعلّم والتطوير",
+      "Assign a course, collect completion evidence and track HR verification.",
+      "إسناد دورة تدريبية وجمع إثبات الإنجاز ومتابعة اعتماده.",
+      [
+        "Course catalog",
+        "Learning assignments",
+        "Completion review"
+      ],
+      [
+        "دليل الدورات",
+        "التكليفات التدريبية",
+        "مراجعة الإنجاز"
+      ]
+    ],
+    [
+      "chart",
+      "Engagement & surveys",
+      "المشاركة والاستبيانات",
+      "Review survey trends, share announcements and route employee relations cases privately.",
+      "مراجعة نتائج الاستبيانات ونشر الإعلانات وإحالة حالات علاقات الموظفين بخصوصية.",
+      [
+        "Pulse surveys",
+        "Announcements",
+        "Private cases"
+      ],
+      [
+        "استبيانات دورية",
+        "الإعلانات",
+        "الحالات الخاصة"
+      ]
+    ],
+    [
+      "table",
+      "Compliance & documents",
+      "الامتثال والمستندات",
+      "Track document status, policy acknowledgments and expiry reminders.",
+      "متابعة حالة المستندات والإقرار بالسياسات وتذكيرات انتهاء الصلاحية.",
+      [
+        "Document register",
+        "Policy acknowledgments",
+        "Expiry reminders"
+      ],
+      [
+        "سجل المستندات",
+        "الإقرار بالسياسات",
+        "تذكيرات انتهاء الصلاحية"
+      ]
+    ],
+    [
+      "board",
+      "Organization & departments",
+      "الهيكل التنظيمي والأقسام",
+      "Model reporting lines and align employees with departments and cost centers.",
+      "تحديد التسلسل الإداري وربط الموظفين بالأقسام ومراكز التكلفة.",
+      [
+        "Organization chart",
+        "Departments",
+        "Cost centers"
+      ],
+      [
+        "الهيكل التنظيمي",
+        "الأقسام",
+        "مراكز التكلفة"
+      ]
+    ],
+    [
+      "chart",
+      "Analytics & dashboards",
+      "التحليلات ولوحات المعلومات",
+      "Compare headcount, worked time and approved leave in a bounded reporting period.",
+      "مقارنة عدد الموظفين وساعات العمل والإجازات المعتمدة خلال فترة محددة.",
+      [
+        "Active headcount",
+        "Worked time",
+        "Leave trends"
+      ],
+      [
+        "عدد الموظفين النشطين",
+        "وقت العمل",
+        "اتجاهات الإجازات"
+      ]
+    ],
+    [
+      "form",
+      "Organization settings & plans",
+      "إعدادات المؤسسات والخطط",
+      "Keep each organization’s configuration, pilot country policy and plan separate.",
+      "فصل إعدادات كل مؤسسة وسياسات بلد التشغيل التجريبي وخطتها.",
+      [
+        "Organization workspace",
+        "Egypt pilot policy",
+        "Subscription settings"
+      ],
+      [
+        "مساحة المؤسسة",
+        "سياسة التشغيل التجريبي في مصر",
+        "إعدادات الاشتراك"
+      ]
+    ],
+    [
+      "flow",
+      "Benefits administration",
+      "إدارة المزايا",
+      "Review plan eligibility, enrollment and later change requests.",
+      "مراجعة أهلية الانضمام إلى الخطة والتسجيل وطلبات التعديل اللاحقة.",
+      [
+        "Benefit plans",
+        "Enrollment review",
+        "Change requests"
+      ],
+      [
+        "خطط المزايا",
+        "مراجعة التسجيل",
+        "طلبات التعديل"
+      ]
+    ],
+    [
+      "cards",
+      "Employee & manager self-service",
+      "الخدمة الذاتية للموظفين والمديرين",
+      "Give employees a place to make requests and managers a separate approvals queue.",
+      "منح الموظفين مساحة لتقديم الطلبات والمديرين قائمة مستقلة للموافقات.",
+      [
+        "Employee requests",
+        "Manager inbox",
+        "Request history"
+      ],
+      [
+        "طلبات الموظفين",
+        "صندوق المدير",
+        "سجل الطلبات"
+      ]
+    ],
+    [
+      "table",
+      "Users, roles & permissions",
+      "المستخدمون والأدوار والصلاحيات",
+      "Assign an organization role and review access changes in the audit history.",
+      "تعيين دور داخل المؤسسة ومراجعة تغييرات الصلاحيات في سجل التدقيق.",
+      [
+        "Role assignments",
+        "Scoped permissions",
+        "Access audit"
+      ],
+      [
+        "تعيين الأدوار",
+        "الصلاحيات المحددة",
+        "تدقيق الوصول"
+      ]
+    ]
+  ],
+  "arrow-crm": [
+    [
+      "table",
+      "Contacts & accounts",
+      "جهات الاتصال والحسابات",
+      "Open a customer record to see its company hierarchy, relationships and interaction history.",
+      "فتح سجل العميل لعرض هيكل الشركة والعلاقات وسجل التفاعلات.",
+      [
+        "Account hierarchy",
+        "Related contacts",
+        "Activity timeline"
+      ],
+      [
+        "هيكل الحسابات",
+        "جهات الاتصال المرتبطة",
+        "سجل النشاط"
+      ]
+    ],
+    [
+      "board",
+      "Leads & sales pipeline",
+      "العملاء المحتملون ومسار المبيعات",
+      "Qualify a lead, route it to the right territory and convert it to an opportunity.",
+      "تأهيل عميل محتمل وإحالته إلى المنطقة المناسبة وتحويله إلى فرصة بيعية.",
+      [
+        "Lead qualification",
+        "Territory assignment",
+        "Deal stages"
+      ],
+      [
+        "تأهيل العملاء المحتملين",
+        "تعيين المناطق",
+        "مراحل الصفقة"
+      ]
+    ],
+    [
+      "chart",
+      "Marketing automation & attribution",
+      "أتمتة التسويق وقياس الإسناد",
+      "Build campaign segments and review lead scores and channel contributions.",
+      "إنشاء شرائح للحملات ومراجعة درجات العملاء المحتملين ومساهمة القنوات.",
+      [
+        "Campaign segments",
+        "Lead scoring",
+        "Channel attribution"
+      ],
+      [
+        "شرائح الحملات",
+        "تقييم العملاء المحتملين",
+        "إسناد القنوات"
+      ]
+    ],
+    [
+      "board",
+      "Customer service & helpdesk",
+      "خدمة العملاء ومكتب الدعم",
+      "Route cases from different channels and track response targets and escalations.",
+      "توجيه الحالات الواردة من قنوات مختلفة ومتابعة أوقات الاستجابة والتصعيد.",
+      [
+        "Omnichannel queue",
+        "SLA targets",
+        "Knowledge base"
+      ],
+      [
+        "قائمة القنوات المتعددة",
+        "أهداف الخدمة",
+        "قاعدة المعرفة"
+      ]
+    ],
+    [
+      "flow",
+      "CPQ, quotes & orders",
+      "تهيئة العروض والتسعير والطلبات",
+      "Configure an offer, route discounts for approval and hand an accepted quote to order processing.",
+      "إعداد العرض وإحالة الخصومات للموافقة ثم إرسال العرض المقبول لمعالجة الطلب.",
+      [
+        "Product configuration",
+        "Quote approval",
+        "Order handoff"
+      ],
+      [
+        "تهيئة المنتجات",
+        "اعتماد العرض",
+        "تسليم الطلب"
+      ]
+    ],
+    [
+      "chart",
+      "Analytics, forecasting & AI",
+      "التحليلات والتنبؤ والذكاء الاصطناعي",
+      "Compare forecast scenarios and explore how suggested insights might explain changes.",
+      "مقارنة سيناريوهات التوقعات واستكشاف كيف توضح التحليلات المقترحة أسباب التغير.",
+      [
+        "Revenue forecast",
+        "Win-rate trends",
+        "Draft insight suggestions"
+      ],
+      [
+        "توقعات الإيرادات",
+        "اتجاهات الفوز",
+        "مقترحات تحليلية أولية"
+      ]
+    ],
+    [
+      "flow",
+      "Workflow automation & governance",
+      "أتمتة سير العمل والحوكمة",
+      "Set approval rules, review duplicate records and audit changes made by authorized users.",
+      "تحديد قواعد الموافقات ومراجعة السجلات المكررة وتدقيق تغييرات المستخدمين المخولين.",
+      [
+        "Approval rules",
+        "Duplicate review",
+        "Roles and audit events"
+      ],
+      [
+        "قواعد الموافقات",
+        "مراجعة التكرار",
+        "الأدوار وسجل التدقيق"
+      ]
+    ],
+    [
+      "form",
+      "Integrations, portals & custom objects",
+      "التكاملات والبوابات والسجلات المخصصة",
+      "Map a business record to a connector and scope portal access to the right customer or partner.",
+      "ربط سجل أعمال بتكامل وتحديد وصول البوابة للعميل أو الشريك المعني.",
+      [
+        "API connectors",
+        "Customer and partner portals",
+        "Custom records"
+      ],
+      [
+        "موصلات الواجهات البرمجية",
+        "بوابات العملاء والشركاء",
+        "سجلات مخصصة"
+      ]
+    ]
+  ],
+  "unicare": [
+    [
+      "cards",
+      "Care directory",
+      "دليل الرعاية",
+      "Browse and filter doctor, hospital and clinic listings to find the right kind of care.",
+      "استعراض قوائم الأطباء والمستشفيات والعيادات وتصفيتها لاختيار نوع الرعاية المناسب.",
+      [
+        "Specialty search",
+        "Hospitals",
+        "Clinics"
+      ],
+      [
+        "البحث حسب التخصص",
+        "المستشفيات",
+        "العيادات"
+      ]
+    ],
+    [
+      "cards",
+      "Doctor & facility profiles",
+      "ملفات الأطباء والمنشآت",
+      "See affiliations, specialties and appointment information before choosing a provider.",
+      "عرض جهات العمل والتخصصات ومعلومات المواعيد قبل اختيار مقدم الرعاية.",
+      [
+        "Provider details",
+        "Facility information",
+        "Appointment options"
+      ],
+      [
+        "بيانات مقدم الرعاية",
+        "معلومات المنشأة",
+        "خيارات المواعيد"
+      ]
+    ],
+    [
+      "flow",
+      "Appointment booking",
+      "حجز المواعيد",
+      "Choose a facility, provider and time, then review the booking before confirming.",
+      "اختيار المنشأة ومقدم الرعاية والوقت ثم مراجعة الحجز قبل التأكيد.",
+      [
+        "Care location",
+        "Available time",
+        "Booking summary"
+      ],
+      [
+        "مكان الرعاية",
+        "الوقت المتاح",
+        "ملخص الحجز"
+      ]
+    ],
+    [
+      "form",
+      "Sample insurance & cost estimates",
+      "نماذج التأمين وتقدير التكلفة",
+      "Compare sample coverage or self-pay; examples are not insurer verification.",
+      "مقارنة نماذج التغطية أو الدفع الذاتي دون تحقق فعلي من شركة التأمين.",
+      [
+        "Assigned plan",
+        "Network status example",
+        "Estimated patient share"
+      ],
+      [
+        "الخطة المحددة",
+        "مثال على حالة الشبكة",
+        "الحصة التقديرية للمريض"
+      ]
+    ],
+    [
+      "calendar",
+      "Manage appointments",
+      "إدارة المواعيد",
+      "See upcoming bookings and follow a reschedule or cancellation from the patient portal.",
+      "عرض الحجوزات القادمة ومتابعة تغيير الموعد أو إلغائه من بوابة المريض.",
+      [
+        "Upcoming bookings",
+        "Reschedule",
+        "Cancel appointment"
+      ],
+      [
+        "الحجوزات القادمة",
+        "تغيير الموعد",
+        "إلغاء الموعد"
+      ]
+    ],
+    [
+      "form",
+      "Patient profile",
+      "ملف المريض",
+      "Keep contact details, coverage and personal records together behind sign-in.",
+      "جمع بيانات التواصل والتغطية والسجلات الشخصية في مساحة تتطلب تسجيل الدخول.",
+      [
+        "Personal details",
+        "Coverage details",
+        "Private records"
+      ],
+      [
+        "البيانات الشخصية",
+        "بيانات التغطية",
+        "سجلات خاصة"
+      ]
+    ],
+    [
+      "flow",
+      "Patient document wizard",
+      "معالج مستندات المريض",
+      "Select multiple files, review the queue and confirm an upload to the patient profile.",
+      "اختيار عدة ملفات ومراجعة قائمة الانتظار وتأكيد الرفع إلى ملف المريض.",
+      [
+        "Add files",
+        "Review upload queue",
+        "Documents list"
+      ],
+      [
+        "إضافة ملفات",
+        "مراجعة قائمة الرفع",
+        "قائمة المستندات"
+      ]
+    ],
+    [
+      "flow",
+      "Provider document handoff",
+      "إضافة المستندات من مقدم الرعاية",
+      "Follow the upload flow for an authorized doctor or facility working with a patient record.",
+      "متابعة مسار الرفع لطبيب أو منشأة مخولة بالعمل على سجل المريض.",
+      [
+        "Authorized patient record",
+        "Add example report",
+        "Record activity"
+      ],
+      [
+        "سجل مريض مصرح به",
+        "إضافة تقرير نموذجي",
+        "نشاط السجل"
+      ]
+    ],
+    [
+      "calendar",
+      "Provider availability",
+      "جدول توفر مقدمي الرعاية",
+      "Open or block a slot and see how the change affects appointment availability.",
+      "فتح موعد أو حظره ومعرفة أثر التغيير في أوقات الحجز المتاحة.",
+      [
+        "Calendar",
+        "Open time slots",
+        "Blocked periods"
+      ],
+      [
+        "التقويم",
+        "الأوقات المتاحة",
+        "الفترات المحجوبة"
+      ]
+    ],
+    [
+      "table",
+      "CMS & directory administration",
+      "إدارة المحتوى والدليل",
+      "Maintain doctor and facility listings, manage imagery and keep public content current.",
+      "إدارة قوائم الأطباء والمنشآت وتحديث الصور والمحتوى العام.",
+      [
+        "Doctors",
+        "Hospitals and clinics",
+        "Content management"
+      ],
+      [
+        "الأطباء",
+        "المستشفيات والعيادات",
+        "إدارة المحتوى"
+      ]
+    ],
+    [
+      "table",
+      "Reservations & sample financials",
+      "الحجوزات والنماذج المالية",
+      "Review a reservation, its cost split and a simulated receipt without moving money.",
+      "مراجعة الحجز وتوزيع التكلفة وإيصال محاكى دون إجراء مدفوعات حقيقية.",
+      [
+        "Reservation status",
+        "Example cost split",
+        "Simulated receipt"
+      ],
+      [
+        "حالة الحجز",
+        "مثال لتوزيع التكلفة",
+        "إيصال محاكى"
+      ]
+    ],
+    [
+      "chart",
+      "Care operations dashboard",
+      "لوحة عمليات الرعاية",
+      "See trends across appointments, facility types and simulated insurance activity.",
+      "عرض اتجاهات المواعيد وأنواع المنشآت ونشاط التأمين المحاكى.",
+      [
+        "Upcoming appointments",
+        "Reservation status",
+        "Simulated claim trends"
+      ],
+      [
+        "المواعيد القادمة",
+        "حالات الحجز",
+        "اتجاهات المطالبات المحاكاة"
+      ]
+    ],
+    [
+      "cards",
+      "Patient education",
+      "تثقيف المرضى",
+      "Browse practical articles on appointments, portal use and preparing documents for a visit.",
+      "استعراض مقالات إرشادية عن المواعيد واستخدام البوابة وتحضير المستندات للزيارة.",
+      [
+        "Patient guides",
+        "Appointment preparation",
+        "Article library"
+      ],
+      [
+        "أدلة المرضى",
+        "التحضير للموعد",
+        "مكتبة المقالات"
+      ]
+    ]
+  ]
+}

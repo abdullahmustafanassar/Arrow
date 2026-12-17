@@ -1,6 +1,6 @@
 'use strict';
 
-for (const gallery of document.querySelectorAll('[data-phone-gallery], [data-screen-gallery]')) {
+for (const gallery of document.querySelectorAll('[data-phone-gallery], [data-screen-gallery], [data-feature-gallery]')) {
   const track = gallery.querySelector('.phone-track');
   const slides = Array.from(track.children);
   const controls = gallery.querySelector('.phone-controls');
