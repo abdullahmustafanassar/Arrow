@@ -1,5 +1,22 @@
 [
   {
+    "slug": "arrow-erp",
+    "name": "Arrow ERP",
+    "type": "Business software",
+    "sector": "Enterprise resource planning",
+    "summary": "Purchasing, inventory, fulfillment and projects in one workspace, with links to finance, HR and CRM.",
+    "overview": "The first planned workflow takes a purchase request through approval, purchase order, goods receipt and invoice matching before handing it to Arrow Finance.",
+    "features": [
+      "Procurement and supplier approvals",
+      "Inventory, warehouse and manufacturing operations",
+      "Sales, fulfillment, projects and reporting"
+    ],
+    "group": "Business software",
+    "tint": "#bfaaff",
+    "cover": "arrow-erp-concept-cover.svg",
+    "planned": true
+  },
+  {
     "slug": "arrow-crm",
     "name": "Arrow CRM",
     "url": "https://crm.arrowsolutions-eg.com/",
@@ -51,6 +68,23 @@
     "cover": "arrow-crm-portfolio-cover-iphone18.webp"
   },
   {
+    "slug": "arrow-finance",
+    "name": "Arrow Finance",
+    "type": "Business software",
+    "sector": "Accounting and finance",
+    "summary": "Accounting for journals, invoices, bills, bank reconciliation and financial reporting.",
+    "overview": "The first planned workflow connects customer invoices and vendor bills to receipts, payments and a double-entry ledger.",
+    "features": [
+      "General ledger, payables and receivables",
+      "Bank reconciliation, fixed assets and cost centers",
+      "Budgeting, treasury and financial reporting"
+    ],
+    "group": "Business software",
+    "tint": "#85e9c0",
+    "cover": "arrow-finance-concept-cover.svg",
+    "planned": true
+  },
+  {
     "slug": "arrow-hr",
     "name": "Arrow HR",
     "url": "https://hr.arrowsolutions-eg.com/",
@@ -100,6 +134,57 @@
     "group": "Business software",
     "tint": "#EAE3FF",
     "cover": "arrow-hr-portfolio-cover-iphone18.webp"
+  },
+  {
+    "slug": "arrow-ems",
+    "name": "Arrow EMS",
+    "type": "Business software",
+    "sector": "Event management",
+    "summary": "Event planning, registration, ticketing and check-in for organisers and onsite teams.",
+    "overview": "The first planned workflow covers publishing a free event, issuing tickets and checking attendees in by QR code.",
+    "features": [
+      "Programs, speakers and sessions",
+      "Registration, tickets and onsite access",
+      "Venues, vendors, sponsors and reporting"
+    ],
+    "group": "Business software",
+    "tint": "#ffba90",
+    "cover": "arrow-ems-concept-cover.svg",
+    "planned": true
+  },
+  {
+    "slug": "arrow-sms",
+    "name": "Arrow SMS",
+    "type": "Business software",
+    "sector": "Student management",
+    "summary": "Student records, attendance, academics and school operations, with separate views for staff and families.",
+    "overview": "The first planned workflow connects approved admissions to class placement, teacher attendance and a guardian’s view of their student.",
+    "features": [
+      "Admissions, student records and attendance",
+      "Timetables, coursework, exams and grades",
+      "Fees, family portals and school reports"
+    ],
+    "group": "Business software",
+    "tint": "#8ac8ff",
+    "cover": "arrow-sms-concept-cover.svg",
+    "planned": true
+  },
+  {
+    "slug": "arrow-help",
+    "name": "Arrow Help",
+    "type": "Business software",
+    "sector": "Help desk and support",
+    "summary": "A help desk for customer requests, agent queues and response targets.",
+    "overview": "The first planned workflow routes a portal request to an agent, tracks response and resolution times, and keeps internal notes private.",
+    "features": [
+      "Ticket queues, routing and escalation",
+      "Customer portal, internal notes and knowledge base",
+      "Response targets, permissions and audit history"
+    ],
+    "group": "Business software",
+    "tint": "#f1a9dd",
+    "cover": "arrow-help-concept-cover.svg",
+    "planned": true
   },
   {
     "slug": "unicare",
@@ -169,53 +254,76 @@
     "cover": "unicare-portfolio-cover-iphone18.webp"
   },
   {
-    "slug": "toptrade",
-    "name": "Top Trade",
-    "url": "https://www.toptradeeg.com/",
-    "sector": "Hospitality supply",
-    "type": "Product catalogue",
-    "summary": "An Egyptian hospitality equipment distributor’s public catalogue, built around product discovery and supplier enquiries rather than a checkout-first experience.",
-    "overview": "Top Trade supplies hotel equipment, outdoor furniture, hygiene products and accessibility accessories. Its site presents the range beneath a photographic hero, a company introduction and a set of category and product highlights. Buyers can go straight to the products or use the supplier’s contact routes to ask about an item.",
+    "slug": "mwslaty",
+    "name": "Mwslaty",
+    "url": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
+    "sector": "Transit payments",
+    "type": "Android app",
+    "summary": "An Android app for paying transport fares and managing a mobile wallet.",
+    "overview": "The Google Play listing describes a wallet for everyday travel. It lists top-ups, travel fare payments by QR code, balance and transaction history, transfers, loyalty rewards and offers.",
     "features": [
-      "Product catalogue and category-led browsing",
-      "Featured product collection on the home page",
-      "Supplier profile and after-sales information",
-      "Direct telephone, email and contact routes"
+      "Wallet balance, top-ups and transaction history",
+      "QR fare payments",
+      "Transfers between accounts",
+      "Loyalty points, offers and profile management"
     ],
     "sources": [
-      "https://www.toptradeeg.com/",
-      "https://www.toptradeeg.com/products"
+      "https://play.google.com/store/apps/details?id=com.mwslaty.app"
     ],
-    "desktopAlt": "Top Trade’s hospitality equipment website with a large photograph and product navigation",
-    "mobileAlt": "Top Trade’s homepage adapted to a narrow mobile display",
-    "detailAlt": "Top Trade product catalogue interface",
+    "captures": {},
+    "group": "Mobile apps",
+    "tint": "#D9CBFF",
+    "cover": "mwslaty-portfolio-cover-android.webp",
+    "platform": "android"
+  },
+  {
+    "slug": "tiraz",
+    "name": "Tiraz",
+    "url": "https://tirazcons.com/",
+    "sector": "Architecture and interiors",
+    "type": "Design studio portfolio",
+    "summary": "A photography-led digital portfolio in which architectural projects and interior spaces are the main navigation into the studio’s work.",
+    "overview": "Tiraz presents architecture, design and interiors through large imagery, featured project names and a dedicated portfolio route. The homepage includes residential project previews and featured work such as DIVA and Al Dabeeb Mosque, presented as displayed on the live site. English and Arabic switches and a contact route support further discovery.",
+    "features": [
+      "Immersive image-led opening",
+      "Featured-work sections and dedicated portfolio navigation",
+      "English and Arabic language links",
+      "Studio contact and social navigation"
+    ],
+    "sources": [
+      "https://tirazcons.com/",
+      "https://tirazcons.com/Portfolio"
+    ],
+    "desktopAlt": "Tiraz’s architectural design website with large project imagery",
+    "mobileAlt": "Tiraz’s architectural portfolio on a narrow screen",
+    "detailAlt": "Featured architecture projects on the Tiraz website",
     "captures": {
       "desktop": {
-        "image": "toptrade-desktop-dec16.webp",
-        "source": "https://www.toptradeeg.com/",
-        "alt": "Top Trade’s hospitality equipment website with a large photograph and product navigation",
+        "image": "tiraz-desktop-dec16.webp",
+        "source": "https://tirazcons.com/",
+        "alt": "Tiraz’s architectural design website with large project imagery",
         "captured": "2026-12-16",
         "title": "Desktop homepage",
         "description": "The home screen shows how visitors first encounter the brand and find their way around."
       },
       "mobile": {
-        "image": "toptrade-mobile.webp",
-        "source": "https://www.toptradeeg.com/",
-        "alt": "Top Trade’s homepage adapted to a narrow mobile display",
+        "image": "tiraz-mobile.webp",
+        "source": "https://tirazcons.com/",
+        "alt": "Tiraz’s architectural portfolio on a narrow screen",
         "title": "Mobile view",
         "description": "See how the layout and navigation adapt to a smaller screen."
       },
       "detail": {
-        "image": "toptrade-detail.webp",
-        "source": "https://www.toptradeeg.com/products",
-        "alt": "Top Trade product catalogue interface",
-        "title": "Equipment catalogue",
-        "description": "Product listings make it easier to browse hospitality equipment by category."
+        "image": "tiraz-detail.webp",
+        "source": "https://tirazcons.com/Portfolio",
+        "alt": "Featured architecture projects on the Tiraz website",
+        "title": "Architecture portfolio",
+        "description": "Project photography presents examples of architecture and interior design."
       }
     },
-    "group": "Commerce",
-    "tint": "#EAE3FF",
-    "cover": "toptrade-portfolio-cover-iphone18.webp"
+    "group": "Company showcase",
+    "tint": "#F1D9EE",
+    "cover": "tiraz-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "sarana-diamonds",
@@ -316,27 +424,53 @@
     "cover": "evergreen-portfolio-cover-iphone18.webp"
   },
   {
-    "slug": "mwslaty",
-    "name": "Mwslaty",
-    "url": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
-    "sector": "Transit payments",
-    "type": "Android app",
-    "summary": "An Android app for paying transport fares and managing a mobile wallet.",
-    "overview": "The Google Play listing describes a wallet for everyday travel. It lists top-ups, travel fare payments by QR code, balance and transaction history, transfers, loyalty rewards and offers.",
+    "slug": "toptrade",
+    "name": "Top Trade",
+    "url": "https://www.toptradeeg.com/",
+    "sector": "Hospitality supply",
+    "type": "Product catalogue",
+    "summary": "An Egyptian hospitality equipment distributor’s public catalogue, built around product discovery and supplier enquiries rather than a checkout-first experience.",
+    "overview": "Top Trade supplies hotel equipment, outdoor furniture, hygiene products and accessibility accessories. Its site presents the range beneath a photographic hero, a company introduction and a set of category and product highlights. Buyers can go straight to the products or use the supplier’s contact routes to ask about an item.",
     "features": [
-      "Wallet balance, top-ups and transaction history",
-      "QR fare payments",
-      "Transfers between accounts",
-      "Loyalty points, offers and profile management"
+      "Product catalogue and category-led browsing",
+      "Featured product collection on the home page",
+      "Supplier profile and after-sales information",
+      "Direct telephone, email and contact routes"
     ],
     "sources": [
-      "https://play.google.com/store/apps/details?id=com.mwslaty.app"
+      "https://www.toptradeeg.com/",
+      "https://www.toptradeeg.com/products"
     ],
-    "captures": {},
-    "group": "Mobile apps",
-    "tint": "#D9CBFF",
-    "cover": "mwslaty-portfolio-cover-android.webp",
-    "platform": "android"
+    "desktopAlt": "Top Trade’s hospitality equipment website with a large photograph and product navigation",
+    "mobileAlt": "Top Trade’s homepage adapted to a narrow mobile display",
+    "detailAlt": "Top Trade product catalogue interface",
+    "captures": {
+      "desktop": {
+        "image": "toptrade-desktop-dec16.webp",
+        "source": "https://www.toptradeeg.com/",
+        "alt": "Top Trade’s hospitality equipment website with a large photograph and product navigation",
+        "captured": "2026-12-16",
+        "title": "Desktop homepage",
+        "description": "The home screen shows how visitors first encounter the brand and find their way around."
+      },
+      "mobile": {
+        "image": "toptrade-mobile.webp",
+        "source": "https://www.toptradeeg.com/",
+        "alt": "Top Trade’s homepage adapted to a narrow mobile display",
+        "title": "Mobile view",
+        "description": "See how the layout and navigation adapt to a smaller screen."
+      },
+      "detail": {
+        "image": "toptrade-detail.webp",
+        "source": "https://www.toptradeeg.com/products",
+        "alt": "Top Trade product catalogue interface",
+        "title": "Equipment catalogue",
+        "description": "Product listings make it easier to browse hospitality equipment by category."
+      }
+    },
+    "group": "Commerce",
+    "tint": "#EAE3FF",
+    "cover": "toptrade-portfolio-cover-iphone18.webp"
   },
   {
     "slug": "little-ocean",
@@ -435,54 +569,5 @@
     "group": "Company showcase",
     "tint": "#DEE5F7",
     "cover": "el-halaby-lawyers-portfolio-cover-iphone18.webp"
-  },
-  {
-    "slug": "tiraz",
-    "name": "Tiraz",
-    "url": "https://tirazcons.com/",
-    "sector": "Architecture and interiors",
-    "type": "Design studio portfolio",
-    "summary": "A photography-led digital portfolio in which architectural projects and interior spaces are the main navigation into the studio’s work.",
-    "overview": "Tiraz presents architecture, design and interiors through large imagery, featured project names and a dedicated portfolio route. The homepage includes residential project previews and featured work such as DIVA and Al Dabeeb Mosque, presented as displayed on the live site. English and Arabic switches and a contact route support further discovery.",
-    "features": [
-      "Immersive image-led opening",
-      "Featured-work sections and dedicated portfolio navigation",
-      "English and Arabic language links",
-      "Studio contact and social navigation"
-    ],
-    "sources": [
-      "https://tirazcons.com/",
-      "https://tirazcons.com/Portfolio"
-    ],
-    "desktopAlt": "Tiraz’s architectural design website with large project imagery",
-    "mobileAlt": "Tiraz’s architectural portfolio on a narrow screen",
-    "detailAlt": "Featured architecture projects on the Tiraz website",
-    "captures": {
-      "desktop": {
-        "image": "tiraz-desktop-dec16.webp",
-        "source": "https://tirazcons.com/",
-        "alt": "Tiraz’s architectural design website with large project imagery",
-        "captured": "2026-12-16",
-        "title": "Desktop homepage",
-        "description": "The home screen shows how visitors first encounter the brand and find their way around."
-      },
-      "mobile": {
-        "image": "tiraz-mobile.webp",
-        "source": "https://tirazcons.com/",
-        "alt": "Tiraz’s architectural portfolio on a narrow screen",
-        "title": "Mobile view",
-        "description": "See how the layout and navigation adapt to a smaller screen."
-      },
-      "detail": {
-        "image": "tiraz-detail.webp",
-        "source": "https://tirazcons.com/Portfolio",
-        "alt": "Featured architecture projects on the Tiraz website",
-        "title": "Architecture portfolio",
-        "description": "Project photography presents examples of architecture and interior design."
-      }
-    },
-    "group": "Company showcase",
-    "tint": "#F1D9EE",
-    "cover": "tiraz-portfolio-cover-iphone18.webp"
   }
 ]

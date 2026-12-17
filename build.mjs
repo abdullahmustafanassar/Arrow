@@ -71,7 +71,7 @@ const screenshotAttrs=image=>{
 };
 const picTag=(p,size,opts='')=>'<img src="'+pic(p,size)+'" alt="'+esc(p.captures?.[size]?.alt||p[size+'Alt']||p.name+' site screenshot')+'" loading="lazy" decoding="async" '+opts+'>';
 const coverTag=(p,eager=false)=>'<img src="/assets/'+esc(p.cover)+'" alt="" width="1280" height="768" loading="'+(eager?'eager':'lazy')+'" decoding="async">';
-const projectCard=p=>'<a class="work-card" href="'+projectPath(p)+'" data-sector="'+esc(p.group)+'"><div class="media work-cover" style="--tint:'+p.tint+'">'+coverTag(p)+'</div><div class="info"><small>'+esc(p.type)+' · '+esc(p.sector)+'</small><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(p.summary)+'</p><span class="link-text">View project</span></div></a>';
+const projectCard=p=>'<a class="work-card" href="'+projectPath(p)+'" data-sector="'+esc(p.group)+'"><div class="media work-cover" style="--tint:'+p.tint+'">'+coverTag(p)+'</div><div class="info"><small>'+(p.planned?'<span>In development</span> · <span>'+esc(p.sector)+'</span>':esc(p.type)+' · '+esc(p.sector))+'</small><h3>'+esc(p.name)+'</h3><p class="detail">'+esc(p.summary)+'</p><span class="link-text">View project</span></div></a>';
 const projectArrow='<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>';
 function projectCarousel() {
  return '<div class="project-carousel" data-project-carousel role="region" aria-label="Browse projects"><div class="grid-work featured-products" id="project-track" data-project-track>'+projects.map(projectCard).join('')+'</div><div class="project-carousel-controls" data-project-controls hidden><button type="button" data-project-step="-1" aria-label="Previous projects" aria-controls="project-track">'+projectArrow+'</button><span data-project-page role="status" aria-atomic="true"></span><button type="button" data-project-step="1" aria-label="Next projects" aria-controls="project-track">'+projectArrow+'</button></div></div>';
@@ -121,10 +121,22 @@ page('/','Arrow Solutions | Digital Products, Business Systems & Marketing','Arr
  '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Selected work')+'<h2>Our Projects</h2><p>Explore our own products, then see what we’ve built across commerce, hospitality, law and architecture.</p></div>'+btn('/work/','View all work','light')+'</div>'+projectCarousel()+'</div></section>'+
  '<section class="block svc-band"><div class="wrap"><div class="headrow"><div>'+label('What we do')+'<h2>Built for real work.</h2><p>Start with a website, a mobile app or the workflow that’s taking your team the most time.</p></div>'+btn('/services/','Explore all services','light')+'</div>'+servicesPreview+'</div></section>'+
  '<section class="block"><div class="wrap"><div class="headrow"><div>'+label('Arrow Solutions journal')+'<h2>Useful ideas.</h2><p>Guides on building faster websites, choosing the right tools and improving the way your team works.</p></div>'+btn('/blog/','Read the blog','light')+'</div>'+postCards([...newsRows,...posts].slice(0,4),'h3')+'</div></section>'+closer());
-page('/work/','Selected Work | Arrow Solutions','Ten project write-ups with screenshots and links to the original websites.',
- intro('Portfolio','See the work.','Ten projects across business software, commerce, healthcare, hospitality, law and architecture. Each case study shows what visitors can do and how the interface is organised.')+
+page('/work/','Selected Work | Arrow Solutions','Explore product plans and case studies from Arrow Solutions.',
+ intro('Portfolio','See the work.','Browse our products and project case studies across business software, healthcare, commerce, hospitality, law and architecture.')+
  '<section class="block"><div class="wrap"><div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All work</button>'+Array.from(new Set(groups)).map(x=>'<button type="button" class="filter" data-filter="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div><p id="filter-status" class="filter-status" role="status">'+esc(projects.length)+' projects shown</p>'+projectCarousel()+'</div></section>'+closer());
 for(const [i,p] of projects.entries()){
+ const next=projects[(i+1)%projects.length];
+ const nextSection='<section class="block"><div class="wrap headrow"><div>'+label('Next project')+'<h2>'+esc(next.name)+'</h2></div>'+btn(projectPath(next),'View project')+'</div></section>';
+ if(p.planned){
+  if(!fs.existsSync('dist/assets/'+p.cover))throw new Error('Missing concept cover for '+p.slug);
+  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,
+   intro('In development',p.name,p.summary,{back:['/work/','All work']})+
+   '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
+   '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>Status</b><span>In development</span></li></ul></div><div><h2>Planned workflows</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">These workflows are planned and are not yet available to customers.</div></div></div></section>'+
+   nextSection);
+  continue;
+ }
+
  const publisherApp=p.platform==='android';
  const shot=size=>{
   const frame=p.captures[size];
@@ -148,14 +160,13 @@ for(const [i,p] of projects.entries()){
   const href='/assets/'+esc(image);
   return '<figure class="project-shot"><a class="project-shot-media" href="'+href+'" aria-label="Open full-size app preview"><img src="'+href+'" alt="'+esc(title)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"></a><figcaption><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p><div class="project-shot-meta"><a class="linkline" href="'+esc(source)+'">'+appSource+'</a></div></figcaption></figure>';
  }).join(''):gallery;
- const next=projects[(i+1)%projects.length];
  const credit=p.slug==='unicare'?'This portfolio entry shows the public UniCare prototype and its sample workflows.':p.slug.startsWith('arrow-')?'Public product site and interface previews.':['toptrade','sarana-diamonds','evergreen','little-ocean','el-halaby-lawyers'].includes(p.slug)?'The live site credits Arrow Solutions.':'This case study describes the public site as supplied; delivery scope is not independently verified.';
  page(projectPath(p),p.name+' | Arrow Solutions Work',p.summary,
  intro(p.type,p.name,p.summary,{back:['/work/','All work']})+
  '<div class="wrap project-cover">'+coverTag(p,true)+'</div>'+
  '<section class="block"><div class="wrap case-columns"><div><h2>Project facts</h2><ul class="factlist"><li><b>Sector</b><span>'+esc(p.sector)+'</span></li><li><b>'+(publisherApp?'Google Play listing':'Website')+'</b><a class="linkline" href="'+esc(p.url)+'">'+(publisherApp?'View on Google Play':esc(new URL(p.url).hostname))+'</a></li><li><b>Format</b><span>'+esc(p.type)+'</span></li></ul></div><div><h2>'+(publisherApp?'What the app does':'What the site does')+'</h2><p>'+esc(p.overview)+'</p><ul class="caps">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><div class="box-note">'+(publisherApp?'Features are listed by the publisher. The images are publisher-provided Google Play previews.':esc(credit)+' Screenshots document the public interface, not back-office features or project results.')+'</div></div></div></section>'+
  '<section class="block svc-band" aria-labelledby="project-gallery"><div class="wrap">'+label('Project gallery')+'<h2 id="project-gallery" class="section-title">'+(publisherApp?'Android app screens':'See how each interface works.')+'</h2><p class="subtitle">'+(publisherApp?esc('Open a publisher preview at full size, or visit the app’s Google Play listing.'):'Open an image to view it at full size, or follow the source link to see the live page.')+'</p><div class="project-gallery'+(publisherApp?' project-app-previews':'')+'">'+publishedGallery+'</div>'+phoneGallery+'</div></section>'+
- '<section class="block"><div class="wrap headrow"><div>'+label('Next project')+'<h2>'+esc(next.name)+'</h2></div>'+btn(projectPath(next),'View project')+'</div></section>',p.cover);
+ nextSection,p.cover);
 }
 page('/services/','Services | Arrow Solutions','Web and mobile development, digital marketing, CRM systems, HR portals and project management.',
  intro('Capabilities','What we do.','Six ways to improve the experience your customers see and the systems your teams rely on.')+

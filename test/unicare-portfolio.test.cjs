@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 test('featured products lead both homepages and both portfolio indexes',()=>{
   const cases=JSON.parse(fs.readFileSync('src/cases.json','utf8'));
-  const order=['arrow-crm','arrow-hr','unicare','toptrade','sarana-diamonds','evergreen','mwslaty','little-ocean','el-halaby-lawyers','tiraz'];
+  const order=['arrow-erp', 'arrow-crm', 'arrow-finance', 'arrow-hr', 'arrow-ems', 'arrow-sms', 'arrow-help', 'unicare', 'mwslaty', 'tiraz', 'sarana-diamonds', 'evergreen', 'toptrade', 'little-ocean', 'el-halaby-lawyers'];
   assert.deepEqual(cases.map(p=>p.slug),order);
   for(const locale of ['','ar/']){
     const read=(route='')=>fs.readFileSync('dist/'+locale+route+'index.html','utf8');
@@ -11,7 +11,7 @@ test('featured products lead both homepages and both portfolio indexes',()=>{
       const cards=[...html.matchAll(/class="work-card" href="[^"]*\/work\/([^/]+)\//g)].map(m=>m[1]);
       assert.deepEqual(cards,order);
     }
-    for(const p of cases){
+    for(const p of cases.filter(p=>!p.planned)){
       const entry=read('work/'+p.slug+'/');
       assert.ok(entry.includes(p.url));
       assert.ok(entry.includes('id="project-gallery"'));

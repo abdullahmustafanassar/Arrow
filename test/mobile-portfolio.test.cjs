@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 test('every case has separate, localized mobile screenshots and preserves the desktop gallery', () => {
-  const cases = JSON.parse(fs.readFileSync('src/cases.json'));
+  const cases = JSON.parse(fs.readFileSync('src/cases.json')).filter(p=>!p.planned);
   const screens = JSON.parse(fs.readFileSync('src/mobile-screens.json'));
   const locale = JSON.parse(fs.readFileSync('src/locale-ar.json'));
   for (const project of cases) {

@@ -34,7 +34,7 @@ test('device mode drives the page and full-size screenshot until overridden',()=
 
 test('themeable EN and AR galleries use real WebP pairs but fixed-theme cases are unaltered',()=>{
   const pairs=JSON.parse(fs.readFileSync('src/screenshot-themes.json'));
-  const cases=JSON.parse(fs.readFileSync('src/cases.json'));
+  const cases=JSON.parse(fs.readFileSync('src/cases.json')).filter(p=>!p.planned);
   const phones=JSON.parse(fs.readFileSync('src/mobile-screens.json'));
   for(const p of cases) for(const locale of ['', 'ar/']){
     const entry=fs.readFileSync('dist/'+locale+'work/'+p.slug+'/index.html','utf8');
