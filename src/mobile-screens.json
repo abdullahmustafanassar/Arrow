@@ -103,22 +103,20 @@
   ],
   "mwslaty": [
     {
-      "image": "mwslaty-phone-home-dec16.webp",
-      "title": "Mobile homepage",
-      "description": "The home screen shows how visitors first encounter the brand and find their way around.",
-      "source": "https://mwslaty.com/"
+      "image": "mwslaty-play-welcome.webp",
+      "title": "App welcome screen",
+      "description": "The opening screen offers sign-in and account creation.",
+      "source": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
+      "width": 349,
+      "height": 760
     },
     {
-      "image": "mwslaty-phone-features-dec16.webp",
-      "title": "Wallet features",
-      "description": "The concept presents wallet features for passengers and drivers.",
-      "source": "https://mwslaty.com/"
-    },
-    {
-      "image": "mwslaty-phone-how-dec16.webp",
-      "title": "Payment concept",
-      "description": "The landing page illustrates the concept rather than a live payment transaction.",
-      "source": "https://mwslaty.com/"
+      "image": "mwslaty-play-sign-in.webp",
+      "title": "App sign-in screen",
+      "description": "The blank form prompts for a mobile number and password.",
+      "source": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
+      "width": 352,
+      "height": 762
     }
   ],
   "little-ocean": [

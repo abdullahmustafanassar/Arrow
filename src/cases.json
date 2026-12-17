@@ -318,50 +318,25 @@
   {
     "slug": "mwslaty",
     "name": "Mwslaty",
-    "url": "https://mwslaty.com/",
-    "sector": "Digital payments concept",
-    "type": "Product landing page",
-    "summary": "A public product-marketing concept that uses interface illustrations and short sections to explain a digital-payments proposition.",
-    "overview": "The public Mwslaty site is a long-form landing page. It presents product ideas through illustrations, feature grids, a three-step explainer and a frequently asked questions section. The website also contains placeholder copy, so this case study describes the visible design rather than making claims about real transactions, security, app users or payment integrations.",
+    "url": "https://play.google.com/store/apps/details?id=com.mwslaty.app",
+    "sector": "Transit payments",
+    "type": "Android app",
+    "summary": "An Android app for paying transport fares and managing a mobile wallet.",
+    "overview": "The Google Play listing describes a wallet for everyday travel. It lists top-ups, travel fare payments by QR code, balance and transaction history, transfers, loyalty rewards and offers.",
     "features": [
-      "Product hero with dashboard and mobile illustrations",
-      "Modular feature grid and explanatory sections",
-      "Three-step onboarding explainer",
-      "FAQ and newsletter entry point"
+      "Wallet balance, top-ups and transaction history",
+      "QR fare payments",
+      "Transfers between accounts",
+      "Loyalty points, offers and profile management"
     ],
     "sources": [
-      "https://mwslaty.com/"
+      "https://play.google.com/store/apps/details?id=com.mwslaty.app"
     ],
-    "desktopAlt": "Mwslaty’s digital-payments concept hero and app download calls to action",
-    "mobileAlt": "Mwslaty’s product landing page on a narrow screen",
-    "detailAlt": "The Mwslaty landing page’s illustrated money-management section",
-    "captures": {
-      "desktop": {
-        "image": "mwslaty-desktop-dec16.webp",
-        "source": "https://mwslaty.com/",
-        "alt": "Mwslaty’s digital-payments concept hero and app download calls to action",
-        "captured": "2026-12-16",
-        "title": "Desktop homepage",
-        "description": "The home screen shows how visitors first encounter the brand and find their way around."
-      },
-      "mobile": {
-        "image": "mwslaty-mobile.webp",
-        "source": "https://mwslaty.com/",
-        "alt": "Mwslaty’s product landing page on a narrow screen",
-        "title": "Mobile view",
-        "description": "See how the layout and navigation adapt to a smaller screen."
-      },
-      "detail": {
-        "image": "mwslaty-detail.webp",
-        "source": "https://mwslaty.com/",
-        "alt": "The Mwslaty landing page’s illustrated money-management section",
-        "title": "Money management concept",
-        "description": "The landing page illustrates the concept rather than a live payment transaction."
-      }
-    },
-    "group": "Product landing",
+    "captures": {},
+    "group": "Mobile apps",
     "tint": "#D9CBFF",
-    "cover": "mwslaty-portfolio-cover-iphone18.webp"
+    "cover": "mwslaty-portfolio-cover-android.webp",
+    "platform": "android"
   },
   {
     "slug": "little-ocean",

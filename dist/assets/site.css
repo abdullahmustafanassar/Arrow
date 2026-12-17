@@ -327,3 +327,11 @@ textarea{min-height:125px;resize:vertical}
   .iphone-frame::before {content:"";position:absolute;inset-block-start:4px;inset-inline-start:40%;inline-size:20%;block-size:6px;border-radius:8px;background:#030406;box-shadow:0 0 0 1px #25262c}
   .iphone-frame img {display:block;inline-size:100%;block-size:auto;aspect-ratio:440/956;border-radius:15px;object-fit:cover}
 }
+
+/* Publisher-provided Android previews keep their original framing and theme. */
+.project-app-previews .project-shot-media { aspect-ratio:auto; padding:1rem; }
+.project-app-previews .project-shot-media img { inline-size:min(100%,23rem); block-size:auto; }
+@media(max-width:640px) {
+  .project-app-previews { display:none }
+  .phone-stage-publisher img { display:block; inline-size:min(100%,19rem); block-size:auto; border-radius:.5rem; }
+}

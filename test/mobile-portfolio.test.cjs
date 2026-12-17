@@ -13,8 +13,14 @@ test('every case has separate, localized mobile screenshots and preserves the de
     for (const lang of ['', 'ar/']) {
       const page = fs.readFileSync('dist/' + lang + 'work/' + project.slug + '/index.html', 'utf8');
       const [existing, carousel] = page.split('data-phone-gallery');
-      assert.ok(existing.includes('/assets/' + project.captures.desktop.image));
-      assert.ok(existing.includes('/assets/' + project.captures.mobile.image));
+      if (project.platform==='android') {
+        assert.match(existing, /project-app-previews/);
+        for (const slide of slides) assert.ok(existing.includes('/assets/'+slide.image));
+        assert.doesNotMatch(carousel,/iphone-frame|data-screenshot-(?:light|dark)/);
+      } else {
+        assert.ok(existing.includes('/assets/' + project.captures.desktop.image));
+        assert.ok(existing.includes('/assets/' + project.captures.mobile.image));
+      }
       assert.equal((carousel.match(/class="phone-slide"/g) || []).length, slides.length);
       assert.match(carousel, /src="\/assets\/portfolio-phones.js"/);
       assert.ok(carousel.includes(lang ? 'aria-label="الشاشة التالية"' : 'aria-label="Next mobile screen"'));
