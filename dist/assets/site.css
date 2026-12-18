@@ -423,6 +423,35 @@ textarea{min-height:125px;resize:vertical}
 .feature-ui-chart .feature-ui-content li:nth-child(3) i {inline-size:58%;flex-basis:58%}
 .feature-ui-flow .feature-ui-marker {border-radius:50%}
 .feature-ui-calendar .feature-ui-content li {border-inline-start:3px solid var(--fx)}
+/* The mobile walkthrough uses the same hardware frame as real mobile screenshots.
+   On desktop the content stays in its original layout. */
+.feature-device,.feature-device > .iphone18-display {display:contents;direction:inherit}
+.feature-device > .iphone18-buttons,.feature-device > .iphone18-display::before {display:none}
+@media (max-width:640px) {
+  .feature-device {
+    display:block;inline-size:min(82%,15rem);margin:1rem auto .75rem;direction:ltr
+  }
+  .feature-device > .iphone18-display {
+    display:flex;justify-content:flex-start;direction:inherit
+  }
+  [dir="rtl"] .feature-device .feature-ui {direction:rtl}
+  .feature-device > .iphone18-buttons,.feature-device > .iphone18-display::before {display:block}
+  .feature-device > .iphone18-display::after {
+    content:"";position:absolute;z-index:1;inset-block-end:1.6%;inset-inline:33%;block-size:1%;
+    border-radius:999px;background:#11131a;opacity:.68;pointer-events:none
+  }
+  [data-theme="dark"] .feature-device > .iphone18-display::after {background:#fff}
+  .feature-device .feature-ui-bar {
+    min-block-size:4.1rem;padding:1.75rem .66rem .48rem;align-items:center;
+    font-size:.72rem;gap:.28rem
+  }
+  .feature-device .feature-ui-bar > span:first-child {gap:.27rem}
+  .feature-device .feature-ui-badge {padding:.17rem .33rem;font-size:.64rem}
+  .feature-device .feature-ui-body {padding:.7rem}
+  .feature-device .feature-ui-body h3 {font-size:clamp(1.02rem,4.3vw,1.36rem);margin-block-end:.68rem}
+  .feature-device .feature-ui-content li {padding:.35rem .45rem;font-size:.76rem;min-block-size:2.35rem;gap:.35rem}
+  .feature-device .feature-ui-marker {min-inline-size:1.45rem}
+}
 .feature-caption {display:flex;gap:.7rem;align-items:start;padding:clamp(.75rem,2vw,1.3rem)}
 .feature-caption span {font-size:.8rem;font-weight:750;line-height:1.8;color:var(--muted)}
 .feature-caption p {margin:0}
