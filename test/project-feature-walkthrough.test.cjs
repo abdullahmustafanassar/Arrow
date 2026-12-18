@@ -25,8 +25,8 @@ test('all projects have bilingual module coverage and unique page controls',()=>
       const titles=modules.map(row=>row[ar?2:1]);
       assert.equal(new Set(titles).size,titles.length,p.slug);
       cards.forEach((card,i)=>{
-        const [,en,arabic,descEn,descAr,labelsEn,labelsAr]=modules[i];
-        const badge=p.planned?(ar?'تصوّر مستقبلي':'Planned concept'):(ar?'رسم توضيحي':'Illustrated example');
+        const [,en,arabic,descEn,descAr,labelsEn,labelsAr,evidence]=modules[i];
+        const badge=evidence==='local'?(ar?'اختبار محلي':'Local test'):evidence==='staging'?(ar?'اختبار تجريبي':'Staging test'):p.planned?(ar?'تصوّر مستقبلي':'Planned concept'):(ar?'رسم توضيحي':'Illustrated example');
         assert.ok(card.includes(badge),p.slug);
         assert.ok(card.includes('<h3>'+esc(ar?arabic:en)+'</h3>'),p.slug);
         assert.ok(card.includes('<p>'+esc(ar?descAr:descEn)+'</p>'),p.slug);
@@ -34,5 +34,14 @@ test('all projects have bilingual module coverage and unique page controls',()=>
         assert.ok(!/<a |<img |<button /i.test(card),p.slug);
       });
     }
+  }
+});
+
+test('only the five in-development projects lead with accurately scoped pilot illustrations',()=>{
+  const levels={'arrow-erp':'local','arrow-finance':'staging','arrow-ems':'local','arrow-sms':'local','arrow-help':'staging'};
+  for(const [slug,rows] of Object.entries(workflows)){
+    assert.equal(rows[0][7],levels[slug],slug);
+    assert.ok(rows.slice(1).every(row=>row[7]===undefined),slug);
+    if(levels[slug])assert.match(rows[0][3],/(not available|not available yet)/,slug);
   }
 });

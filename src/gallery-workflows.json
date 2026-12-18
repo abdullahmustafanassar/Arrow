@@ -559,6 +559,24 @@
   ],
   "arrow-erp": [
     [
+      "flow",
+      "Purchase order pilot",
+      "تجربة أمر الشراء",
+      "Local tests covered order drafting, approval by a second user and receipt confirmation. This screen is illustrative; the hosted workflow is not available.",
+      "غطّت الاختبارات المحلية إنشاء مسودة أمر الشراء واعتمادها من مستخدم آخر وتأكيد الاستلام. الشاشة توضيحية، ومسار العمل المستضاف غير متاح بعد.",
+      [
+        "Draft order",
+        "Independent approval",
+        "Receipt confirmed"
+      ],
+      [
+        "مسودة الطلب",
+        "اعتماد مستقل",
+        "تأكيد الاستلام"
+      ],
+      "local"
+    ],
+    [
       "table",
       "Finance & accounting",
       "المالية والمحاسبة",
@@ -696,6 +714,24 @@
     ]
   ],
   "arrow-finance": [
+    [
+      "table",
+      "Balanced journal pilot",
+      "تجربة القيد المحاسبي المتوازن",
+      "A staging test confirmed equal debit and credit in EGP, rejected a duplicate posting and rolled back the sample. Live journal posting is not available.",
+      "تحقّق اختبار في البيئة التجريبية من تساوي المدين والدائن بالجنيه المصري، ورفض القيد المكرّر وأزال البيانات التجريبية. الترحيل الفعلي غير متاح بعد.",
+      [
+        "Debit and credit match",
+        "Duplicate rejected",
+        "Sample rolled back"
+      ],
+      [
+        "تساوي المدين والدائن",
+        "رفض القيد المكرّر",
+        "إزالة البيانات التجريبية"
+      ],
+      "staging"
+    ],
     [
       "table",
       "General ledger",
@@ -903,6 +939,24 @@
   ],
   "arrow-ems": [
     [
+      "flow",
+      "Registration and check-in pilot",
+      "تجربة التسجيل وتأكيد الحضور",
+      "Local tests covered registration and one-time check-in. QR scanning, offline use and public ticketing are not available.",
+      "غطّت الاختبارات المحلية التسجيل وتأكيد الحضور لمرة واحدة. مسح رمز الاستجابة السريعة والعمل دون اتصال والتذاكر العامة غير متاحة بعد.",
+      [
+        "Register attendee",
+        "Confirm check-in",
+        "Block repeat check-in"
+      ],
+      [
+        "تسجيل الحاضر",
+        "تأكيد الحضور",
+        "منع التأكيد المكرّر"
+      ],
+      "local"
+    ],
+    [
       "calendar",
       "Event & program",
       "الفعالية والبرنامج",
@@ -1057,6 +1111,24 @@
     ]
   ],
   "arrow-sms": [
+    [
+      "flow",
+      "Admissions and attendance pilot",
+      "تجربة القبول والحضور",
+      "Local tests used fictional records to check class placement, attendance and read-only access for a linked guardian. Student and guardian accounts are not available.",
+      "استخدمت الاختبارات المحلية سجلات وهمية للتحقّق من توزيع الفصول وتسجيل الحضور وإتاحة القراءة فقط لولي الأمر المرتبط. حسابات الطلاب وأولياء الأمور غير متاحة بعد.",
+      [
+        "Place in class",
+        "Record attendance",
+        "Linked guardian view"
+      ],
+      [
+        "التوزيع على الفصل",
+        "تسجيل الحضور",
+        "عرض لولي الأمر المرتبط"
+      ],
+      "local"
+    ],
     [
       "flow",
       "Student records & admissions",
@@ -1263,6 +1335,24 @@
     ]
   ],
   "arrow-help": [
+    [
+      "board",
+      "Ticket lifecycle pilot",
+      "تجربة دورة حياة التذكرة",
+      "A staging test covered creating, assigning and resolving a synthetic ticket, then removing all test data. Public ticket intake and customer sign-in are not available.",
+      "غطّى اختبار في البيئة التجريبية إنشاء تذكرة وهمية واستلامها وحلّها، ثم أزال بيانات الاختبار. استقبال التذاكر العامة وتسجيل دخول العملاء غير متاحين بعد.",
+      [
+        "Create ticket",
+        "Claim from queue",
+        "Resolve and audit"
+      ],
+      [
+        "إنشاء التذكرة",
+        "استلامها من القائمة",
+        "الحل وسجل التدقيق"
+      ],
+      "staging"
+    ],
     [
       "board",
       "Ticket management & queue",

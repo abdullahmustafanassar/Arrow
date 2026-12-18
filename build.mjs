@@ -147,15 +147,17 @@ const featureGallery=(project,lang='en')=>{
  const rows=workflowScreens[project.slug];
  if(!Array.isArray(rows)||rows.length<2)throw new Error('Missing feature screens: '+project.slug);
  const text=ar
-  ? {heading:project.planned?'شاشات الوحدات المخطط لها':'جولة في الوظائف الأساسية',badge:project.planned?'تصوّر مستقبلي':'رسم توضيحي',caption:project.planned?'تصاميم توضيحية للوحدات المخطط لها، وليست لقطات من منتج متاح للاستخدام.':'توضح هذه التصاميم الوظائف الأساسية والسيناريوهات النموذجية، وليست لقطات فعلية أو إثباتًا لتوفر الوظائف.'}
-  : {heading:project.planned?'Planned module screens':'Core feature walkthrough',badge:project.planned?'Planned concept':'Illustrated example',caption:project.planned?'Concept designs for the planned modules, not screenshots from an available product.':'Illustrations of the main features and example workflows, not live screenshots or proof of availability.'};
- const slides=rows.map(([kind,titleEn,titleAr,bodyEn,bodyAr,labelsEn,labelsAr],index)=>{
+  ? {heading:project.planned?'شاشات الوحدات المخطط لها':'جولة في الوظائف الأساسية',badge:project.planned?'تصوّر مستقبلي':'رسم توضيحي',caption:project.planned?'تصاميم توضيحية لمسارات عمل جرى اختبارها ولوحدات مخطط لها، وليست لقطات من منتج متاح للاستخدام.':'توضح هذه التصاميم الوظائف الأساسية والسيناريوهات النموذجية، وليست لقطات فعلية أو إثباتًا لتوفر الوظائف.'}
+  : {heading:project.planned?'Planned module screens':'Core feature walkthrough',badge:project.planned?'Planned concept':'Illustrated example',caption:project.planned?'Illustrations of tested pilot workflows and planned modules. These are not screenshots from an available product.':'Illustrations of the main features and example workflows, not live screenshots or proof of availability.'};
+ const slides=rows.map(([kind,titleEn,titleAr,bodyEn,bodyAr,labelsEn,labelsAr,evidence],index)=>{
   if(!Object.hasOwn(workflowKinds,kind))throw new Error('Invalid feature kind: '+project.slug+'/'+kind);
   const title=ar?titleAr:titleEn, body=ar?bodyAr:bodyEn, labels=ar?labelsAr:labelsEn;
+  if(evidence!==undefined&&(!project.planned||!['local','staging'].includes(evidence)))throw new Error('Invalid evidence level: '+project.slug+'/'+index);
+  const badge=evidence==='local'?(ar?'اختبار محلي':'Local test'):evidence==='staging'?(ar?'اختبار تجريبي':'Staging test'):text.badge;
   if(!title||!body||!Array.isArray(labels)||labels.length!==3)throw new Error('Invalid feature screen: '+project.slug+'/'+index);
   const marker=index=>'<span class="feature-ui-marker" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span>';
   const content='<ul class="feature-ui-content">'+labels.map((item,j)=>'<li>'+marker(j)+'<span>'+esc(item)+'</span><i aria-hidden="true"></i></li>').join('')+'</ul>';
-  const screen='<div class="feature-ui feature-ui-'+kind+'"><div class="feature-ui-bar"><span><i aria-hidden="true"></i><bdi>'+esc(project.name)+'</bdi></span><span class="feature-ui-badge">'+esc(text.badge)+'</span></div><div class="feature-ui-body"><p class="feature-ui-tab">'+esc(workflowKinds[kind][ar?1:0])+'</p><h3>'+esc(title)+'</h3>'+content+'</div></div>';
+  const screen='<div class="feature-ui feature-ui-'+kind+'"><div class="feature-ui-bar"><span><i aria-hidden="true"></i><bdi>'+esc(project.name)+'</bdi></span><span class="feature-ui-badge">'+esc(badge)+'</span></div><div class="feature-ui-body"><p class="feature-ui-tab">'+esc(workflowKinds[kind][ar?1:0])+'</p><h3>'+esc(title)+'</h3>'+content+'</div></div>';
   return '<li class="feature-slide"><article class="feature-tile">'+iphone18(screen,'feature-device','div')+'<div class="feature-caption"><span aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span><p>'+esc(body)+'</p></div></article></li>';
  }).join('');
  return '<section class="block feature-walkthrough" aria-labelledby="project-features"><div class="wrap" data-feature-gallery><h2 class="section-title" id="project-features">'+esc(text.heading)+'</h2><p class="subtitle">'+esc(text.caption)+'</p>'+galleryControls('project-feature-track',rows.length,false,true)+'<ol id="project-feature-track" class="phone-track" tabindex="0" aria-labelledby="project-features">'+slides+'</ol></div></section>';
