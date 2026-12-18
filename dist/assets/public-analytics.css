@@ -1,0 +1,8 @@
+/* A quiet, non-blocking footer choice, keyboard-operable in either direction. */
+.public-analytics{margin:0 auto;padding:0 1.25rem 1.25rem;text-align:start}
+.public-analytics summary{cursor:pointer;text-decoration:underline;text-underline-offset:.16em}
+.public-analytics p{margin:.45rem 0;max-width:58ch}
+.public-analytics-buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+.public-analytics button{font:inherit;min-height:44px;padding:.35rem .7rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.4rem;cursor:pointer}
+.public-analytics button[aria-pressed=true]{font-weight:700}
+.public-analytics :focus-visible{outline:2px solid currentColor;outline-offset:3px}
