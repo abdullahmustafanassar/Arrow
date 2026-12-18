@@ -1751,5 +1751,117 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  {
+    "id": "test-the-browser-back-button",
+    "date": "2026-12-18",
+    "en": {
+      "title": "Test what happens when customers press Back",
+      "category": "Web performance",
+      "summary": "A browser can restore a page in an instant. Test that customers recover their place without seeing outdated availability or signed-out account data.",
+      "imageAlt": "A person browsing on a laptop next to papers and a cup of tea",
+      "sections": [
+        [
+          "Distinguish a restore from a reload",
+          "Browsers can keep a complete page in the back/forward cache and revive it when a visitor returns. This is different from reusing a cached image or script. In a test environment, look at pageshow: when its persisted flag is true, that particular navigation restored a cached page. In Chrome DevTools, the Back/forward cache test also helps diagnose why a page could not be restored."
+        ],
+        [
+          "Keep the visitor’s place while refreshing what changed",
+          "If someone returns from a product page, keeping their filters and scroll position saves time. But a booking slot may have been taken in the meantime. On restoration, recheck availability before enabling booking and validate it again on the server when the booking is submitted. For signed-in pages, verify how your app handles a session that expired or ended in a different tab. Do not treat a restored screen as proof that the user is still authorized."
+        ],
+        [
+          "Test two return journeys before release",
+          "In staging, open a filtered list, select an item and press Back. Check that the list returns to the same place. Then open a booking, make its slot unavailable from a second test session and return to the first tab. The page should explain the change without losing unrelated choices. Run the same checks in Safari on a phone and in Chromium, including a navigation that loads fresh rather than restoring."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "اختبر ما يحدث عندما يضغط عملاؤك زر الرجوع",
+      "category": "أداء المواقع",
+      "summary": "قد يستعيد المتصفح الصفحة في لحظة. اختبر عودة العميل إلى مكانه من دون عرض مواعيد قديمة أو بيانات حساب انتهت جلسته.",
+      "imageAlt": "شخص يتصفح موقعًا على حاسوب محمول بجوار أوراق وكوب شاي",
+      "sections": [
+        [
+          "فرّق بين استعادة الصفحة وإعادة تحميلها",
+          "يمكن للمتصفح الاحتفاظ بصفحة كاملة في ذاكرة الرجوع والتقدّم، ثم استعادتها عند عودة الزائر. يختلف ذلك عن إعادة استخدام صورة أو ملف شيفرة مخزّن مؤقتًا. راقب الحدث pageshow في بيئة الاختبار: إذا كانت قيمة persisted تساوي true، فهذا الانتقال استعاد صفحة محفوظة. وتساعدك أداة اختبار ذاكرة الرجوع والتقدّم في Chrome DevTools على معرفة سبب تعذّر الاستعادة."
+        ],
+        [
+          "حافظ على مكان الزائر وحدّث ما تغيّر",
+          "عند العودة من صفحة منتج، يوفّر الاحتفاظ بالفلاتر وموضع التمرير وقت الزائر. لكن قد يحجز شخص آخر الموعد الذي كان متاحًا. عند استعادة الصفحة، أعد التحقق من توفر الموعد قبل إتاحة الحجز، ثم تحقّق مرة أخرى على الخادم عند إرساله. وفي الصفحات التي تتطلب تسجيل الدخول، اختبر انتهاء الجلسة أو إغلاقها من علامة تبويب أخرى. استعادة الصفحة لا تعني أن المستخدم ما زال مخوّلًا بالوصول."
+        ],
+        [
+          "اختبر مسارين للرجوع قبل النشر",
+          "في بيئة الاختبار، افتح قائمة بعد تطبيق فلاتر، واختر عنصرًا ثم اضغط زر الرجوع. تأكد من عودتك إلى الموضع نفسه. بعد ذلك افتح صفحة حجز، واجعل الموعد غير متاح من جلسة اختبار ثانية، ثم ارجع إلى علامة التبويب الأولى. ينبغي أن توضّح الصفحة ما تغيّر من دون فقد الخيارات الأخرى. كرّر الاختبار في Safari على الهاتف وفي Chromium، بما في ذلك حالة تُحمّل فيها الصفحة من جديد بدل استعادتها."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Google web.dev: Back/forward cache",
+        "url": "https://web.dev/articles/bfcache"
+      }
+    ],
+    "photo": {
+      "author": "Pavel Danilyuk",
+      "source": "https://www.pexels.com/photo/person-using-a-laptop-8205189/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  {
+    "id": "make-checkout-retries-safe",
+    "date": "2026-12-18",
+    "en": {
+      "title": "A checkout timeout shouldn’t mean two orders",
+      "category": "E-commerce & engineering",
+      "summary": "A lost response doesn’t tell you whether the first payment went through. Design checkout so a retry can recover the same order.",
+      "imageAlt": "Hands using a payment card beside a laptop on a wooden table",
+      "sections": [
+        [
+          "Treat a timeout as an unknown outcome",
+          "When someone clicks Pay and the connection drops, the payment provider may have processed the request even though the browser never saw a response. Disabling the button can prevent some double taps, but it can’t protect against a retry from a refreshed page. Show that the order is being checked, and let the customer return to a status page without initiating another payment."
+        ],
+        [
+          "Use one reference for one payment attempt",
+          "Store a unique payment-attempt reference with the order before sending the request. If you use Stripe, reuse the same idempotency key and parameters when retrying that same request; Stripe returns the stored result according to its rules. A changed order or a deliberate new attempt is a separate operation. Keep your own order record and enforce uniqueness on your server: a provider’s idempotency key does not prevent your app from dispatching an order twice."
+        ],
+        [
+          "Rehearse a dropped confirmation in the sandbox",
+          "Using a fictional order and the provider’s test mode, let the request reach the server and interrupt the browser before it receives confirmation. Reopen the order and retry the same attempt. Then process a repeated provider notification. Check that there is one successful test charge, one order, and one fulfillment action. If the result is still ambiguous, reconcile it against the provider’s recorded status before offering another payment attempt."
+        ]
+      ]
+    },
+    "ar": {
+      "title": "انتهاء مهلة الدفع لا ينبغي أن ينشئ طلبين",
+      "category": "التجارة الإلكترونية والهندسة",
+      "summary": "عدم وصول الرد لا يعني أن الدفعة الأولى فشلت. صمّم تجربة الدفع بحيث تعيد المحاولة التحقق من الطلب نفسه بدل إنشاء طلب جديد.",
+      "imageAlt": "يدان تستخدمان بطاقة دفع بجوار حاسوب محمول على طاولة خشبية",
+      "sections": [
+        [
+          "تعامل مع انتهاء المهلة على أنه نتيجة غير مؤكدة",
+          "عندما يضغط العميل زر الدفع وينقطع الاتصال، قد يعالج مزوّد الدفع الطلب رغم أن المتصفح لم يتلقَّ الرد. تعطيل الزر يحدّ من النقر المزدوج، لكنه لا يمنع إعادة المحاولة بعد تحديث الصفحة. اعرض رسالة تفيد بأن الحالة قيد التحقق، واسمح للعميل بفتح صفحة حالة الطلب من دون بدء عملية دفع ثانية."
+        ],
+        [
+          "استخدم مرجعًا واحدًا لكل محاولة دفع",
+          "احفظ مرجعًا فريدًا لمحاولة الدفع مع الطلب قبل إرسالها. إذا كنت تستخدم Stripe، فأعد استخدام مفتاح منع التكرار والمعلمات نفسها عند إعادة إرسال المحاولة ذاتها؛ يعيد Stripe النتيجة المحفوظة وفق قواعده. تعديل الطلب أو بدء محاولة جديدة عن قصد عملية منفصلة. احتفظ بسجل الطلب في نظامك وامنع التكرار على الخادم؛ فمفتاح مزوّد الدفع لا يمنع نظامك من تنفيذ الطلب مرتين."
+        ],
+        [
+          "اختبر فقد رسالة التأكيد في بيئة الاختبار",
+          "استخدم طلبًا وهميًا ووضع الاختبار لدى مزوّد الدفع. دع الطلب يصل إلى الخادم ثم اقطع اتصال المتصفح قبل وصول التأكيد. افتح الطلب من جديد وأعد المحاولة ذاتها، ثم عالج إشعارًا مكررًا من المزوّد. تحقّق من تسجيل عملية دفع اختبارية ناجحة واحدة، وطلب واحد، وإجراء تنفيذ واحد. وإذا ظلت النتيجة غير واضحة، طابقها مع الحالة المسجّلة لدى المزوّد قبل إتاحة محاولة دفع جديدة."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "title": "Stripe API reference: Idempotent requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests"
+      }
+    ],
+    "photo": {
+      "author": "Antoni Shkraba",
+      "source": "https://www.pexels.com/photo/photo-of-a-person-shopping-online-6207736/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 ]
