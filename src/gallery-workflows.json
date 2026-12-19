@@ -940,19 +940,19 @@
   "arrow-ems": [
     [
       "flow",
-      "Registration and check-in pilot",
-      "تجربة التسجيل وتأكيد الحضور",
-      "Local tests covered registration and one-time check-in. QR scanning, offline use and public ticketing are not available.",
-      "غطّت الاختبارات المحلية التسجيل وتأكيد الحضور لمرة واحدة. مسح رمز الاستجابة السريعة والعمل دون اتصال والتذاكر العامة غير متاحة بعد.",
+      "Registration and attendance pilot",
+      "تجربة التسجيل ومتابعة الحضور",
+      "Local tests covered registration, one-time check-in, cancellation that frees a place, and attendance totals for staff without exposing attendee details. QR scanning, offline use and public ticketing are not available.",
+      "غطّت الاختبارات المحلية التسجيل وتأكيد الحضور لمرة واحدة وإتاحة مقعد عند الإلغاء وعرض إجماليات الحضور للموظفين دون كشف بيانات الحاضرين. مسح رمز الاستجابة السريعة والعمل دون اتصال والتذاكر العامة غير متاحة بعد.",
       [
-        "Register attendee",
-        "Confirm check-in",
-        "Block repeat check-in"
+        "Register and check in once",
+        "Free a place on cancellation",
+        "Review staff-only attendance totals"
       ],
       [
-        "تسجيل الحاضر",
-        "تأكيد الحضور",
-        "منع التأكيد المكرّر"
+        "التسجيل وتأكيد الحضور لمرة واحدة",
+        "إتاحة مقعد عند الإلغاء",
+        "عرض إجماليات الحضور للموظفين فقط"
       ],
       "local"
     ],

@@ -45,3 +45,14 @@ test('only the five in-development projects lead with accurately scoped pilot il
     if(levels[slug])assert.match(rows[0][3],/(not available|not available yet)/,slug);
   }
 });
+
+test('Arrow EMS attendance is presented as tested locally, not public ticketing',()=>{
+  const [kind,titleEn,titleAr,descEn,descAr,labelsEn,labelsAr,level]=workflows['arrow-ems'][0];
+  assert.equal(level,'local');
+  assert.match(descEn,/without exposing attendee details/);
+  assert.match(descEn,/public ticketing are not available/);
+  assert.match(descAr,/دون كشف بيانات الحاضرين/);
+  assert.match(descAr,/التذاكر العامة غير متاحة/);
+  assert.match(labelsEn[2],/staff-only/);
+  assert.match(labelsAr[2],/للموظفين فقط/);
+});
