@@ -1863,5 +1863,125 @@
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  {
+    "id": "web-fonts-arabic-english",
+    "date": "2026-12-19",
+    "en": {
+      "title": "Test web fonts in Arabic and English before you ship",
+      "category": "Web performance",
+      "summary": "A font can look great on a fast laptop and still push a button down the page on a phone. Here’s a bilingual release check.",
+      "sections": [
+        [
+          "Start with the first screen",
+          "Open the same page in Arabic and English with a cold cache and a throttled connection. Watch the heading, prices and primary button before and after the font loads. Look for a line break that moves the action, missing glyphs, or digits that become harder to compare. Test real copy, including a mixed-script product name and a price."
+        ],
+        [
+          "Spend the first download on what readers need",
+          "Serve WOFF2 where supported and remove weights you don’t use. Subset by script only after checking Arabic shaping, punctuation and shared characters. The browser can use unicode-range to choose which font files it needs. If measurement shows a font on the first screen is discovered too late, try preloading that one file, not every family or weight."
+        ],
+        [
+          "Choose a fallback and set a release check",
+          "If you use font-display: swap, readers can see fallback text while the custom font loads. Choose a fallback with similar metrics, then record layout shifts and capture a filmstrip in both languages. Repeat with the font request blocked: the page should stay readable and the primary action should remain in reach."
+        ]
+      ],
+      "imageAlt": "Individual metal printing letters arranged in a letterpress type case"
+    },
+    "ar": {
+      "title": "اختبر خطوط موقعك بالعربية والإنجليزية قبل النشر",
+      "category": "أداء الويب",
+      "summary": "قد يبدو الخط ممتازًا على حاسوب سريع، ثم يدفع زرًا إلى أسفل الشاشة على الهاتف. إليك اختبارًا بسيطًا للغتين قبل النشر.",
+      "sections": [
+        [
+          "ابدأ بما يظهر في الشاشة الأولى",
+          "افتح الصفحة نفسها بالعربية والإنجليزية مع ذاكرة تخزين مؤقت فارغة واتصال بطيء يحاكي شبكة الهاتف. راقب العنوان والأسعار والزر الرئيسي قبل تحميل الخط وبعده. انتبه إلى التفاف سطر يغيّر موضع الزر، أو محارف لا تظهر، أو أرقام تصبح مقارنتها أصعب. استخدم نصًا فعليًا، مثل اسم منتج يجمع بين اللغتين وسعره."
+        ],
+        [
+          "حمّل ما يحتاجه القارئ أولًا",
+          "استخدم صيغة WOFF2 حيثما يدعمها المتصفح، واحذف أوزان الخط غير المستخدمة. وإذا قسّمت الخط إلى ملفات حسب نظام الكتابة، فتحقّق أولًا من اتصال الحروف العربية وعلامات الترقيم والمحارف المشتركة. تتيح خاصية unicode-range للمتصفح اختيار الملفات اللازمة. وإذا أظهر القياس تأخّر اكتشاف خط يظهر في الشاشة الأولى، فجرّب تحميل ذلك الملف مسبقًا بدل تحميل كل الخطوط والأوزان."
+        ],
+        [
+          "اختر خطًا بديلًا واجعل الاختبار جزءًا من النشر",
+          "عند استخدام font-display: swap، يمكن للقارئ رؤية النص بخط بديل إلى أن يكتمل تحميل الخط المخصّص. اختر خطًا بديلًا قريبًا منه في الأبعاد، ثم سجّل تحرّكات عناصر الصفحة والتقط سلسلة صور أثناء التحميل في اللغتين. أعد الاختبار بعد حظر طلب ملف الخط: يجب أن يظل النص مقروءًا والزر الرئيسي في المتناول."
+        ]
+      ],
+      "imageAlt": "حروف طباعة معدنية منفردة مرتّبة داخل درج للطباعة بالحروف البارزة"
+    },
+    "sources": [
+      {
+        "title": "web.dev: Optimize web fonts",
+        "url": "https://web.dev/learn/performance/optimize-web-fonts"
+      },
+      {
+        "title": "web.dev: Preload critical assets",
+        "url": "https://web.dev/articles/preload-critical-assets"
+      }
+    ],
+    "photo": {
+      "author": "John Nuttall",
+      "source": "https://commons.wikimedia.org/wiki/File:Lower_case_-_Flickr_-_skagman.jpg",
+      "license": "CC BY 2.0 (cropped and resized)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "id": "product-filters-search",
+    "date": "2026-12-19",
+    "en": {
+      "title": "Keep useful product filters without flooding search",
+      "category": "Commerce & SEO",
+      "summary": "Make filters easy to share, then decide which combinations deserve their own search landing page.",
+      "sections": [
+        [
+          "Separate shopper state from search pages",
+          "A person looking for black shoes in size 42 should be able to share that view. It doesn’t follow that every size, color and sort order needs its own search result. Make a small list of categories or filter combinations that answer a distinct customer need, give those pages stable links, and put only URLs you want indexed in the sitemap."
+        ],
+        [
+          "Give each filter state one consistent URL",
+          "When filters use query parameters, pick one convention for parameter names and ordering. Don’t let the same selections generate several URLs just because they were clicked in a different order. Keep permanent product links reachable through ordinary navigation, not only through the filter interface."
+        ],
+        [
+          "Check empty states before you change crawl rules",
+          "Give shoppers a clear way to remove a filter when nothing matches. For crawlable filter URLs with no results or impossible combinations, Google’s guidance is to return HTTP 404 at that URL rather than redirect to a generic page. For filters that don’t need to appear in search, review Google’s crawl controls with your team. Don’t use robots.txt to remove already indexed pages: it blocks crawling, not necessarily indexing."
+        ]
+      ],
+      "imageAlt": "Trays of fresh produce arranged by type in a grocery store"
+    },
+    "ar": {
+      "title": "حافظ على فلاتر المتجر المفيدة دون إغراق محركات البحث",
+      "category": "التجارة وتحسين الظهور في البحث",
+      "summary": "سهّل مشاركة نتائج التصفية، ثم حدّد أي مجموعات الفلاتر تستحق صفحات مستقلة في نتائج البحث.",
+      "sections": [
+        [
+          "افصل بين خيارات المتسوّق وصفحات البحث",
+          "من يبحث عن حذاء أسود بمقاس ٤٢ ينبغي أن يتمكّن من مشاركة النتائج كما يراها. لكن هذا لا يعني أن كل مقاس ولون وطريقة ترتيب تحتاج إلى نتيجة بحث مستقلة. حدّد عددًا قليلًا من الفئات أو مجموعات الفلاتر التي تلبّي احتياجًا واضحًا، وامنحها روابط ثابتة، ولا تضع في خريطة الموقع إلا العناوين التي تريد فهرستها."
+        ],
+        [
+          "استخدم عنوانًا واحدًا لكل مجموعة من الفلاتر",
+          "إذا كانت الفلاتر تستخدم معاملات ضمن عنوان الصفحة، فاعتمد أسماءً وترتيبًا ثابتين لهذه المعاملات. لا تجعل الخيارات نفسها تولّد عدة عناوين لمجرّد أن المتسوّق اختارها بترتيب مختلف. واحرص على أن تظل روابط المنتجات الثابتة متاحة عبر التنقّل العادي، لا من خلال واجهة الفلاتر وحدها."
+        ],
+        [
+          "اختبر النتائج الفارغة قبل تعديل قواعد الزحف",
+          "إذا لم يجد المتسوّق أي نتائج، امنحه طريقة واضحة لإزالة أحد الفلاتر. أما عناوين الفلاتر التي تسمح لمحركات البحث بالزحف إليها ولا تعرض نتائج، أو تجمع خيارات لا يمكن أن تجتمع، فتوصي جوجل بإرجاع حالة HTTP 404 على العنوان نفسه بدل التحويل إلى صفحة عامة. راجع مع فريقك خيارات ضبط الزحف للفلاتر التي لا تحتاج إلى الظهور في البحث. ولا تعتمد على ملف robots.txt لإزالة صفحات مفهرسة بالفعل؛ فهو يمنع الزحف، لكنه لا يمنع الفهرسة بالضرورة."
+        ]
+      ],
+      "imageAlt": "صناديق من المنتجات الطازجة مرتّبة حسب النوع في متجر بقالة"
+    },
+    "sources": [
+      {
+        "title": "Google: Managing crawling of faceted navigation URLs",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation"
+      },
+      {
+        "title": "Google: Ecommerce URL structure best practices",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites"
+      }
+    ],
+    "photo": {
+      "author": "Alabama Extension",
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_section_of_a_grocery_store.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   }
 ]
